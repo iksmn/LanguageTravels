@@ -15,6 +15,7 @@ import { SessionModal } from "./components/SessionModal";
 import { DAYS_PER_ISLAND, getDayInfo, TOTAL_DAYS } from "./lib/engine";
 import { islandTag, langMeta, setLang } from "./data/content";
 import { getOdysseyProject } from "./data/odyssey";
+import { getDriveLesson } from "./data/driveLessons";
 
 function Ambient() {
   return (
@@ -65,7 +66,8 @@ function Shell() {
 
   const openDay = (d: number) => {
     if (d < 1 || d > TOTAL_DAYS) return;
-    if (!prog.unlockedDay(d)) {
+    const hasOfficialDrive = Boolean(getDriveLesson(prog.lang!, d));
+    if (!prog.unlockedDay(d) && !hasOfficialDrive) {
       const currentIsl = getDayInfo(Math.min(prog.currentDay, TOTAL_DAYS), prog.lang!).island;
       toast(
         `Dia bloqueado: conclua antes a ${islandTag(currentIsl)} seguindo a sequência pedagógica.`,

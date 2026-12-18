@@ -1,5 +1,6 @@
 import { activeLang, castMap, islandTag } from "../data/content";
 import { getIslandGeo } from "../data/geo";
+import { getDriveLesson, listDriveLessonsForLang } from "../data/driveLessons";
 import {
   DAYS_PER_ISLAND,
   ISLAND_BLUEPRINTS,
@@ -58,18 +59,20 @@ function DayCell({
   onOpen: (d: number) => void;
   index: number;
 }) {
-  const info = getDayInfo(day);
+  const lang = activeLang();
+  const info = getDayInfo(day, lang);
   const meta = SESSION_META[info.type];
+  const driveLesson = getDriveLesson(lang, day);
   const done = prog.isDayDone(day);
   const current = prog.currentDay === day;
-  const locked = !prog.unlockedDay(day);
+  const locked = !prog.unlockedDay(day) && !driveLesson;
   const icon = SESSION_ICONS[info.type] as IconName;
   const rec = prog.progress.days[day];
 
   return (
     <button
       onClick={() => onOpen(day)}
-      title={`Dia ${day} (${meta.label}) — ${meta.subtitle}${
+      title={`Dia ${day} (${meta.label}) — ${driveLesson ? `★ Aula Oficial do Drive: ${driveLesson.title}` : meta.subtitle}${
         info.cardRange ? ` · ${info.cardRange.label}` : " · Avaliação da Ilha"
       }${done && rec?.score !== undefined ? ` (${rec.score}/${rec.total})` : ""}${
         locked ? " · bloqueado" : ""
@@ -79,26 +82,35 @@ function DayCell({
           ? "border-leaf/45 bg-leaf/10 text-leaf hover:-translate-y-0.5 hover:shadow-print-sm"
           : current
             ? "border-bus bg-bus/8 text-bus shadow-print-sm hover:-translate-y-0.5"
-            : locked
-              ? "border-ink/10 bg-ink/4 text-ink/25"
-              : "border-ink/20 bg-card text-ink-soft hover:-translate-y-0.5 hover:shadow-print-sm"
+            : driveLesson
+              ? "border-mustard bg-mustard/15 text-ink shadow-print-sm hover:-translate-y-0.5"
+              : locked
+                ? "border-ink/10 bg-ink/4 text-ink/25"
+                : "border-ink/20 bg-card text-ink-soft hover:-translate-y-0.5 hover:shadow-print-sm"
       }`}
       style={{ animationDelay: `${index * 20}ms` }}
     >
       <span className="absolute top-1 left-1.5 font-mono text-[9px] font-semibold opacity-70">
         {String(day).padStart(2, "0")}
       </span>
-      {done && (
+      {done ? (
         <span className="absolute top-0.5 right-1 text-leaf">
           <Icon name="check" size={10} strokeWidth={3} />
         </span>
-      )}
+      ) : driveLesson ? (
+        <span
+          className="absolute top-0.5 right-1 font-mono text-[10px] font-bold text-mustard"
+          title="Aula Oficial do Drive"
+        >
+          ★
+        </span>
+      ) : null}
       {current && <span className="blink-dot absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-bus" />}
       <span className="transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6">
         <Icon name={locked ? "lock" : icon} size={17} strokeWidth={2.1} />
       </span>
       <span className="hidden font-mono text-[8px] font-semibold tracking-[0.06em] uppercase opacity-80 sm:block">
-        {locked ? "—" : meta.label.slice(0, 8)}
+        {locked ? "—" : driveLesson ? "★ Drive" : meta.label.slice(0, 8)}
       </span>
     </button>
   );
@@ -212,6 +224,7 @@ export function PlanView({
   const activeErrorsCount = prog.progress.workbook.errorQueue.filter(
     (e) => !e.practicedInDay,
   ).length;
+  const driveLessons = listDriveLessonsForLang(lang);
 
   const phases = [
     { num: 1, title: "Fase I — Fundações (Ilhas 01–05 · Dias 001–030 · IDs 001–200)" },
@@ -306,6 +319,53 @@ export function PlanView({
           </div>
         </div>
       </section>
+
+      {/* Acesso direto às Aulas Oficiais do Drive */}
+      {driveLessons.length > 0 && (
+        <section className="fade-up rounded-xl border-2 border-mustard bg-mustard/10 p-4 shadow-print-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="font-mono text-[10px] font-bold tracking-[0.2em] text-ink uppercase">
+                ★ Material Sincronizado do Google Drive · {project.projectTitle}
+              </p>
+              <p className="mt-0.5 text-[12.5px] text-ink-soft">
+                Acesso direto às aulas completas com diálogo 31+, auditoria lexical, gramática contrastiva, exercícios Ex. 1–5, conversação de 5 turnos e Missão do Dia.
+              </p>
+            </div>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2.5">
+            {driveLessons.map((dl) => (
+              <div
+                key={`${dl.lang}:${dl.day}`}
+                className="flex flex-wrap items-center gap-2 rounded-lg border-2 border-ink/20 bg-card px-3 py-2 shadow-print-sm"
+              >
+                <div className="leading-tight">
+                  <p className="font-mono text-[9.5px] font-bold tracking-[0.14em] text-cobalt uppercase">
+                    ★ {project.dayWord} {String(dl.day).padStart(3, "0")} · {dl.stageLabel} ({dl.cefr})
+                  </p>
+                  <p className="font-display text-[13.5px] font-extrabold text-ink">
+                    {dl.title} <span className="font-sans text-[12px] font-normal text-ink-soft">— {dl.titlePt}</span>
+                  </p>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    onClick={() => onOpenDay(dl.day)}
+                    className="btn-press rounded-md border-2 border-ink bg-navy px-2.5 py-1 font-mono text-[10px] font-bold text-paper uppercase"
+                  >
+                    Abrir Aula
+                  </button>
+                  <button
+                    onClick={() => onOpenWorkbook(dl.day)}
+                    className="btn-press rounded-md border-2 border-ink bg-mustard px-2.5 py-1 font-mono text-[10px] font-bold text-ink uppercase"
+                  >
+                    Exercícios ({dl.units.length})
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Grade das 15 Ilhas organizadas nas 3 Fases */}
       {phases.map((phase) => (
