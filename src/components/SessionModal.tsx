@@ -31,6 +31,7 @@ import {
   type DriveLexicalRow,
 } from "../data/driveLessons";
 import { getLesson } from "../lib/lessonGenerator";
+import { downloadLessonPdf } from "../lib/pdfExport";
 import { buildOfficialAnkiCsv, type FlashCard } from "../lib/flashcards";
 import { saveFile } from "../lib/save";
 import { Icon, type IconName } from "./Icons";
@@ -1074,8 +1075,8 @@ export function SessionModal({
                 {info.cardRange ? ` · ${info.cardRange.label}` : ""}
               </p>
               {driveLesson.source === "official" && (
-                <span className="rounded-full border border-mustard bg-mustard/25 px-2 py-0.5 font-mono text-[8.5px] font-bold text-ink uppercase">
-                  ★ Aula Oficial do Drive
+                <span className="rounded-full border border-mustard bg-mustard/20 px-2 py-0.5 font-mono text-[8.5px] font-bold text-mustard uppercase">
+                  ★ Aula Oficial do Drive{driveLesson.driveFolder ? ` · ${driveLesson.driveFolder}` : ""}
                 </span>
               )}
             </div>
@@ -1087,8 +1088,25 @@ export function SessionModal({
           </div>
 
           <button
+            onClick={async () => {
+              const mode = await downloadLessonPdf(driveLesson);
+              toast(
+                mode === "official-pdf"
+                  ? "Download do PDF oficial do Drive iniciado."
+                  : "Versão A4 aberta — escolha 'Salvar como PDF' na impressão.",
+                "success",
+              );
+            }}
+            className="btn-press flex shrink-0 items-center gap-1 rounded-md border-2 border-bus/60 bg-paper px-2.5 py-1.5 font-mono text-[10px] font-bold tracking-wide text-bus uppercase hover:bg-bus hover:text-paper"
+            title={driveLesson.pdfPath ? "Baixar PDF oficial da pasta do Drive" : "Exportar aula em PDF (A4)"}
+          >
+            <Icon name="download" size={12} strokeWidth={2.3} />
+            {driveLesson.pdfPath ? "PDF Oficial" : "PDF"}
+          </button>
+
+          <button
             onClick={() => onOpenWorkbook(day)}
-            className="btn-press hidden items-center gap-1 rounded-md border-2 border-ink bg-mustard/25 px-2.5 py-1.5 font-mono text-[10px] font-bold tracking-wide text-ink uppercase sm:flex"
+            className="btn-press hidden items-center gap-1 rounded-md border-2 border-mustard/60 bg-mustard/20 px-2.5 py-1.5 font-mono text-[10px] font-bold tracking-wide text-mustard uppercase sm:flex"
             title="Abrir Caderno Interativo desta aula"
           >
             <Icon name="pen" size={12} strokeWidth={2.2} />

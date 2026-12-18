@@ -24,6 +24,8 @@ const MIME_TYPES = {
   ".txt": "text/plain; charset=utf-8",
   ".csv": "text/csv; charset=utf-8",
   ".yaml": "text/yaml; charset=utf-8",
+  ".md": "text/markdown; charset=utf-8",
+  ".pdf": "application/pdf",
 };
 
 function resolveSafeAssetPath(urlPath) {
@@ -55,12 +57,17 @@ const server = http.createServer((req, res) => {
   const ext = path.extname(filePath).toLowerCase();
   const contentType = MIME_TYPES[ext] || "application/octet-stream";
   const isImmutableAsset = filePath.includes(`${path.sep}assets${path.sep}`);
-
-  res.writeHead(200, {
+  const wantsDownload = (req.url || "").includes("download=1");
+  const headers = {
     "Content-Type": contentType,
     "Cache-Control": isImmutableAsset ? "public, max-age=31536000, immutable" : "no-cache",
     "X-Content-Type-Options": "nosniff",
-  });
+  };
+  if (wantsDownload) {
+    headers["Content-Disposition"] = `attachment; filename="${path.basename(filePath)}"`;
+  }
+
+  res.writeHead(200, headers);
 
   fs.createReadStream(filePath).pipe(res);
 });

@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { activeLang, islandTag, localizeNames } from "../data/content";
 import { getOdysseyProject } from "../data/odyssey";
 import { getDriveLesson, listDriveLessonsForLang } from "../data/driveLessons";
+import { downloadLessonPdf } from "../lib/pdfExport";
 import {
   countWordsForLang,
   evaluateEssayAnswer,
@@ -521,7 +522,7 @@ export function WorkbookView({
     <div className="flex flex-col gap-5">
       {/* Cabeçalho + 4 Cartões KPI (Módulo 4 da Spec) */}
       {!compact && (
-        <section className="fade-up relative overflow-hidden rounded-xl border-2 border-ink bg-navy p-5 text-paper shadow-print sm:p-6">
+        <section className="fade-up relative overflow-hidden rounded-xl border-2 border-ink/25 bg-navy p-5 text-ink shadow-print sm:p-6">
           <div className="paper-noise pointer-events-none absolute inset-0 opacity-[0.06]" />
           <div className="relative flex flex-wrap items-start justify-between gap-4">
             <div>
@@ -532,24 +533,24 @@ export function WorkbookView({
               <h1 className="mt-1.5 font-display text-2xl leading-tight font-extrabold tracking-tight sm:text-3xl">
                 Correção imediata, trava 100% e <span className="text-mustard">reciclagem de erros</span>
               </h1>
-              <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-paper/75">
-                Preencha 100% dos campos para destravar <strong className="text-paper">Conferir preenchidos</strong>.
+              <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-ink-soft">
+                Preencha 100% dos campos para destravar <strong className="text-ink">Conferir preenchidos</strong>.
                 Erros pontuam 0 pt na aula original e entram automaticamente na fila do Bloco R da aula seguinte.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <label className="flex items-center gap-2 rounded-lg border-2 border-paper/25 bg-paper/10 px-3 py-1.5 font-mono text-[11px]">
-                <span className="text-paper/70 uppercase">Aula:</span>
+              <label className="flex items-center gap-2 rounded-lg border-2 border-ink/25 bg-paper/60 px-3 py-1.5 font-mono text-[11px]">
+                <span className="text-ink-soft uppercase">Aula:</span>
                 <select
                   value={selectedDay}
                   onChange={(e) => selectDay(Number(e.target.value))}
-                  className="bg-transparent font-bold text-paper outline-none"
+                  className="bg-transparent font-bold text-ink outline-none"
                 >
                   {Array.from({ length: ISLANDS_TOTAL * DAYS_PER_ISLAND }, (_, i) => i + 1).map((d) => {
                     const di = getDayInfo(d, lang);
                     const hasDrive = Boolean(getDriveLesson(lang, d));
                     return (
-                      <option key={d} value={d} className="text-ink">
+                      <option key={d} value={d} className="bg-card text-ink">
                         {hasDrive ? "★ " : ""}
                         {project.dayWord} {String(d).padStart(3, "0")} · {islandTag(di.island)} ({di.stage.label})
                         {hasDrive ? " · Drive" : ""}
@@ -558,9 +559,18 @@ export function WorkbookView({
                   })}
                 </select>
               </label>
+              {activeDriveLesson && (
+                <button
+                  onClick={() => void downloadLessonPdf(activeDriveLesson)}
+                  className="btn-press flex items-center gap-1.5 rounded-lg border-2 border-bus/70 bg-bus px-3 py-1.5 font-mono text-[11px] font-bold tracking-wide text-paper uppercase shadow-print-sm"
+                >
+                  <Icon name="download" size={13} strokeWidth={2.4} />
+                  Baixar PDF Oficial
+                </button>
+              )}
               <button
                 onClick={handleCopyYaml}
-                className="btn-press flex items-center gap-1.5 rounded-lg border-2 border-mustard bg-mustard px-3 py-1.5 font-mono text-[11px] font-bold tracking-wide text-ink uppercase shadow-print-sm"
+                className="btn-press flex items-center gap-1.5 rounded-lg border-2 border-mustard bg-mustard px-3 py-1.5 font-mono text-[11px] font-bold tracking-wide text-paper uppercase shadow-print-sm"
               >
                 <Icon name="download" size={13} strokeWidth={2.4} />
                 Copiar Boletim (YAML)
@@ -569,7 +579,7 @@ export function WorkbookView({
           </div>
 
           {driveLessons.length > 0 && (
-            <div className="relative mt-4 flex flex-wrap items-center gap-2 rounded-lg border border-mustard/40 bg-paper/8 px-3 py-2">
+            <div className="relative mt-4 flex flex-wrap items-center gap-2 rounded-lg border border-mustard/40 bg-paper/40 px-3 py-2">
               <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-mustard uppercase">
                 ★ Aulas Oficiais do Drive:
               </span>
@@ -582,8 +592,8 @@ export function WorkbookView({
                     onClick={() => selectDay(dl.day)}
                     className={`btn-press rounded-md border px-2.5 py-1 font-mono text-[10.5px] font-bold transition-colors ${
                       active
-                        ? "border-mustard bg-mustard text-ink"
-                        : "border-paper/30 bg-paper/10 text-paper hover:bg-paper/20"
+                        ? "border-mustard bg-mustard text-paper"
+                        : "border-ink/25 bg-card/80 text-ink hover:border-bus hover:text-bus"
                     }`}
                   >
                     ★ {project.dayWord} {String(dl.day).padStart(3, "0")} — {dl.title}

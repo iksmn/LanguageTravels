@@ -1,6 +1,7 @@
 import { activeLang, castMap, islandTag } from "../data/content";
 import { getIslandGeo } from "../data/geo";
 import { getDriveLesson, listDriveLessonsForLang } from "../data/driveLessons";
+import { downloadLessonPdf } from "../lib/pdfExport";
 import {
   DAYS_PER_ISLAND,
   ISLAND_BLUEPRINTS,
@@ -30,7 +31,7 @@ function ProgressRing({ pct }: { pct: number }) {
           cy="48"
           r={r}
           fill="none"
-          stroke="#d7263d"
+          stroke="#38bdf8"
           strokeWidth="8"
           strokeLinecap="round"
           strokeDasharray={c}
@@ -234,10 +235,72 @@ export function PlanView({
     { num: 3, title: "Fase III — Descoberta do Mundo (Ilhas 11–15 · Dias 061–090 · IDs 401–600)" },
   ];
 
+  const todayDriveLesson = getDriveLesson(lang, day);
+
   return (
     <div className="flex flex-col gap-5">
+      {/* PRIORIDADE 1: Aulas Oficiais dos Chats específicos de cada idioma (Google Drive) */}
+      {driveLessons.length > 0 && (
+        <section
+          data-testid="drive-priority-section"
+          className="fade-up relative overflow-hidden rounded-xl border-2 border-mustard/70 bg-navy p-5 text-ink shadow-print"
+        >
+          <div className="paper-noise pointer-events-none absolute inset-0 opacity-[0.06]" />
+          <div className="relative flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <p className="font-mono text-[10px] font-bold tracking-[0.2em] text-mustard uppercase">
+                ★ Conteúdo Prioritário · Pasta {driveLessons[0]?.driveFolder ?? project.name} no Google Drive ({driveLessons.length}{" "}
+                {driveLessons.length === 1 ? "aula oficial" : "aulas oficiais"})
+              </p>
+              <p className="mt-1 text-[13px] text-ink-soft">
+                Aulas geradas nos chats específicos deste idioma e sincronizadas da respectiva pasta no Drive — com PDF oficial para download, diálogo 31+, auditoria lexical, gramática contrastiva e exercícios Ex. 1–5.
+              </p>
+            </div>
+          </div>
+          <div className="relative mt-3.5 grid grid-cols-1 gap-2.5 md:grid-cols-2">
+            {driveLessons.map((dl) => (
+              <div
+                key={`${dl.lang}:${dl.day}`}
+                className="flex flex-wrap items-center justify-between gap-2.5 rounded-lg border-2 border-ink/20 bg-card/95 px-3.5 py-2.5 shadow-print-sm"
+              >
+                <div className="min-w-0 flex-1 leading-tight">
+                  <p className="font-mono text-[9.5px] font-bold tracking-[0.14em] text-cobalt uppercase">
+                    ★ {project.dayWord} {String(dl.day).padStart(3, "0")} · {dl.stageLabel} ({dl.cefr})
+                  </p>
+                  <p className="truncate font-display text-[14px] font-extrabold text-ink">
+                    {dl.title} <span className="font-sans text-[12px] font-normal text-ink-soft">— {dl.titlePt}</span>
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    onClick={() => onOpenDay(dl.day)}
+                    className="btn-press rounded-md border-2 border-bus/60 bg-bus px-2.5 py-1 font-mono text-[10px] font-bold text-paper uppercase"
+                  >
+                    Abrir Aula
+                  </button>
+                  <button
+                    onClick={() => onOpenWorkbook(dl.day)}
+                    className="btn-press rounded-md border-2 border-mustard bg-mustard px-2.5 py-1 font-mono text-[10px] font-bold text-paper uppercase"
+                  >
+                    Exercícios ({dl.units.length})
+                  </button>
+                  <button
+                    onClick={() => void downloadLessonPdf(dl)}
+                    className="btn-press flex items-center gap-1 rounded-md border-2 border-ink/35 bg-paper px-2.5 py-1 font-mono text-[10px] font-bold text-ink uppercase hover:border-bus hover:text-bus"
+                    title="Baixar PDF oficial desta aula"
+                  >
+                    <Icon name="download" size={11} strokeWidth={2.4} />
+                    PDF
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* painel HOJE */}
-      <section className="fade-up relative overflow-hidden rounded-xl border-2 border-ink bg-card shadow-print">
+      <section className="fade-up relative overflow-hidden rounded-xl border-2 border-ink/25 bg-card shadow-print">
         <div className="paper-noise pointer-events-none absolute inset-0 opacity-[0.05]" />
         <div className="absolute top-0 left-0 h-full w-1.5" style={{ background: meta.color }} />
         <div className="relative flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:p-6">
@@ -250,12 +313,17 @@ export function PlanView({
                 style={{
                   color: meta.color,
                   borderColor: `${meta.color}66`,
-                  background: `${meta.color}12`,
+                  background: `${meta.color}18`,
                 }}
               >
                 <Icon name={icon} size={12} strokeWidth={2.4} />
                 Dia {info.dayInIsland}/6 · {meta.label}
               </span>
+              {todayDriveLesson && (
+                <span className="rounded-full border border-mustard bg-mustard/20 px-2 py-0.5 font-mono text-[9.5px] font-bold text-mustard uppercase">
+                  ★ Oficial do Drive
+                </span>
+              )}
               <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-ink-soft uppercase">
                 {islandTag(info.island)} · {geo.city} ({geo.country})
                 {info.cardRange ? ` · ${info.cardRange.label}` : " · Avaliação Temática"}
@@ -276,12 +344,15 @@ export function PlanView({
               <>
                 <h2 className="mt-2 font-display text-[24px] leading-tight font-extrabold tracking-tight sm:text-3xl">
                   {project.dayWord} <span style={{ color: meta.color }}>{String(day).padStart(3, "0")}</span>
-                  <span className="text-ink/30"> / 090</span>
-                  <span className="text-ink"> — {info.blueprint.themePt}</span>
+                  <span className="text-ink/35"> / 090</span>
+                  <span className="text-ink">
+                    {" "}
+                    — {todayDriveLesson ? `${todayDriveLesson.title} (${todayDriveLesson.titlePt})` : info.blueprint.themePt}
+                  </span>
                 </h2>
                 <p className="mt-1 max-w-2xl text-[13.5px] text-ink-soft">
                   <strong className="text-ink">{meta.subtitle}.</strong> Gramática-alvo:{" "}
-                  {info.blueprint.grammarPt}. Local da cena: {geo.street}, {geo.neighborhood}.
+                  {info.blueprint.grammarPt}. Local da cena: {todayDriveLesson ? todayDriveLesson.locationLabel : `${geo.street}, ${geo.neighborhood}`}.
                 </p>
               </>
             )}
@@ -291,7 +362,7 @@ export function PlanView({
             {finished ? (
               <button
                 onClick={onPassport}
-                className="btn-press flex items-center justify-center gap-2 rounded-lg border-2 border-ink bg-mustard px-5 py-3 font-mono text-[12px] font-bold tracking-wide text-ink uppercase shadow-print"
+                className="btn-press flex items-center justify-center gap-2 rounded-lg border-2 border-mustard bg-mustard px-5 py-3 font-mono text-[12px] font-bold tracking-wide text-paper uppercase shadow-print"
               >
                 <Icon name="cap" size={16} strokeWidth={2.2} />
                 Ver diploma
@@ -300,22 +371,31 @@ export function PlanView({
               <div className="flex flex-wrap gap-2">
                 <button
                   onClick={() => onOpenDay(day)}
-                  className="btn-press flex items-center justify-center gap-2 rounded-lg border-2 border-ink px-4 py-2.5 font-mono text-[11.5px] font-bold tracking-wide text-card uppercase shadow-print"
+                  className="btn-press flex items-center justify-center gap-2 rounded-lg border-2 border-ink/30 px-4 py-2.5 font-mono text-[11.5px] font-bold tracking-wide text-paper uppercase shadow-print"
                   style={{ background: meta.color }}
                 >
                   <Icon name="play" size={14} strokeWidth={2.2} />
                   Abrir aula {String(day).padStart(3, "0")}
                 </button>
+                {todayDriveLesson && (
+                  <button
+                    onClick={() => void downloadLessonPdf(todayDriveLesson)}
+                    className="btn-press flex items-center justify-center gap-1.5 rounded-lg border-2 border-bus/60 bg-paper px-3.5 py-2.5 font-mono text-[11px] font-bold tracking-wide text-bus uppercase shadow-print-sm hover:bg-bus hover:text-paper"
+                  >
+                    <Icon name="download" size={13} strokeWidth={2.3} />
+                    Baixar PDF
+                  </button>
+                )}
                 <button
                   onClick={() => onOpenWorkbook(day)}
-                  className="btn-press flex items-center justify-center gap-1.5 rounded-lg border-2 border-ink bg-paper px-3.5 py-2.5 font-mono text-[11px] font-bold tracking-wide text-ink uppercase shadow-print-sm"
+                  className="btn-press flex items-center justify-center gap-1.5 rounded-lg border-2 border-ink/30 bg-paper px-3.5 py-2.5 font-mono text-[11px] font-bold tracking-wide text-ink uppercase shadow-print-sm"
                 >
                   <Icon name="pen" size={13} strokeWidth={2.2} />
                   Caderno{activeErrorsCount > 0 ? ` (${activeErrorsCount} erros)` : ""}
                 </button>
                 <button
                   onClick={onGenerate}
-                  className="btn-press flex items-center justify-center gap-1.5 rounded-lg border-2 border-mustard bg-mustard/25 px-3.5 py-2.5 font-mono text-[11px] font-bold tracking-wide text-ink uppercase shadow-print-sm"
+                  className="btn-press flex items-center justify-center gap-1.5 rounded-lg border-2 border-mustard/70 bg-mustard/20 px-3.5 py-2.5 font-mono text-[11px] font-bold tracking-wide text-mustard uppercase shadow-print-sm"
                 >
                   <Icon name="play" size={13} strokeWidth={2.2} />
                   Gerar lição do dia
@@ -328,53 +408,6 @@ export function PlanView({
           </div>
         </div>
       </section>
-
-      {/* Acesso direto às Aulas Oficiais do Drive */}
-      {driveLessons.length > 0 && (
-        <section className="fade-up rounded-xl border-2 border-mustard bg-mustard/10 p-4 shadow-print-sm">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <p className="font-mono text-[10px] font-bold tracking-[0.2em] text-ink uppercase">
-                ★ Material Sincronizado do Google Drive · {project.projectTitle}
-              </p>
-              <p className="mt-0.5 text-[12.5px] text-ink-soft">
-                Acesso direto às aulas completas com diálogo 31+, auditoria lexical, gramática contrastiva, exercícios Ex. 1–5, conversação de 5 turnos e Missão do Dia.
-              </p>
-            </div>
-          </div>
-          <div className="mt-3 flex flex-wrap gap-2.5">
-            {driveLessons.map((dl) => (
-              <div
-                key={`${dl.lang}:${dl.day}`}
-                className="flex flex-wrap items-center gap-2 rounded-lg border-2 border-ink/20 bg-card px-3 py-2 shadow-print-sm"
-              >
-                <div className="leading-tight">
-                  <p className="font-mono text-[9.5px] font-bold tracking-[0.14em] text-cobalt uppercase">
-                    ★ {project.dayWord} {String(dl.day).padStart(3, "0")} · {dl.stageLabel} ({dl.cefr})
-                  </p>
-                  <p className="font-display text-[13.5px] font-extrabold text-ink">
-                    {dl.title} <span className="font-sans text-[12px] font-normal text-ink-soft">— {dl.titlePt}</span>
-                  </p>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <button
-                    onClick={() => onOpenDay(dl.day)}
-                    className="btn-press rounded-md border-2 border-ink bg-navy px-2.5 py-1 font-mono text-[10px] font-bold text-paper uppercase"
-                  >
-                    Abrir Aula
-                  </button>
-                  <button
-                    onClick={() => onOpenWorkbook(dl.day)}
-                    className="btn-press rounded-md border-2 border-ink bg-mustard px-2.5 py-1 font-mono text-[10px] font-bold text-ink uppercase"
-                  >
-                    Exercícios ({dl.units.length})
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
 
       {/* Grade das 15 Ilhas organizadas nas 3 Fases */}
       {phases.map((phase) => (
