@@ -174,6 +174,19 @@ export function RealAtlasMap({
   };
 
   const scaleMeta = SCALE_TABS[scale - 1];
+  const osmUrl = `https://www.openstreetmap.org/?mlat=${activeInfo.lat.toFixed(6)}&mlon=${activeInfo.lon.toFixed(6)}#map=${zoom}/${centerLat.toFixed(6)}/${centerLon.toFixed(6)}`;
+
+  const openOsmAt = (lat: number, lon: number) => {
+    window.open(
+      `https://www.openstreetmap.org/?mlat=${lat.toFixed(6)}&mlon=${lon.toFixed(6)}#map=${Math.max(zoom, 15)}/${lat.toFixed(6)}/${lon.toFixed(6)}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
+  };
+
+  const openOsmSite = () => {
+    window.open(osmUrl, "_blank", "noopener,noreferrer");
+  };
 
   return (
     <section className="flex flex-col gap-3">
@@ -263,10 +276,13 @@ export function RealAtlasMap({
           </span>
         </div>
 
-        {/* viewport Web Mercator (EPSG:3857) com tiles OSM + vetores SVG subpixel */}
+        {/* viewport Web Mercator (EPSG:3857) com tiles OSM + vetores SVG subpixel — clicável para abrir OpenStreetMap */}
         <div
-          className="relative w-full overflow-hidden bg-[#dce8e2]"
+          className="group relative w-full cursor-pointer overflow-hidden bg-[#dce8e2]"
           style={{ aspectRatio: `${vpW} / ${vpH}`, maxHeight: compact ? "260px" : "420px" }}
+          onClick={openOsmSite}
+          onDoubleClick={openOsmSite}
+          title="Clique (ou dê dois cliques) sobre o mapa para abrir este local no OpenStreetMap"
         >
           {/* fallback cartográfico offline sutil */}
           <div className="paper-grid pointer-events-none absolute inset-0 opacity-70" />
@@ -278,7 +294,7 @@ export function RealAtlasMap({
               className="h-full w-full"
               preserveAspectRatio="xMidYMid slice"
               role="img"
-              aria-label={`Mapa cartográfico real de ${spot.city}, ${spot.country} (${scaleMeta.label})`}
+              aria-label={`Mapa cartográfico real de ${spot.city}, ${spot.country} (${scaleMeta.label}) — clique para abrir no OpenStreetMap`}
             >
               {/* Tiles OSM posicionados em coordenadas exatas Web Mercator */}
               <g opacity={0.94}>
@@ -363,7 +379,12 @@ export function RealAtlasMap({
                       key={s.island}
                       transform={`translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`}
                       className="cursor-pointer"
-                      onClick={() => {
+                      onDoubleClick={(e) => {
+                        e.stopPropagation();
+                        openOsmAt(s.lat, s.lon);
+                      }}
+                      onClick={(e) => {
+                        e.stopPropagation();
                         if (!islandOverride) setSelectedIsland(s.island);
                         setPickedMarker({
                           title: `${islandTag(s.island)} · ${s.city}`,
@@ -406,7 +427,12 @@ export function RealAtlasMap({
                       key={c.id}
                       transform={`translate(${pt.x.toFixed(1)}, ${(pt.y - 14).toFixed(1)})`}
                       className="cursor-pointer"
-                      onClick={() =>
+                      onDoubleClick={(e) => {
+                        e.stopPropagation();
+                        openOsmAt(c.lat, c.lon);
+                      }}
+                      onClick={(e) => {
+                        e.stopPropagation();
                         setPickedMarker({
                           title: `${c.name} (${c.age} ${project.ageUnit} · Elenco 31+)`,
                           subtitle: `${c.profPt} · ${c.city}`,
@@ -414,8 +440,8 @@ export function RealAtlasMap({
                           lat: c.lat,
                           lon: c.lon,
                           castText: `“${c.quote.fr}”`,
-                        })
-                      }
+                        });
+                      }}
                     >
                       <rect
                         x={-34}
@@ -446,7 +472,10 @@ export function RealAtlasMap({
                 <g
                   transform={`translate(${mainPt.x.toFixed(1)}, ${mainPt.y.toFixed(1)})`}
                   className="cursor-pointer"
-                  onClick={() => setPickedMarker(null)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    openOsmSite();
+                  }}
                 >
                   <circle r={16} fill="#d7263d" opacity={0.22} />
                   <circle r={7} fill="#d7263d" stroke="#fffdf4" strokeWidth={2.4} />
@@ -500,14 +529,26 @@ export function RealAtlasMap({
             </svg>
           </div>
 
+          {/* Selo interativo no topo direito: abrir no OpenStreetMap */}
+          <a
+            href={osmUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="absolute top-3 right-3 flex items-center gap-1.5 rounded-md border-2 border-ink bg-card/95 px-2.5 py-1 font-mono text-[9.5px] font-bold text-ink uppercase shadow-print-sm transition-transform group-hover:scale-[1.03] hover:bg-mustard"
+          >
+            <Icon name="globe" size={12} strokeWidth={2.2} />
+            Abrir no OpenStreetMap ↗
+          </a>
+
           {tileErrors >= tiles.length && tiles.length > 0 && (
-            <div className="absolute top-3 right-3 rounded-md border border-ink/25 bg-card/95 px-2.5 py-1 font-mono text-[9.5px] font-semibold text-ink-soft">
+            <div className="absolute top-12 right-3 rounded-md border border-ink/25 bg-card/95 px-2.5 py-1 font-mono text-[9.5px] font-semibold text-ink-soft">
               Modo offline: grade vetorial EPSG:3857 ativa
             </div>
           )}
         </div>
 
-        {/* Barra inferior interativa: hierarquia completa + elenco 31+ + ação */}
+        {/* Barra inferior interativa: hierarquia completa + elenco 31+ + links externos + ação */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-ink/12 bg-paper px-3.5 py-2.5">
           <div className="min-w-0 flex-1">
             <p className="font-display text-[14px] font-extrabold leading-tight text-ink">
@@ -519,17 +560,28 @@ export function RealAtlasMap({
                 Elenco 31+: {activeInfo.castText}
               </p>
             )}
-            {activeInfo.wikiUrl && (
+            <div className="mt-1 flex flex-wrap items-center gap-3">
               <a
-                href={activeInfo.wikiUrl}
+                href={osmUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-1 inline-flex items-center gap-1 font-mono text-[10px] font-bold text-cobalt underline decoration-cobalt/40 hover:decoration-cobalt"
+                className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-navy underline decoration-navy/40 hover:decoration-navy"
               >
-                <Icon name="globe" size={11} strokeWidth={2.2} />
-                Wikipedia (EN): página do local
+                <Icon name="pin" size={11} strokeWidth={2.2} />
+                OpenStreetMap (site do mapa ↗)
               </a>
-            )}
+              {activeInfo.wikiUrl && (
+                <a
+                  href={activeInfo.wikiUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-cobalt underline decoration-cobalt/40 hover:decoration-cobalt"
+                >
+                  <Icon name="globe" size={11} strokeWidth={2.2} />
+                  Wikipedia (EN): página do local
+                </a>
+              )}
+            </div>
           </div>
           {!compact && onSelectIsland && (
             <button
