@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { activeLang, islandTag, localizeNames } from "../data/content";
 import { getOdysseyProject } from "../data/odyssey";
+import { getDriveLesson, listDriveLessonsForLang } from "../data/driveLessons";
 import {
   countWordsForLang,
   evaluateEssayAnswer,
@@ -33,6 +34,7 @@ interface WorkbookItem {
   options?: string[];
   correctIndex?: number;
   expectedText?: string;
+  extraAccepted?: string[];
   reading?: string;
   rule: string;
   minWords?: number;
@@ -46,6 +48,7 @@ interface WorkbookUnit {
   kind: UnitKind;
   title: string;
   subtitle: string;
+  isOfficialDrive?: boolean;
   readingPassage?: { speaker: string; target: string; pt: string }[];
   items: WorkbookItem[];
 }
@@ -59,6 +62,7 @@ function buildUnitsForDay(
   const info = getDayInfo(day, lang);
   const pairs = getDayPairs(day, lang);
   const wk = info.weekData;
+  const driveLesson = getDriveLesson(lang, day);
   const units: WorkbookUnit[] = [];
 
   // 0. Bloco R — Reforço Inédito automático sempre que houver erros de aulas anteriores na fila!
@@ -84,7 +88,41 @@ function buildUnitsForDay(
     });
   }
 
-  // 1. Unidade MCQ — Gramática & Uso
+  // Se houver Aula Oficial do Drive para este idioma + dia, carrega os exercícios oficiais Ex. 1..5
+  if (driveLesson) {
+    const passage = driveLesson.dialogue.map((line) => ({
+      speaker: line.speaker,
+      target: line.target,
+      pt: line.pt,
+    }));
+    for (const u of driveLesson.units) {
+      units.push({
+        id: u.id,
+        day: driveLesson.day,
+        island: driveLesson.island,
+        kind: u.kind,
+        title: u.title,
+        subtitle: u.subtitle,
+        isOfficialDrive: true,
+        readingPassage: u.kind === "reading" ? passage : undefined,
+        items: u.items.map((it) => ({
+          id: it.id,
+          prompt: it.prompt,
+          hint: it.hint,
+          options: it.options,
+          correctIndex: it.correctIndex,
+          expectedText: it.expectedText,
+          extraAccepted: it.extraAccepted,
+          reading: it.reading,
+          rule: it.rule,
+          minWords: it.minWords,
+        })),
+      });
+    }
+    return units;
+  }
+
+  // 1. Unidade MCQ — Gramática & Uso (Ex. 1)
   const quizItems: WorkbookItem[] =
     wk.quiz.length > 0
       ? wk.quiz.map((q, idx) => ({
@@ -109,12 +147,12 @@ function buildUnitsForDay(
     day,
     island: info.island,
     kind: "mcq",
-    title: `${project.dayWord} ${String(day).padStart(3, "0")} · Gramática & Uso (${quizItems.length})`,
+    title: `Ex. 1 · Gramática & Uso (${quizItems.length})`,
     subtitle: `${islandTag(info.island)} · ${info.blueprint.grammarPt}`,
     items: quizItems,
   });
 
-  // 2. Unidade Texto — Tradução Ativa PT-BR -> Idioma-alvo (usando os pares oficiais do dia)
+  // 2. Unidade Texto — Tradução Ativa PT-BR -> Idioma-alvo (Ex. 2 usando os pares oficiais do dia)
   const textSource =
     pairs.length > 0
       ? pairs.slice(0, 5)
@@ -131,7 +169,7 @@ function buildUnitsForDay(
     day,
     island: info.island,
     kind: "text",
-    title: `${project.dayWord} ${String(day).padStart(3, "0")} · Tradução Ativa PT-BR → ${project.idPrefix} (${textSource.length})`,
+    title: `Ex. 2 · Tradução Ativa PT-BR → ${project.idPrefix} (${textSource.length})`,
     subtitle: "Digite no idioma-alvo. Variantes naturais válidas recebem pontuação integral (+1).",
     items: textSource.map((p, idx) => ({
       id: `D${day}-T${idx + 1}`,
@@ -143,7 +181,34 @@ function buildUnitsForDay(
     })),
   });
 
-  // 3. Unidade Reading — Compreensão do Diálogo da Ilha
+  // 3. Unidade Texto — Transformação & Fixação Lexical (Ex. 3 com os pares restantes 6..8)
+  const extraPairs = pairs.length > 5 ? pairs.slice(5, 8) : wk.vocab.slice(5, 8).map((v, idx) => ({
+    id: `${project.idPrefix}-X${idx + 1}`,
+    target: v.fr,
+    pt: v.pt,
+    reading: v.ipa || undefined,
+    note: `Expressão complementar da ${islandTag(info.island)}.`,
+  }));
+  if (extraPairs.length > 0) {
+    units.push({
+      id: `d${day}_transform`,
+      day,
+      island: info.island,
+      kind: "text",
+      title: `Ex. 3 · Aplicação & Expansão (${extraPairs.length})`,
+      subtitle: "Escreva a frase completa em contexto comunicativo sem consulta.",
+      items: extraPairs.map((p, idx) => ({
+        id: `D${day}-X${idx + 1}`,
+        prompt: `Como você expressa em ${project.name.toLowerCase()}: “${p.pt}”?`,
+        hint: p.id ? `Par oficial ${p.id}` : undefined,
+        expectedText: p.target,
+        reading: p.reading,
+        rule: p.note ?? `Estrutura-alvo: «${p.target}».`,
+      })),
+    });
+  }
+
+  // 4. Unidade Reading — Compreensão do Diálogo da Ilha (Ex. 4)
   if (wk.dialogue.length >= 2) {
     const passage = wk.dialogue.slice(0, 6).map((d) => ({
       speaker: d.who === "you" ? "Você" : d.speaker ?? wk.localName,
@@ -156,7 +221,6 @@ function buildUnitsForDay(
         .map((x) => x.pt)
         .slice(0, 2);
       const opts = [line.pt, ...distractors, "Nenhuma das alternativas no diálogo"];
-      // rotação determinística simples
       const rot = (day + idx) % opts.length;
       const rotated = [...opts.slice(rot), ...opts.slice(0, rot)];
       return {
@@ -172,21 +236,21 @@ function buildUnitsForDay(
       day,
       island: info.island,
       kind: "reading",
-      title: `${project.dayWord} ${String(day).padStart(3, "0")} · Leitura & Diálogo (${readQs.length})`,
+      title: `Ex. 4 · Leitura & Diálogo (${readQs.length})`,
       subtitle: `${localizeNames(wk.title)} — ${wk.city}`,
       readingPassage: passage,
       items: readQs,
     });
   }
 
-  // 4. Unidade Essay — Produção Escrita (sem consulta)
+  // 5. Unidade Essay — Produção Escrita (Ex. 5 sem consulta)
   const minWords = project.cefrStart === "B1" ? 30 : 12;
   units.push({
     id: `d${day}_essay`,
     day,
     island: info.island,
     kind: "essay",
-    title: `${project.dayWord} ${String(day).padStart(3, "0")} · Produção Escrita`,
+    title: `Ex. 5 · Produção Escrita`,
     subtitle: `Escrita ativa em ${project.name.toLowerCase()} (mín. ${minWords} ${lang === "zh" || lang === "ja" ? "caracteres/palavras" : "palavras"}).`,
     items: [
       {
@@ -214,9 +278,11 @@ export function WorkbookView({
   const toast = useToast();
   const lang = activeLang();
   const project = getOdysseyProject(lang);
+  const driveLessons = listDriveLessonsForLang(lang);
 
   const defaultDay = initialDay ?? Math.min(prog.currentDay, 90);
   const [selectedDay, setSelectedDay] = useState<number>(defaultDay);
+  const activeDriveLesson = getDriveLesson(lang, selectedDay);
   const units = useMemo(() => buildUnitsForDay(selectedDay, prog), [selectedDay, prog]);
 
   const [activeUnitId, setActiveUnitId] = useState<string>(units[0]?.id ?? "");
@@ -224,10 +290,23 @@ export function WorkbookView({
 
   const [drafts, setDrafts] = useState<Record<string, Record<string, string>>>({});
   const [showYamlPanel, setShowYamlPanel] = useState(false);
+  const [showAnswerKey, setShowAnswerKey] = useState(false);
   const activeInputRef = useRef<{ itemId: string; el: HTMLInputElement | HTMLTextAreaElement | null }>({
     itemId: "",
     el: null,
   });
+
+  const selectDay = (nextD: number) => {
+    setSelectedDay(nextD);
+    setShowAnswerKey(false);
+    const nextUnits = buildUnitsForDay(nextD, prog);
+    setActiveUnitId(nextUnits[0]?.id ?? "");
+  };
+
+  const selectUnit = (unitId: string) => {
+    setActiveUnitId(unitId);
+    setShowAnswerKey(false);
+  };
 
   const closedMap = prog.progress.workbook.closedUnits;
   const closedRecord = activeUnit ? closedMap[activeUnit.id] : undefined;
@@ -357,6 +436,7 @@ export function WorkbookView({
           lang,
           item.rule,
           item.reading,
+          item.extraAccepted ?? [],
         );
         score += outcome.points;
         results[item.id] = {
@@ -462,19 +542,17 @@ export function WorkbookView({
                 <span className="text-paper/70 uppercase">Aula:</span>
                 <select
                   value={selectedDay}
-                  onChange={(e) => {
-                    const nextD = Number(e.target.value);
-                    setSelectedDay(nextD);
-                    const nextUnits = buildUnitsForDay(nextD, prog);
-                    setActiveUnitId(nextUnits[0]?.id ?? "");
-                  }}
+                  onChange={(e) => selectDay(Number(e.target.value))}
                   className="bg-transparent font-bold text-paper outline-none"
                 >
                   {Array.from({ length: ISLANDS_TOTAL * DAYS_PER_ISLAND }, (_, i) => i + 1).map((d) => {
                     const di = getDayInfo(d, lang);
+                    const hasDrive = Boolean(getDriveLesson(lang, d));
                     return (
                       <option key={d} value={d} className="text-ink">
+                        {hasDrive ? "★ " : ""}
                         {project.dayWord} {String(d).padStart(3, "0")} · {islandTag(di.island)} ({di.stage.label})
+                        {hasDrive ? " · Drive" : ""}
                       </option>
                     );
                   })}
@@ -489,6 +567,31 @@ export function WorkbookView({
               </button>
             </div>
           </div>
+
+          {driveLessons.length > 0 && (
+            <div className="relative mt-4 flex flex-wrap items-center gap-2 rounded-lg border border-mustard/40 bg-paper/8 px-3 py-2">
+              <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-mustard uppercase">
+                ★ Aulas Oficiais do Drive:
+              </span>
+              {driveLessons.map((dl) => {
+                const active = selectedDay === dl.day;
+                return (
+                  <button
+                    key={`${dl.lang}:${dl.day}`}
+                    type="button"
+                    onClick={() => selectDay(dl.day)}
+                    className={`btn-press rounded-md border px-2.5 py-1 font-mono text-[10.5px] font-bold transition-colors ${
+                      active
+                        ? "border-mustard bg-mustard text-ink"
+                        : "border-paper/30 bg-paper/10 text-paper hover:bg-paper/20"
+                    }`}
+                  >
+                    ★ {project.dayWord} {String(dl.day).padStart(3, "0")} — {dl.title}
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
           {/* 4 KPIs obrigatórios */}
           <div className="relative mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -536,6 +639,7 @@ export function WorkbookView({
           <div className="rounded-xl border-2 border-ink/20 bg-card p-4 shadow-print-sm">
             <h2 className="font-mono text-[10.5px] font-bold tracking-[0.18em] text-ink-soft uppercase">
               Unidades — {project.dayWord} {String(selectedDay).padStart(3, "0")}
+              {activeDriveLesson ? " · ★ Drive" : ""}
             </h2>
             <div className="mt-2.5 flex flex-col gap-1.5">
               {units.map((u) => {
@@ -545,7 +649,7 @@ export function WorkbookView({
                 return (
                   <button
                     key={u.id}
-                    onClick={() => setActiveUnitId(u.id)}
+                    onClick={() => selectUnit(u.id)}
                     className={`btn-press flex items-center justify-between gap-2 rounded-lg border-2 px-3 py-2 text-left transition-all ${
                       isSel
                         ? "border-ink bg-ink text-paper shadow-print-sm"
@@ -620,9 +724,16 @@ export function WorkbookView({
           <section className="flex flex-col gap-4 rounded-xl border-2 border-ink/20 bg-card p-5 shadow-print-sm">
             <header className="flex flex-wrap items-start justify-between gap-3 border-b-2 border-ink/10 pb-3">
               <div>
-                <p className="font-mono text-[10px] font-bold tracking-[0.18em] text-ink-soft uppercase">
-                  {islandTag(activeUnit.island)} · {activeUnit.subtitle}
-                </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="font-mono text-[10px] font-bold tracking-[0.18em] text-ink-soft uppercase">
+                    {islandTag(activeUnit.island)} · {activeUnit.subtitle}
+                  </p>
+                  {activeUnit.isOfficialDrive && (
+                    <span className="rounded-full border border-mustard bg-mustard/20 px-2 py-0.5 font-mono text-[9px] font-bold text-ink uppercase">
+                      ★ Material Oficial do Drive
+                    </span>
+                  )}
+                </div>
                 <h2 className="mt-0.5 font-display text-xl font-extrabold tracking-tight">
                   {activeUnit.title}
                 </h2>
@@ -838,7 +949,7 @@ export function WorkbookView({
                   {nextPendingUnit && (
                     <button
                       type="button"
-                      onClick={() => setActiveUnitId(nextPendingUnit.id)}
+                      onClick={() => selectUnit(nextPendingUnit.id)}
                       className="btn-press flex items-center gap-1.5 rounded-lg border-2 border-ink bg-navy px-4 py-2 font-mono text-[11px] font-bold tracking-wide text-paper uppercase shadow-print-sm"
                     >
                       Próxima unidade pendente
@@ -848,7 +959,15 @@ export function WorkbookView({
                 </div>
               )}
 
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowAnswerKey((v) => !v)}
+                  className="btn-press rounded-lg border-2 border-ink/25 bg-paper px-3 py-2 font-mono text-[10.5px] font-bold uppercase hover:border-ink"
+                  title="Gabarito isolado — só abra após concluir sua tentativa"
+                >
+                  {showAnswerKey ? "Ocultar Anexo (Gabarito)" : "Anexo: Gabarito de Referência"}
+                </button>
                 <button
                   type="button"
                   onClick={handleCopyYaml}
@@ -865,6 +984,46 @@ export function WorkbookView({
                 </button>
               </div>
             </footer>
+
+            {/* Anexo Isolado — Gabarito de Referência (sempre recolhido por padrão) */}
+            {showAnswerKey && (
+              <div className="rounded-xl border-2 border-dashed border-ink/30 bg-paper p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="font-mono text-[10px] font-bold tracking-[0.18em] text-navy uppercase">
+                    Anexo Isolado — Gabarito de Referência · {activeUnit.title}
+                  </p>
+                  {!isClosed && (
+                    <span className="rounded-full bg-mustard/25 px-2 py-0.5 font-mono text-[9.5px] font-bold text-ink">
+                      Dica pedagógica: tente responder antes de consultar
+                    </span>
+                  )}
+                </div>
+                <ul className="mt-3 space-y-2 text-[12.5px]">
+                  {activeUnit.items.map((item, idx) => {
+                    const expected =
+                      item.options && item.correctIndex !== undefined
+                        ? item.options[item.correctIndex]
+                        : item.expectedText ?? `Produção livre (>= ${item.minWords ?? 12} palavras)`;
+                    return (
+                      <li key={item.id} className="rounded-lg border border-ink/15 bg-card p-2.5">
+                        <p className="font-mono text-[10px] font-bold text-ink-soft">
+                          {idx + 1}. [{item.id}]
+                        </p>
+                        <p className="mt-0.5 font-display text-[13.5px] font-bold text-leaf">
+                          {expected}
+                        </p>
+                        {item.extraAccepted && item.extraAccepted.length > 0 && (
+                          <p className="mt-0.5 text-[11.5px] text-cobalt">
+                            Variantes aceitas (+1): {item.extraAccepted.join(" · ")}
+                          </p>
+                        )}
+                        <p className="mt-0.5 text-[12px] text-ink-soft">{item.rule}</p>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
 
             {/* Painel de Exportação Boletim YAML */}
             {showYamlPanel && (

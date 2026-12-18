@@ -67,6 +67,10 @@ export interface LangProgress {
   copies: Record<number, boolean>;
   cards: Record<string, { b: number; t: number }>;
   workbook: WorkbookState;
+  /** Checklist interativo "Missão do Dia" por aula (`day:idx` -> marcado). */
+  missionChecks: Record<string, boolean>;
+  /** Respostas rascunhadas na prática de Conversação Diária (`day:idx` -> texto). */
+  conversationNotes: Record<string, string>;
 }
 
 export interface Store {
@@ -74,7 +78,7 @@ export interface Store {
   langs: Record<string, LangProgress>;
 }
 
-export const STORE_KEY = "odyssey:store:v3";
+export const STORE_KEY = "odyssey:store:v4";
 const LEGACY_STORE_KEY = "rumo:store:v2";
 
 function freshWorkbook(): WorkbookState {
@@ -91,6 +95,8 @@ function freshLang(): LangProgress {
     copies: {},
     cards: {},
     workbook: freshWorkbook(),
+    missionChecks: {},
+    conversationNotes: {},
   };
 }
 
@@ -105,6 +111,12 @@ function normalizeLang(raw?: Partial<LangProgress>): LangProgress {
     verbs: raw.verbs && typeof raw.verbs === "object" ? raw.verbs : {},
     copies: raw.copies && typeof raw.copies === "object" ? raw.copies : {},
     cards: raw.cards && typeof raw.cards === "object" ? raw.cards : {},
+    missionChecks:
+      raw.missionChecks && typeof raw.missionChecks === "object" ? raw.missionChecks : {},
+    conversationNotes:
+      raw.conversationNotes && typeof raw.conversationNotes === "object"
+        ? raw.conversationNotes
+        : {},
     workbook: {
       closedUnits: wb.closedUnits && typeof wb.closedUnits === "object" ? wb.closedUnits : {},
       errorQueue: Array.isArray(wb.errorQueue) ? wb.errorQueue : [],
@@ -137,8 +149,9 @@ function load(): Store {
   try {
     const v3 = parseStoreRaw(localStorage.getItem(STORE_KEY));
     if (v3) return v3;
-    const legacy = parseStoreRaw(localStorage.getItem(LEGACY_STORE_KEY));
-    if (legacy) return legacy;
+    // Reset geral único: versões anteriores (v3 / rumo v2) são descartadas para começar do zero.
+    localStorage.removeItem(LEGACY_STORE_KEY);
+    localStorage.removeItem("odyssey:store:v3");
   } catch {
     /* fallback em memória */
   }
@@ -185,6 +198,8 @@ export interface UseProgressReturn {
     essay?: WrittenProductionRecord,
     practicedErrorIds?: string[],
   ) => void;
+  toggleMissionCheck: (day: number, idx: number) => void;
+  saveConversationNote: (day: number, idx: number, text: string) => void;
   level: number;
 }
 
@@ -419,6 +434,38 @@ export function useProgress(): UseProgressReturn {
     [lang],
   );
 
+  const toggleMissionCheck = useCallback(
+    (day: number, idx: number) => {
+      if (!lang) return;
+      const key = `${day}:${idx}`;
+      setStore((prev) => {
+        const p = normalizeLang(prev.langs[lang]);
+        const nextChecks = { ...p.missionChecks, [key]: !p.missionChecks[key] };
+        return {
+          ...prev,
+          langs: { ...prev.langs, [lang]: { ...p, missionChecks: nextChecks } },
+        };
+      });
+    },
+    [lang],
+  );
+
+  const saveConversationNote = useCallback(
+    (day: number, idx: number, text: string) => {
+      if (!lang) return;
+      const key = `${day}:${idx}`;
+      setStore((prev) => {
+        const p = normalizeLang(prev.langs[lang]);
+        const nextNotes = { ...p.conversationNotes, [key]: text };
+        return {
+          ...prev,
+          langs: { ...prev.langs, [lang]: { ...p, conversationNotes: nextNotes } },
+        };
+      });
+    },
+    [lang],
+  );
+
   const exportStore = useCallback((): string => JSON.stringify(store, null, 2), [store]);
 
   const restoreStore = useCallback((json: string): boolean => {
@@ -450,6 +497,8 @@ export function useProgress(): UseProgressReturn {
     resetAll,
     gradeCard,
     closeWorkbookUnit,
+    toggleMissionCheck,
+    saveConversationNote,
     exportStore,
     restoreStore,
     level: levelFromXp(progress.xp),

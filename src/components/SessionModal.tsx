@@ -24,6 +24,15 @@ import {
 } from "../data/content";
 import { getOdysseyProject } from "../data/odyssey";
 import { getIslandGeo } from "../data/geo";
+import {
+  type DriveConversationPrompt,
+  type DriveDialogueLine,
+  type DriveGrammarRule,
+  type DriveLexicalRow,
+} from "../data/driveLessons";
+import { getLesson } from "../lib/lessonGenerator";
+import { buildOfficialAnkiCsv, type FlashCard } from "../lib/flashcards";
+import { saveFile } from "../lib/save";
 import { Icon, type IconName } from "./Icons";
 import { useToast } from "./Toasts";
 import { Avatar } from "./Avatar";
@@ -132,8 +141,20 @@ function Certificate({ xp, examXp }: { xp: number; examXp: number }) {
 
 /* ------------------ 8 Pares Bilíngues Oficiais do Dia ----------------- */
 
-function OfficialPairsDeck({ pairs, color }: { pairs: DayCardPair[]; color: string }) {
-  const project = getOdysseyProject(activeLang());
+function OfficialPairsDeck({
+  pairs,
+  color,
+  day,
+  island,
+}: {
+  pairs: DayCardPair[];
+  color: string;
+  day: number;
+  island: number;
+}) {
+  const lang = activeLang();
+  const project = getOdysseyProject(lang);
+  const toast = useToast();
   const [flipped, setFlipped] = useState<Set<number>>(new Set());
   const [reverseMode, setReverseMode] = useState(false);
   const [showReading, setShowReading] = useState(!project.hideReadingOnFrontByDefault);
@@ -146,6 +167,32 @@ function OfficialPairsDeck({ pairs, color }: { pairs: DayCardPair[]; color: stri
       return n;
     });
 
+  const handleDownloadDayCsv = async () => {
+    const cards: FlashCard[] = pairs.map((p) => ({
+      id: `${lang}:official:${p.id}`,
+      officialId: p.id,
+      lang,
+      kind: "official",
+      word: p.target,
+      reading: p.reading,
+      pt: p.pt,
+      cefr: p.cefr,
+      note: p.note,
+      island,
+      day,
+      week: island,
+      unlocked: true,
+    }));
+    const csv = buildOfficialAnkiCsv(cards, lang);
+    const filename = `${lang}_island${String(island).padStart(2, "0")}_day${String(day).padStart(3, "0")}.csv`;
+    try {
+      await saveFile(filename, csv, "text/csv;charset=utf-8");
+      toast(`Anki CSV (;) salvo: ${filename}`, "success");
+    } catch {
+      /* cancelado */
+    }
+  };
+
   if (!pairs.length) return null;
 
   return (
@@ -155,7 +202,7 @@ function OfficialPairsDeck({ pairs, color }: { pairs: DayCardPair[]; color: stri
           <strong className="text-ink">{pairs.length} pares bilíngues oficiais</strong>{" "}
           ({pairs[0].id}–{pairs[pairs.length - 1].id}) · toque para virar
         </p>
-        <div className="flex gap-1.5">
+        <div className="flex flex-wrap gap-1.5">
           <button
             onClick={() => {
               setReverseMode((r) => !r);
@@ -170,6 +217,14 @@ function OfficialPairsDeck({ pairs, color }: { pairs: DayCardPair[]; color: stri
             className="btn-press rounded-md border-2 border-ink/20 bg-card px-2 py-0.5 font-mono text-[9.5px] font-bold uppercase"
           >
             {project.readingLabel}: {showReading ? "ON" : "OFF"}
+          </button>
+          <button
+            onClick={handleDownloadDayCsv}
+            className="btn-press flex items-center gap-1 rounded-md border-2 border-ink bg-mustard/30 px-2 py-0.5 font-mono text-[9.5px] font-bold text-ink uppercase"
+            title="Baixar CSV oficial delimitado por ponto-e-vírgula (;) para importar no Anki"
+          >
+            <Icon name="download" size={11} strokeWidth={2.4} />
+            Anki CSV (;)
           </button>
         </div>
       </div>
@@ -528,6 +583,336 @@ function GenQuiz({
   );
 }
 
+/* --------------- Painéis Oficiais do Projeto Drive ------------------- */
+
+function LexicalAuditTable({
+  source,
+  rows,
+}: {
+  source: string;
+  rows: DriveLexicalRow[];
+}) {
+  if (!rows.length) return null;
+  return (
+    <section className="rounded-xl border-2 border-ink/15 bg-card p-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <p className="font-mono text-[10px] font-bold tracking-[0.2em] text-navy uppercase">
+          Controle Lexical · Frequência Auditada
+        </p>
+        <span className="font-mono text-[9.5px] text-ink-soft">{source}</span>
+      </div>
+      <div className="mt-2.5 overflow-x-auto">
+        <table className="w-full border-collapse text-left text-[12.5px]">
+          <thead>
+            <tr className="border-b-2 border-ink/15 font-mono text-[9.5px] tracking-[0.14em] text-ink-soft uppercase">
+              <th className="py-1.5 pr-3">Lema</th>
+              <th className="py-1.5 pr-3">Classe</th>
+              <th className="py-1.5 pr-3">PT-BR</th>
+              <th className="py-1.5 pr-3">Faixa / Rank</th>
+              <th className="py-1.5">Nota</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r, i) => (
+              <tr key={i} className="border-b border-ink/10 last:border-b-0">
+                <td className="py-1.5 pr-3 font-display font-bold text-ink">{r.lemma}</td>
+                <td className="py-1.5 pr-3 font-mono text-[10.5px] text-ink-soft">{r.pos}</td>
+                <td className="py-1.5 pr-3 text-ink">{r.pt}</td>
+                <td className="py-1.5 pr-3 font-mono text-[10.5px] font-semibold text-cobalt">
+                  {r.rank}
+                </td>
+                <td className="py-1.5 text-[11.5px] text-ink-soft">{r.note ?? "—"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+function ContrastiveGrammarCards({ rules }: { rules: DriveGrammarRule[] }) {
+  if (!rules.length) return null;
+  return (
+    <section className="flex flex-col gap-2.5 rounded-xl border-2 border-ink/15 bg-card p-4">
+      <p className="font-mono text-[10px] font-bold tracking-[0.2em] text-cobalt uppercase">
+        Gramática Contrastiva ({getOdysseyProject(activeLang()).idPrefix} ↔ PT-BR)
+      </p>
+      <div className="grid gap-3">
+        {rules.map((rule, idx) => (
+          <div key={idx} className="rounded-lg border border-ink/15 bg-paper p-3">
+            <h4 className="font-display text-[14.5px] font-extrabold text-ink">{rule.title}</h4>
+            <p className="mt-1 text-[13px] leading-relaxed text-ink-soft">{rule.summary}</p>
+            {rule.examples.length > 0 && (
+              <ul className="mt-2 space-y-1">
+                {rule.examples.map((ex, ei) => (
+                  <li key={ei} className="flex items-start gap-2 text-[12.5px]">
+                    <button
+                      type="button"
+                      onClick={() => speak(ex.split("(")[0].split("—")[0].trim(), speechLang())}
+                      className="mt-0.5 shrink-0 text-ink-soft hover:text-bus"
+                      title="Ouvir exemplo"
+                    >
+                      <Icon name="volume" size={13} strokeWidth={2.2} />
+                    </button>
+                    <span className="font-display font-semibold text-ink">{ex}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function DriveDialoguePanel({
+  title,
+  context,
+  lines,
+  accent,
+}: {
+  title: string;
+  context: string;
+  lines: DriveDialogueLine[];
+  accent: string;
+}) {
+  const [showTrans, setShowTrans] = useState(false);
+  const [active, setActive] = useState<number | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const timeouts = useRef<number[]>([]);
+
+  useEffect(() => () => timeouts.current.forEach((t) => window.clearTimeout(t)), []);
+
+  const playAll = () => {
+    if (playing) {
+      stopSpeaking();
+      timeouts.current.forEach((t) => window.clearTimeout(t));
+      timeouts.current = [];
+      setPlaying(false);
+      setActive(null);
+      return;
+    }
+    setPlaying(true);
+    setShowTrans(true);
+    let acc = 250;
+    lines.forEach((line, i) => {
+      timeouts.current.push(
+        window.setTimeout(() => {
+          speak(line.target, speechLang());
+          setActive(i);
+        }, acc),
+      );
+      acc += 2800;
+    });
+    timeouts.current.push(
+      window.setTimeout(() => {
+        setPlaying(false);
+        setActive(null);
+      }, acc + 400),
+    );
+  };
+
+  return (
+    <section className="rounded-xl border-2 border-ink/15 bg-card p-4">
+      <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <p className="font-mono text-[10px] font-bold tracking-[0.2em] text-navy uppercase">
+            Diálogo Original (Elenco 31+) · Leitura em Voz Alta
+          </p>
+          <h4 className="mt-0.5 font-display text-[15.5px] font-extrabold text-ink">{title}</h4>
+          <p className="text-[12px] text-ink-soft italic">{context}</p>
+        </div>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={() => setShowTrans((s) => !s)}
+            className="btn-press rounded-md border-2 border-ink/20 bg-paper px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wide uppercase"
+          >
+            {showTrans ? "Ocultar PT-BR" : "Ver PT-BR"}
+          </button>
+          <button
+            type="button"
+            onClick={playAll}
+            className={`btn-press flex items-center gap-1.5 rounded-md border-2 border-ink px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wide uppercase ${
+              playing ? "bg-bus text-card" : "bg-paper"
+            }`}
+          >
+            <Icon name={playing ? "stop" : "play"} size={12} strokeWidth={2.4} />
+            {playing ? "Parar" : "Ouvir diálogo"}
+          </button>
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-2.5">
+        {lines.map((line, i) => {
+          const isYou = line.speaker.toLowerCase().includes("você");
+          return (
+            <div key={i} className={`flex ${isYou ? "justify-end" : "justify-start"}`}>
+              <div
+                className={`max-w-[92%] rounded-xl border-2 px-3.5 py-2.5 transition-all ${
+                  isYou ? "border-ink/25 bg-card" : "border-ink/15 bg-paper"
+                } ${active === i ? "-translate-y-0.5 shadow-print-sm" : ""}`}
+                style={active === i ? { borderColor: accent } : undefined}
+              >
+                <div className="mb-1 flex items-center gap-2">
+                  <span
+                    className="rounded px-1.5 py-0.5 font-mono text-[9.5px] font-bold tracking-[0.1em] uppercase"
+                    style={{
+                      background: `${isYou ? "#4c5f74" : accent}1f`,
+                      color: isYou ? "#4c5f74" : accent,
+                    }}
+                  >
+                    {line.speaker}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => speak(line.target, speechLang())}
+                    className="text-ink-soft hover:text-bus"
+                    title="Ouvir fala"
+                  >
+                    <Icon name="volume" size={14} strokeWidth={2} />
+                  </button>
+                </div>
+                <p className="font-display text-[15px] leading-snug font-semibold text-ink">
+                  {line.target}
+                </p>
+                {line.reading && (
+                  <p className="mt-0.5 font-mono text-[10.5px] text-cobalt">{line.reading}</p>
+                )}
+                {(showTrans || active === i) && (
+                  <p className="mt-1 text-[12.5px] text-ink-soft italic">{line.pt}</p>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function DailyConversationPanel({
+  day,
+  prompts,
+  prog,
+}: {
+  day: number;
+  prompts: DriveConversationPrompt[];
+  prog: UseProgressReturn;
+}) {
+  const project = getOdysseyProject(activeLang());
+  const [showHints, setShowHints] = useState(false);
+
+  return (
+    <section className="rounded-xl border-2 border-ink/15 bg-card p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <p className="font-mono text-[10px] font-bold tracking-[0.2em] text-bus uppercase">
+            Conversação Diária (5 turnos · até 10 min)
+          </p>
+          <p className="mt-0.5 text-[12.5px] text-ink-soft">
+            Ouça cada pergunta em voz alta, responda oralmente e registre seu rascunho em {project.name.toLowerCase()}.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setShowHints((v) => !v)}
+          className="btn-press rounded-md border-2 border-ink/20 bg-paper px-2.5 py-1 font-mono text-[10px] font-bold uppercase"
+        >
+          {showHints ? "Ocultar dicas PT-BR" : "Ver dicas PT-BR"}
+        </button>
+      </div>
+
+      <div className="mt-3 flex flex-col gap-3">
+        {prompts.map((q, idx) => {
+          const noteKey = `${day}:${idx}`;
+          const savedText = prog.progress.conversationNotes[noteKey] ?? "";
+          return (
+            <div key={idx} className="rounded-lg border border-ink/15 bg-paper p-3">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="font-mono text-[9.5px] font-bold tracking-[0.14em] text-cobalt uppercase">
+                    Turno {idx + 1}/5 · {q.speaker}
+                  </p>
+                  <p className="mt-0.5 font-display text-[14.5px] font-bold text-ink">
+                    {q.question}
+                  </p>
+                  {showHints && (
+                    <p className="mt-0.5 text-[12px] text-ink-soft italic">
+                      PT-BR: {q.ptHint} · <span className="font-mono not-italic text-cobalt">Foco: {q.focus}</span>
+                    </p>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => speak(q.question, speechLang())}
+                  className="btn-press grid h-8 w-8 shrink-0 place-items-center rounded-md border-2 border-ink/20 bg-card text-ink-soft hover:border-ink hover:text-bus"
+                  title="Ouvir pergunta"
+                >
+                  <Icon name="volume" size={14} strokeWidth={2.2} />
+                </button>
+              </div>
+              <input
+                type="text"
+                value={savedText}
+                onChange={(e) => prog.saveConversationNote(day, idx, e.target.value)}
+                placeholder={`Sua resposta oral/escrita em ${project.name.toLowerCase()}…`}
+                className="mt-2 w-full rounded-md border border-ink/20 bg-card px-2.5 py-1.5 text-[13px] outline-none focus:border-ink"
+              />
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function MissionChecklistPanel({
+  day,
+  items,
+  prog,
+}: {
+  day: number;
+  items: string[];
+  prog: UseProgressReturn;
+}) {
+  const completedCount = items.filter((_, i) => Boolean(prog.progress.missionChecks[`${day}:${i}`])).length;
+  return (
+    <section className="rounded-xl border-2 border-ink/20 bg-card p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="font-mono text-[10px] font-bold tracking-[0.2em] text-leaf uppercase">
+          Missão do Dia · Checklist Interativo
+        </p>
+        <span className="rounded-full border border-leaf/40 bg-leaf/10 px-2.5 py-0.5 font-mono text-[10px] font-bold text-leaf">
+          {completedCount}/{items.length} concluídos
+        </span>
+      </div>
+      <ul className="mt-2.5 flex flex-col gap-2">
+        {items.map((text, idx) => {
+          const checked = Boolean(prog.progress.missionChecks[`${day}:${idx}`]);
+          return (
+            <li key={idx}>
+              <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-ink/15 bg-paper px-3 py-2 text-[13px] transition-colors hover:border-ink/40">
+                <input
+                  type="checkbox"
+                  checked={checked}
+                  onChange={() => prog.toggleMissionCheck(day, idx)}
+                  className="mt-0.5 h-4 w-4 accent-leaf"
+                />
+                <span className={checked ? "text-ink-soft line-through" : "text-ink"}>
+                  {text}
+                </span>
+              </label>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 /* ----------------------------- modal --------------------------------- */
 
 interface Result {
@@ -562,6 +947,7 @@ export function SessionModal({
   const project = getOdysseyProject(lang);
   const info = getDayInfo(day, lang);
   const geo = getIslandGeo(lang, info.island);
+  const driveLesson = useMemo(() => getLesson(lang, day), [lang, day]);
   const meta = SESSION_META[info.type];
   const icon = SESSION_ICONS[info.type] as IconName;
   const week = info.weekData;
@@ -570,7 +956,7 @@ export function SessionModal({
   const [phase, setPhase] = useState<"session" | "result">("session");
   const [result, setResult] = useState<Result | null>(null);
   const [attempt, setAttempt] = useState(0);
-  const [showMapDay, setShowMapDay] = useState(info.type === "interaction");
+  const [showMapDay, setShowMapDay] = useState(info.type === "interaction" || Boolean(driveLesson));
   const bodyRef = useRef<HTMLDivElement>(null);
   const toast = useToast();
 
@@ -579,6 +965,38 @@ export function SessionModal({
     () => (["expansion", "connexion", "immersion"].includes(info.type) ? sessionQuestions(info, seed) : []),
     [info, seed],
   );
+
+  const conversationPrompts: DriveConversationPrompt[] = useMemo(() => {
+    if (driveLesson) return driveLesson.conversation;
+    const localChar = resolveSpeaker(week.localName);
+    const speaker = localChar ? `${localChar.name.split(" ")[0]} (${localChar.age})` : week.localName;
+    const basePairs = pairs.slice(0, 5);
+    if (basePairs.length >= 3) {
+      return basePairs.map((p, idx) => ({
+        speaker,
+        question: p.target,
+        ptHint: p.pt,
+        focus: `${p.id} · ${idx < 2 ? info.blueprint.grammarPt : info.blueprint.themePt}`,
+      }));
+    }
+    return week.dialogue.slice(0, 5).map((d) => ({
+      speaker,
+      question: d.fr,
+      ptHint: d.pt,
+      focus: info.blueprint.grammarPt,
+    }));
+  }, [driveLesson, week, pairs, info.blueprint.grammarPt, info.blueprint.themePt]);
+
+  const missionItems: string[] = useMemo(() => {
+    if (driveLesson) return driveLesson.missionChecklist;
+    const rangeTxt = info.cardRange ? ` (${info.cardRange.label})` : "";
+    return [
+      `Baixar e importar o arquivo Anki CSV (;) desta aula${rangeTxt}.`,
+      `Ler os pares oficiais e o diálogo de ${geo.city} em voz alta com áudio nativo (${speechLang()}).`,
+      `Resolver todas as unidades do Caderno Interativo (trava 100%) e revisar eventuais erros no Bloco R.`,
+      `Completar os 5 turnos de Conversação Diária (até 10 min) e exportar o Boletim YAML se desejar sincronizar com o chat.`,
+    ];
+  }, [driveLesson, info.cardRange, geo.city]);
 
   useEffect(() => {
     bodyRef.current?.scrollTo({ top: 0, behavior: "smooth" });
@@ -631,6 +1049,8 @@ export function SessionModal({
   const isStampDay = info.type === "immersion";
   const bodyColor = meta.color;
   const hasInteractiveQuiz = ["expansion", "connexion", "immersion"].includes(info.type);
+  const activeWikiUrl = driveLesson?.wikiUrl ?? geo.wikiUrl;
+  const activeLocationLabel = driveLesson?.locationLabel ?? `${geo.landmark} — ${geo.city}`;
 
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-5">
@@ -647,13 +1067,22 @@ export function SessionModal({
             <Icon name={icon} size={19} strokeWidth={2} />
           </span>
           <div className="min-w-0 flex-1 leading-tight">
-            <p className="font-mono text-[9.5px] font-bold tracking-[0.18em] text-ink-soft uppercase">
-              {project.dayWord} {String(day).padStart(3, "0")}/090 · {islandTag(info.island)} ·{" "}
-              {meta.label}
-              {info.cardRange ? ` · ${info.cardRange.label}` : ""}
-            </p>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <p className="font-mono text-[9.5px] font-bold tracking-[0.18em] text-ink-soft uppercase">
+                {project.dayWord} {String(day).padStart(3, "0")}/090 · {islandTag(info.island)} ·{" "}
+                {driveLesson ? driveLesson.stageLabel : meta.label}
+                {info.cardRange ? ` · ${info.cardRange.label}` : ""}
+              </p>
+              {driveLesson.source === "official" && (
+                <span className="rounded-full border border-mustard bg-mustard/25 px-2 py-0.5 font-mono text-[8.5px] font-bold text-ink uppercase">
+                  ★ Aula Oficial do Drive
+                </span>
+              )}
+            </div>
             <h2 className="truncate font-display text-[17px] font-extrabold tracking-tight">
-              {info.blueprint.themePt} — {geo.city} ({geo.country})
+              {driveLesson
+                ? `${driveLesson.title} (${driveLesson.titlePt})`
+                : `${info.blueprint.themePt} — ${geo.city} (${geo.country})`}
             </h2>
           </div>
 
@@ -688,7 +1117,7 @@ export function SessionModal({
         <div ref={bodyRef} className="slim-scroll flex-1 overflow-y-auto px-4 py-5 sm:px-6">
           {phase === "session" ? (
             <div key={`redo-${attempt}`} className="flex flex-col gap-4">
-              {/* Ficha narrativa + elenco 31+ + botão Map Day 4 escalas */}
+              {/* Ficha narrativa + elenco 31+ + Wikipedia (EN) + botão Map Day 4 escalas */}
               <div className="flex flex-wrap items-start justify-between gap-3 rounded-lg border-2 border-ink/12 bg-card px-3.5 py-3">
                 <div className="flex items-start gap-3">
                   <div className="flex shrink-0 -space-x-2 pt-1">
@@ -703,11 +1132,20 @@ export function SessionModal({
                   </div>
                   <div className="min-w-0">
                     <p className="font-mono text-[9.5px] font-bold tracking-[0.16em] uppercase" style={{ color: bodyColor }}>
-                      {uiStrings().recit} · {geo.street}, {geo.neighborhood}
+                      {uiStrings().recit} · {driveLesson ? driveLesson.locationLabel : `${geo.street}, ${geo.neighborhood}`}
                     </p>
                     <p className="mt-1 text-[13px] leading-relaxed text-ink-soft italic">
-                      {localizeNames(week.story)}
+                      {driveLesson ? driveLesson.dialogueContext : localizeNames(week.story)}
                     </p>
+                    <a
+                      href={activeWikiUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1.5 inline-flex items-center gap-1 font-mono text-[10px] font-bold text-cobalt underline decoration-cobalt/40 hover:decoration-cobalt"
+                    >
+                      <Icon name="globe" size={12} strokeWidth={2.2} />
+                      Wikipedia (EN): {activeLocationLabel}
+                    </a>
                   </div>
                 </div>
                 <button
@@ -719,14 +1157,63 @@ export function SessionModal({
                 </button>
               </div>
 
+              {/* Objetivos & Expressão do Dia (Aulas Oficiais do Drive) */}
+              {driveLesson && (
+                <div className="rounded-xl border-2 border-mustard/60 bg-mustard/10 p-4">
+                  <p className="font-mono text-[10px] font-bold tracking-[0.2em] text-ink uppercase">
+                    Objetivos da Aula · {driveLesson.cefr}
+                  </p>
+                  <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] leading-snug text-ink">
+                    {driveLesson.objectives.map((obj, idx) => (
+                      <li key={idx}>{obj}</li>
+                    ))}
+                  </ul>
+                  {driveLesson.expressionOfDay && (
+                    <div className="mt-3 rounded-lg border border-ink/15 bg-card px-3 py-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="font-mono text-[9.5px] font-bold tracking-[0.16em] text-cobalt uppercase">
+                          Expressão do Dia
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => speak(driveLesson.expressionOfDay!.target, speechLang())}
+                          className="text-ink-soft hover:text-bus"
+                          title="Ouvir expressão"
+                        >
+                          <Icon name="volume" size={14} strokeWidth={2.2} />
+                        </button>
+                      </div>
+                      <p className="mt-0.5 font-display text-[14.5px] font-bold text-ink">
+                        “{driveLesson.expressionOfDay.target}”
+                      </p>
+                      <p className="text-[12px] text-ink-soft italic">
+                        {driveLesson.expressionOfDay.pt}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )}
+
               {/* Módulo 2 — Mapa Cartográfico Real do Dia (4 escalas OSM) */}
               {showMapDay && <RealAtlasMap prog={prog} islandOverride={info.island} compact />}
 
-              {/* 8 pares oficiais do dia nos dias 1..5 */}
-              {pairs.length > 0 && <OfficialPairsDeck pairs={pairs} color={bodyColor} />}
+              {/* 8 pares oficiais do dia nos dias 1..5 + Exportação Anki CSV (;) */}
+              {pairs.length > 0 && (
+                <OfficialPairsDeck pairs={pairs} color={bodyColor} day={day} island={info.island} />
+              )}
 
-              {/* Conteúdo específico de cada etapa (1..6) */}
-              {info.type === "construction" && (
+              {/* Controle Lexical (Drive Oficial) */}
+              {driveLesson && (
+                <LexicalAuditTable
+                  source={driveLesson.lexicalSource}
+                  rows={driveLesson.lexicalAudit}
+                />
+              )}
+
+              {/* Gramática Contrastiva (Drive Oficial ou Etapa Construction) */}
+              {driveLesson ? (
+                <ContrastiveGrammarCards rules={driveLesson.grammarRules} />
+              ) : info.type === "construction" ? (
                 <div className="rounded-xl border-2 border-ink/15 bg-card p-4">
                   <p className="font-mono text-[10px] font-bold tracking-[0.2em] text-cobalt uppercase">
                     Gramática & Construção Contrastiva ({project.idPrefix} ↔ PT-BR)
@@ -736,10 +1223,46 @@ export function SessionModal({
                   </p>
                   <p className="mt-1.5 text-[13px] text-ink-soft">{week.tip}</p>
                 </div>
+              ) : null}
+
+              {/* Diálogo Original 31+ (sempre visível em aulas do Drive e no dia Interaction) */}
+              {driveLesson ? (
+                <DriveDialoguePanel
+                  title={driveLesson.dialogueTitle}
+                  context={driveLesson.dialogueContext}
+                  lines={driveLesson.dialogue}
+                  accent={bodyColor}
+                />
+              ) : info.type === "interaction" ? (
+                <DialogueScript week={week} />
+              ) : null}
+
+              {/* Conversação Diária (5 perguntas · até 10 min) */}
+              <DailyConversationPanel day={day} prompts={conversationPrompts} prog={prog} />
+
+              {/* Chamada direta para Exercícios Oficiais no Caderno Interativo */}
+              {driveLesson && (
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-ink bg-navy p-4 text-paper shadow-print-sm">
+                  <div>
+                    <p className="font-mono text-[10px] font-bold tracking-[0.2em] text-mustard uppercase">
+                      Caderno de Exercícios Oficial ({driveLesson.units.length} blocos)
+                    </p>
+                    <p className="mt-1 text-[13px] text-paper/80">
+                      {driveLesson.units.map((u) => u.title).join(" · ")}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onOpenWorkbook(day)}
+                    className="btn-press flex items-center gap-1.5 rounded-lg border-2 border-mustard bg-mustard px-4 py-2 font-mono text-[11px] font-bold text-ink uppercase shadow-print-sm"
+                  >
+                    <Icon name="pen" size={14} strokeWidth={2.2} />
+                    Resolver Ex. 1–{driveLesson.units.length}
+                  </button>
+                </div>
               )}
 
-              {info.type === "interaction" && <DialogueScript week={week} />}
-
+              {/* Quiz da etapa (Expansion, Connexion, Immersion) */}
               {info.type === "expansion" && (
                 <GenQuiz
                   key={`ex-${attempt}`}
@@ -792,6 +1315,9 @@ export function SessionModal({
 
               {/* Caderno de transcrição manual */}
               <CopyBook week={week} day={day} prog={prog} />
+
+              {/* Missão do Dia — Checklist interativo desmarcado por padrão */}
+              <MissionChecklistPanel day={day} items={missionItems} prog={prog} />
 
               {/* Botão concluir para etapas sem quiz (Exploration, Construction, Interaction) */}
               {!hasInteractiveQuiz && (
