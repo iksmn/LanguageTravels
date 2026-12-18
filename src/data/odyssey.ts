@@ -32,7 +32,7 @@ export const DAY_STAGES: Record<DayStageKey, DayStageMeta> = {
     label: "Exploration",
     subtitle: "Introdução temática e estruturas básicas",
     newPairs: 8,
-    color: "#0e8f8b",
+    color: "#2dd4bf",
     xpHint: "+25 XP · 8 pares",
   },
   construction: {
@@ -41,7 +41,7 @@ export const DAY_STAGES: Record<DayStageKey, DayStageMeta> = {
     label: "Construction",
     subtitle: "Afirmações, descrições e ações",
     newPairs: 8,
-    color: "#2b6cb0",
+    color: "#38bdf8",
     xpHint: "+25 XP · 8 pares",
   },
   interaction: {
@@ -50,7 +50,7 @@ export const DAY_STAGES: Record<DayStageKey, DayStageMeta> = {
     label: "Interaction",
     subtitle: "Perguntas, respostas e diálogo real",
     newPairs: 8,
-    color: "#8d4fa0",
+    color: "#c084fc",
     xpHint: "+30 XP · diálogo + mapa",
   },
   expansion: {
@@ -59,7 +59,7 @@ export const DAY_STAGES: Record<DayStageKey, DayStageMeta> = {
     label: "Expansion",
     subtitle: "Negação, variações e novas estruturas",
     newPairs: 8,
-    color: "#e8930c",
+    color: "#fbbf24",
     xpHint: "+30 XP · escuta + 8 pares",
   },
   connexion: {
@@ -68,7 +68,7 @@ export const DAY_STAGES: Record<DayStageKey, DayStageMeta> = {
     label: "Connexion",
     subtitle: "Conexão com ilhas e estruturas anteriores",
     newPairs: 8,
-    color: "#e4572e",
+    color: "#fb923c",
     xpHint: "+35 XP · desafio + 8 pares",
   },
   immersion: {
@@ -77,7 +77,7 @@ export const DAY_STAGES: Record<DayStageKey, DayStageMeta> = {
     label: "Immersion",
     subtitle: "Revisão integral, produção, avaliação e carimbo",
     newPairs: 0,
-    color: "#d7263d",
+    color: "#f472b6",
     xpHint: "Carimbo da Ilha · até +100 XP",
   },
 };

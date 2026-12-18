@@ -262,8 +262,8 @@ export function RealAtlasMap({
                 }}
                 className={`btn-press rounded-md border-2 px-2.5 py-1 font-mono text-[10px] font-bold tracking-wide uppercase transition-colors ${
                   scale === t.id
-                    ? "border-ink bg-navy text-paper shadow-print-sm"
-                    : "border-ink/15 bg-card text-ink-soft hover:border-ink/50"
+                    ? "border-bus bg-bus text-paper shadow-print-sm"
+                    : "border-ink/20 bg-card text-ink-soft hover:border-bus/60 hover:text-ink"
                 }`}
               >
                 {compact ? t.short : t.label}{" "}

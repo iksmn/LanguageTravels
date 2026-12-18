@@ -25,11 +25,11 @@ function Ambient() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(640px 420px at 88% -6%, rgba(215,38,61,0.06), transparent 65%), radial-gradient(720px 480px at -8% 96%, rgba(14,143,139,0.07), transparent 65%), radial-gradient(520px 380px at 55% 118%, rgba(232,147,12,0.06), transparent 70%)",
+            "radial-gradient(720px 480px at 88% -8%, rgba(56,189,248,0.16), transparent 64%), radial-gradient(780px 520px at -8% 92%, rgba(124,58,237,0.18), transparent 64%), radial-gradient(560px 420px at 54% 115%, rgba(251,191,36,0.10), transparent 70%)",
         }}
       />
-      <div className="spin-slower absolute -top-44 -right-44 h-[520px] w-[520px] rounded-full border-2 border-dashed border-ink/10" />
-      <div className="float-y absolute -bottom-24 -left-24 h-72 w-72 rounded-full border-2 border-dashed border-ink/8" />
+      <div className="spin-slower absolute -top-44 -right-44 h-[520px] w-[520px] rounded-full border border-dashed border-bus/20" />
+      <div className="float-y absolute -bottom-24 -left-24 h-72 w-72 rounded-full border border-dashed border-plum/25" />
     </div>
   );
 }

@@ -18,27 +18,40 @@
   --font-sans: "Instrument Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
 
-  --color-ink: #1e2a38;
-  --color-ink-soft: #4c5f74;
-  --color-paper: #f2ecdd;
-  --color-card: #fffdf4;
-  --color-bus: #d7263d;
-  --color-mustard: #e8930c;
-  --color-teal: #0e8f8b;
-  --color-leaf: #4a9c2f;
-  --color-cobalt: #2b6cb0;
-  --color-plum: #8d4fa0;
-  --color-flame: #e4572e;
-  --color-navy: #24457c;
+  /* Paleta Espacial / Cósmica / Estelar (alto contraste WCAG AA) */
+  --color-ink: #eef2ff;
+  --color-ink-soft: #9bb0db;
+  --color-paper: #060918;
+  --color-card: #0e152e;
+  --color-bus: #38bdf8;
+  --color-mustard: #fbbf24;
+  --color-teal: #2dd4bf;
+  --color-leaf: #34d399;
+  --color-cobalt: #60a5fa;
+  --color-plum: #7c3aed;
+  --color-flame: #fb7185;
+  --color-navy: #141d46;
 }
 
 @layer base {
   body {
     @apply bg-paper text-ink font-sans antialiased;
+    background-color: #060918;
+    background-image:
+      radial-gradient(1.2px 1.2px at 14% 18%, rgba(238, 242, 255, 0.55) 50%, transparent 100%),
+      radial-gradient(1px 1px at 36% 72%, rgba(165, 180, 252, 0.45) 50%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 68% 24%, rgba(56, 189, 248, 0.5) 50%, transparent 100%),
+      radial-gradient(1px 1px at 84% 64%, rgba(251, 191, 36, 0.45) 50%, transparent 100%),
+      radial-gradient(1.2px 1.2px at 52% 46%, rgba(238, 242, 255, 0.35) 50%, transparent 100%),
+      radial-gradient(900px 560px at 12% -10%, rgba(99, 102, 241, 0.22), transparent 60%),
+      radial-gradient(760px 520px at 92% 8%, rgba(56, 189, 248, 0.16), transparent 62%),
+      radial-gradient(820px 620px at 55% 110%, rgba(168, 85, 247, 0.18), transparent 65%);
+    background-attachment: fixed;
+    background-size: 320px 320px, 410px 410px, 370px 370px, 470px 470px, 290px 290px, 100% 100%, 100% 100%, 100% 100%;
   }
   ::selection {
-    background: #d7263d;
-    color: #fffdf4;
+    background: #38bdf8;
+    color: #060918;
   }
   button {
     cursor: pointer;
@@ -47,25 +60,34 @@
 
 @layer components {
   .shadow-print {
-    box-shadow: 4px 4px 0 0 rgba(30, 42, 56, 0.9);
+    box-shadow:
+      0 10px 28px rgba(2, 6, 23, 0.65),
+      0 0 0 1px rgba(129, 140, 248, 0.22),
+      0 0 24px rgba(56, 189, 248, 0.08);
   }
   .shadow-print-sm {
-    box-shadow: 2.5px 2.5px 0 0 rgba(30, 42, 56, 0.85);
+    box-shadow:
+      0 4px 14px rgba(2, 6, 23, 0.55),
+      0 0 0 1px rgba(129, 140, 248, 0.2);
   }
 
   .paper-grid {
     background-image:
-      repeating-linear-gradient(0deg, rgba(30, 42, 56, 0.045) 0 1px, transparent 1px 44px),
-      repeating-linear-gradient(90deg, rgba(30, 42, 56, 0.045) 0 1px, transparent 1px 44px);
+      repeating-linear-gradient(0deg, rgba(148, 163, 255, 0.06) 0 1px, transparent 1px 44px),
+      repeating-linear-gradient(90deg, rgba(148, 163, 255, 0.06) 0 1px, transparent 1px 44px);
   }
   .paper-noise {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+    background-image:
+      radial-gradient(1px 1px at 22px 30px, rgba(238, 242, 255, 0.55), transparent 60%),
+      radial-gradient(1.2px 1.2px at 110px 84px, rgba(56, 189, 248, 0.5), transparent 60%),
+      radial-gradient(1px 1px at 156px 144px, rgba(192, 132, 252, 0.45), transparent 60%);
+    background-size: 180px 180px;
   }
 
   .ticket {
     position: relative;
-    background: #fffdf4;
-    border: 1.5px solid rgba(30, 42, 56, 0.16);
+    background: #0e152e;
+    border: 1.5px solid rgba(129, 140, 248, 0.28);
     border-radius: 10px;
   }
   .ticket::before,
@@ -76,7 +98,7 @@
     height: 13px;
     border-radius: 50%;
     background: var(--color-paper);
-    border: 1.5px solid rgba(30, 42, 56, 0.16);
+    border: 1.5px solid rgba(129, 140, 248, 0.28);
     top: 50%;
     transform: translateY(-50%);
   }
@@ -85,6 +107,38 @@
   }
   .ticket::after {
     right: -8px;
+  }
+
+  /* Salvaguardas semânticas para painéis galácticos escuros e botões solares dourados */
+  .bg-navy,
+  .bg-plum {
+    background-image: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(56, 189, 248, 0.08));
+  }
+  .bg-navy.text-paper,
+  .bg-plum.text-paper {
+    color: #eef2ff;
+  }
+  .bg-navy .text-paper,
+  .bg-plum .text-paper {
+    color: #eef2ff;
+  }
+  .bg-navy .text-paper\/75,
+  .bg-navy .text-paper\/80,
+  .bg-navy .text-paper\/85,
+  .bg-plum .text-paper\/75,
+  .bg-plum .text-paper\/80 {
+    color: rgba(219, 234, 254, 0.84);
+  }
+  .bg-navy .text-paper\/60,
+  .bg-navy .text-paper\/65,
+  .bg-navy .text-paper\/70,
+  .bg-plum .text-paper\/60,
+  .bg-plum .text-paper\/70 {
+    color: rgba(165, 180, 252, 0.82);
+  }
+  .bg-mustard.text-ink,
+  .bg-mustard.text-paper {
+    color: #060918;
   }
 
   .preserve-3d {
@@ -101,29 +155,29 @@
     transition:
       transform 0.15s ease,
       box-shadow 0.15s ease,
-      background-color 0.15s ease;
+      background-color 0.15s ease,
+      border-color 0.15s ease;
   }
   .btn-press:hover {
     transform: translate(-1px, -1px);
   }
   .btn-press:active {
-    transform: translate(2px, 2px);
-    box-shadow: 0 0 0 0 rgba(30, 42, 56, 0.9) !important;
+    transform: translate(1px, 1px);
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.4) !important;
   }
 
-  /* ---------- Cahier de copie (caderno francês) ---------- */
+  /* ---------- Diário estelar de cópia (cahier cósmico) ---------- */
   .font-hand {
     font-family: "Caveat", "Segoe Script", cursive;
   }
   .cahier-paper {
-    background-color: #fffdf2;
-    /* pauta Seyes: linhas fortes a cada 32px + sub-linhas finas */
+    background-color: #0a1026;
     background-image:
-      repeating-linear-gradient(0deg, transparent 0 31px, rgba(59, 110, 180, 0.28) 31px 32px),
-      repeating-linear-gradient(0deg, transparent 0 7px, rgba(59, 110, 180, 0.09) 7px 8px);
+      repeating-linear-gradient(0deg, transparent 0 31px, rgba(56, 189, 248, 0.22) 31px 32px),
+      repeating-linear-gradient(0deg, transparent 0 7px, rgba(129, 140, 248, 0.08) 7px 8px);
   }
   .cahier-margin {
-    border-left: 2px solid rgba(215, 38, 61, 0.4);
+    border-left: 2px solid rgba(192, 132, 252, 0.45);
   }
   .copy-input {
     font-family: "Caveat", cursive;
@@ -131,11 +185,11 @@
     border: none;
     outline: none;
     width: 100%;
-    caret-color: #2b6cb0;
-    color: #1e3a8a;
+    caret-color: #38bdf8;
+    color: #e0f2fe;
   }
   .copy-input::placeholder {
-    color: rgba(30, 58, 138, 0.28);
+    color: rgba(148, 163, 255, 0.35);
   }
 }
 
@@ -318,7 +372,7 @@
   width: 6px;
 }
 .slim-scroll::-webkit-scrollbar-thumb {
-  background: rgba(30, 42, 56, 0.2);
+  background: rgba(148, 163, 255, 0.3);
   border-radius: 99px;
 }
 .slim-scroll::-webkit-scrollbar-track {
