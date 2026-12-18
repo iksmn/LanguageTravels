@@ -1,4 +1,5 @@
 import type { LangCode } from "./curriculum";
+import { DRIVE_LESSONS_EXTRA } from "./driveLessonsExtra";
 
 export interface DriveLexicalRow {
   lemma: string;
@@ -59,6 +60,10 @@ export interface DriveOfficialLesson {
   cefr: string;
   locationLabel: string;
   wikiUrl: string;
+  /** Caminho público do PDF oficial original da pasta do Drive (ex.: /pdfs/fr/Archipel_Francophone_Jour_005.pdf). */
+  pdfPath?: string;
+  /** Nome da pasta específica do idioma no Google Drive. */
+  driveFolder?: string;
   expressionOfDay?: { target: string; pt: string };
   objectives: string[];
   lexicalSource: string;
@@ -994,12 +999,44 @@ export const DRIVE_LESSONS: Record<string, DriveOfficialLesson> = {
   },
 };
 
+const OFFICIAL_PDF_BY_KEY: Record<string, { pdfPath: string; driveFolder: string }> = {
+  "de:1": { pdfPath: "/pdfs/de/DE_001_Sich_vorstellen.pdf", driveFolder: "Deutsch" },
+  "de:2": { pdfPath: "/pdfs/de/DE_002_Meine_Herkunft.pdf", driveFolder: "Deutsch" },
+  "en:1": { pdfPath: "/pdfs/en/English_Odyssey_001_Introducing_Yourself.pdf", driveFolder: "English" },
+  "en:2": { pdfPath: "/pdfs/en/English_Odyssey_002_Origins_Nationalities.pdf", driveFolder: "English" },
+  "en:3": { pdfPath: "/pdfs/en/English_Odyssey_003_Professions_Academia.pdf", driveFolder: "English" },
+  "es:1": { pdfPath: "/pdfs/es/ES_Aula_001_Presentarse.pdf", driveFolder: "Español" },
+  "es:2": { pdfPath: "/pdfs/es/ES_Aula_002_Mis_origenes.pdf", driveFolder: "Español" },
+  "fr:1": { pdfPath: "/pdfs/fr/Archipel_Francophone_Jour_001.pdf", driveFolder: "Français" },
+  "fr:2": { pdfPath: "/pdfs/fr/Archipel_Francophone_Jour_002.pdf", driveFolder: "Français" },
+  "fr:3": { pdfPath: "/pdfs/fr/Archipel_Francophone_Jour_003.pdf", driveFolder: "Français" },
+  "fr:4": { pdfPath: "/pdfs/fr/Archipel_Francophone_Jour_004.pdf", driveFolder: "Français" },
+  "fr:5": { pdfPath: "/pdfs/fr/Archipel_Francophone_Jour_005.pdf", driveFolder: "Français" },
+  "it:1": { pdfPath: "/pdfs/it/Odissea_italiana_Aula_001_Presentarsi.pdf", driveFolder: "Italiano" },
+  "it:2": { pdfPath: "/pdfs/it/Odissea_italiana_Aula_002_Le_mie_origini.pdf", driveFolder: "Italiano" },
+  "zh:1": { pdfPath: "/pdfs/zh/Odisseia_Mandarim_Aula_001_Apresentacao.pdf", driveFolder: "Mandarim" },
+  "zh:2": { pdfPath: "/pdfs/zh/Odisseia_Mandarim_Aula_002_Origens.pdf", driveFolder: "Mandarim" },
+  "ru:1": { pdfPath: "/pdfs/ru/Odisseia_Russa_Aula_001_Znakomstvo.pdf", driveFolder: "Russo" },
+  "ru:2": { pdfPath: "/pdfs/ru/Odisseia_Russa_Aula_002_Otkuda_vy.pdf", driveFolder: "Russo" },
+};
+
+const ALL_DRIVE_LESSONS: Record<string, DriveOfficialLesson> = Object.fromEntries(
+  Object.entries({ ...DRIVE_LESSONS, ...DRIVE_LESSONS_EXTRA }).map(([key, lesson]) => {
+    const meta = OFFICIAL_PDF_BY_KEY[key];
+    return [key, meta ? { ...lesson, ...meta } : lesson];
+  }),
+);
+
 export function getDriveLesson(lang: LangCode, day: number): DriveOfficialLesson | null {
-  return DRIVE_LESSONS[`${lang}:${day}`] ?? null;
+  return ALL_DRIVE_LESSONS[`${lang}:${day}`] ?? null;
 }
 
 export function listDriveLessonsForLang(lang: LangCode): DriveOfficialLesson[] {
-  return Object.values(DRIVE_LESSONS)
+  return Object.values(ALL_DRIVE_LESSONS)
     .filter((l) => l.lang === lang)
     .sort((a, b) => a.day - b.day);
+}
+
+export function countAllDriveLessons(): number {
+  return Object.keys(ALL_DRIVE_LESSONS).length;
 }
