@@ -15,6 +15,7 @@ import { SessionModal } from "./components/SessionModal";
 import { DAYS_PER_ISLAND, getDayInfo, TOTAL_DAYS } from "./lib/engine";
 import { islandTag, langMeta, setLang } from "./data/content";
 import { getOdysseyProject } from "./data/odyssey";
+import { GeneratorView } from "./components/GeneratorView";
 import { getDriveLesson } from "./data/driveLessons";
 
 function Ambient() {
@@ -114,6 +115,17 @@ function Shell() {
                 setView("workbook");
               }}
               onPassport={() => setView("passport")}
+              onGenerate={() => setView("generator")}
+            />
+          )}
+          {view === "generator" && (
+            <GeneratorView
+              prog={prog}
+              onOpenDay={openDay}
+              onOpenWorkbook={(day) => {
+                setWorkbookDay(day);
+                setView("workbook");
+              }}
             />
           )}
           {view === "workbook" && (

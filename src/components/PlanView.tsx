@@ -205,11 +205,13 @@ export function PlanView({
   onOpenDay,
   onOpenWorkbook,
   onPassport,
+  onGenerate,
 }: {
   prog: UseProgressReturn;
   onOpenDay: (d: number) => void;
   onOpenWorkbook: (day: number) => void;
   onPassport: () => void;
+  onGenerate: () => void;
 }) {
   const lang = activeLang();
   const project = getOdysseyProject(lang);
@@ -310,6 +312,13 @@ export function PlanView({
                 >
                   <Icon name="pen" size={13} strokeWidth={2.2} />
                   Caderno{activeErrorsCount > 0 ? ` (${activeErrorsCount} erros)` : ""}
+                </button>
+                <button
+                  onClick={onGenerate}
+                  className="btn-press flex items-center justify-center gap-1.5 rounded-lg border-2 border-mustard bg-mustard/25 px-3.5 py-2.5 font-mono text-[11px] font-bold tracking-wide text-ink uppercase shadow-print-sm"
+                >
+                  <Icon name="play" size={13} strokeWidth={2.2} />
+                  Gerar lição do dia
                 </button>
               </div>
             )}
