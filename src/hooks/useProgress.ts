@@ -78,7 +78,7 @@ export interface Store {
   langs: Record<string, LangProgress>;
 }
 
-export const STORE_KEY = "odyssey:store:v3";
+export const STORE_KEY = "odyssey:store:v4";
 const LEGACY_STORE_KEY = "rumo:store:v2";
 
 function freshWorkbook(): WorkbookState {
@@ -149,8 +149,9 @@ function load(): Store {
   try {
     const v3 = parseStoreRaw(localStorage.getItem(STORE_KEY));
     if (v3) return v3;
-    const legacy = parseStoreRaw(localStorage.getItem(LEGACY_STORE_KEY));
-    if (legacy) return legacy;
+    // Reset geral único: versões anteriores (v3 / rumo v2) são descartadas para começar do zero.
+    localStorage.removeItem(LEGACY_STORE_KEY);
+    localStorage.removeItem("odyssey:store:v3");
   } catch {
     /* fallback em memória */
   }
