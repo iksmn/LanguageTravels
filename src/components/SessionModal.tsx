@@ -25,12 +25,12 @@ import {
 import { getOdysseyProject } from "../data/odyssey";
 import { getIslandGeo } from "../data/geo";
 import {
-  getDriveLesson,
   type DriveConversationPrompt,
   type DriveDialogueLine,
   type DriveGrammarRule,
   type DriveLexicalRow,
 } from "../data/driveLessons";
+import { getLesson } from "../lib/lessonGenerator";
 import { buildOfficialAnkiCsv, type FlashCard } from "../lib/flashcards";
 import { saveFile } from "../lib/save";
 import { Icon, type IconName } from "./Icons";
@@ -947,7 +947,7 @@ export function SessionModal({
   const project = getOdysseyProject(lang);
   const info = getDayInfo(day, lang);
   const geo = getIslandGeo(lang, info.island);
-  const driveLesson = getDriveLesson(lang, day);
+  const driveLesson = useMemo(() => getLesson(lang, day), [lang, day]);
   const meta = SESSION_META[info.type];
   const icon = SESSION_ICONS[info.type] as IconName;
   const week = info.weekData;
@@ -1073,7 +1073,7 @@ export function SessionModal({
                 {driveLesson ? driveLesson.stageLabel : meta.label}
                 {info.cardRange ? ` · ${info.cardRange.label}` : ""}
               </p>
-              {driveLesson && (
+              {driveLesson.source === "official" && (
                 <span className="rounded-full border border-mustard bg-mustard/25 px-2 py-0.5 font-mono text-[8.5px] font-bold text-ink uppercase">
                   ★ Aula Oficial do Drive
                 </span>
