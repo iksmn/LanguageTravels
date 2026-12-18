@@ -1,18 +1,14 @@
 /**
- * Catálogo de flashcards de TODOS os idiomas, derivado do progresso salvo.
- *
- * Regras de desbloqueio (a palavra entra nos cartões quando é aprendida):
- *  - vocabulário de uma semana  → liberado quando o dia de vocabulário
- *    (1º dia da semana) está concluído — na semana 13 vale o dia de diálogo;
- *  - verbos de uma semana       → liberados quando o dia de quiz (3º dia)
- *    está concluído; verbos fora das listas semanais liberam no dia 87.
- *
- * Repetição espaçada (Leitner, 4 caixas):
- *  0 nova → sempre em dia · 1 → 1 dia · 2 → 3 dias · 3 → 7 dias
+ * Catálogo de flashcards de TODOS os 10 idiomas no padrão Language Odyssey:
+ * - Pares bilíngues oficiais do Drive (IDs globais FR-001..600, DE-001..600, etc.)
+ * - Vocabulário desbloqueado nas 15 Ilhas × 6 dias
+ * - Verbos do conjugador desbloqueados no Dia 6 (Immersion) de cada ilha
+ * - Exportação Anki CSV UTF-8 oficial com delimitador `;` (#separator:Semicolon)
  */
 
 import type { Store } from "../hooks/useProgress";
-import { WEEKS, WEEK_VERBS, type Week } from "../data/curriculum";
+import type { LangCode, Week } from "../data/curriculum";
+import { WEEKS, WEEK_VERBS } from "../data/curriculum";
 import { WEEKS_IT, WEEK_VERBS_IT } from "../data/curriculum-it";
 import { WEEKS_DE, WEEK_VERBS_DE } from "../data/curriculum-de";
 import { WEEKS_ES, WEEK_VERBS_ES } from "../data/curriculum-es";
@@ -32,62 +28,105 @@ import { VERBS_JA } from "../data/verbs-ja";
 import { VERBS_RU } from "../data/verbs-ru";
 import { VERBS_FA } from "../data/verbs-fa";
 import { VERBS_AR } from "../data/verbs-ar";
+import {
+  DAYS_PER_ISLAND,
+  ISLAND_BLUEPRINTS,
+  ODYSSEY_PROJECTS,
+  formatCardId,
+} from "../data/odyssey";
+import { OFFICIAL_PAIRS } from "../data/officialPairs";
 
 export interface LangMeta {
-  code: string;
+  code: LangCode;
   name: string;
   flag: string;
   speech: string;
-  readingLabel: string; // IPA | pinyin | romaji
+  readingLabel: string;
+  hideReadingFrontDefault: boolean;
 }
 
-export const FC_LANGS: LangMeta[] = [
-  { code: "fr", name: "Francês", flag: "fr", speech: "fr-FR", readingLabel: "IPA" },
-  { code: "it", name: "Italiano", flag: "it", speech: "it-IT", readingLabel: "IPA" },
-  { code: "de", name: "Alemão", flag: "de", speech: "de-DE", readingLabel: "IPA" },
-  { code: "es", name: "Espanhol", flag: "es", speech: "es-ES", readingLabel: "IPA" },
-  { code: "en", name: "Inglês", flag: "gb", speech: "en-GB", readingLabel: "IPA" },
-  { code: "zh", name: "Mandarim", flag: "cn", speech: "zh-CN", readingLabel: "pinyin" },
-  { code: "ja", name: "Japonês", flag: "jp", speech: "ja-JP", readingLabel: "romaji" },
-  { code: "ru", name: "Russo", flag: "ru", speech: "ru-RU", readingLabel: "transliteração" },
-  { code: "fa", name: "Farsi", flag: "ir", speech: "fa-IR", readingLabel: "transliteração" },
-  { code: "ar", name: "Árabe", flag: "sa", speech: "ar-SA", readingLabel: "transliteração" },
-];
+export const FC_LANGS: LangMeta[] = (
+  ["fr", "de", "en", "es", "it", "zh", "ru", "ja", "fa", "ar"] as LangCode[]
+).map((code) => {
+  const p = ODYSSEY_PROJECTS[code];
+  return {
+    code,
+    name: p.name,
+    flag: p.flag,
+    speech: p.iso,
+    readingLabel: p.readingLabel,
+    hideReadingFrontDefault: Boolean(p.hideReadingOnFrontByDefault),
+  };
+});
 
-const langMetaMap: Record<string, LangMeta> = Object.fromEntries(FC_LANGS.map((l) => [l.code, l]));
+const langMetaMap: Record<string, LangMeta> = Object.fromEntries(
+  FC_LANGS.map((l) => [l.code, l]),
+);
 
 const WEEKS_MAP: Record<string, Week[]> = {
-  fr: WEEKS, it: WEEKS_IT, de: WEEKS_DE, es: WEEKS_ES, en: WEEKS_EN, zh: WEEKS_ZH, ja: WEEKS_JA, ru: WEEKS_RU, fa: WEEKS_FA, ar: WEEKS_AR,
+  fr: WEEKS,
+  it: WEEKS_IT,
+  de: WEEKS_DE,
+  es: WEEKS_ES,
+  en: WEEKS_EN,
+  zh: WEEKS_ZH,
+  ja: WEEKS_JA,
+  ru: WEEKS_RU,
+  fa: WEEKS_FA,
+  ar: WEEKS_AR,
 };
 const WEEKVERBS_MAP: Record<string, Record<string, string[]>> = {
-  fr: WEEK_VERBS, it: WEEK_VERBS_IT, de: WEEK_VERBS_DE, es: WEEK_VERBS_ES, en: WEEK_VERBS_EN, zh: WEEK_VERBS_ZH, ja: WEEK_VERBS_JA, ru: WEEK_VERBS_RU, fa: WEEK_VERBS_FA, ar: WEEK_VERBS_AR,
+  fr: WEEK_VERBS,
+  it: WEEK_VERBS_IT,
+  de: WEEK_VERBS_DE,
+  es: WEEK_VERBS_ES,
+  en: WEEK_VERBS_EN,
+  zh: WEEK_VERBS_ZH,
+  ja: WEEK_VERBS_JA,
+  ru: WEEK_VERBS_RU,
+  fa: WEEK_VERBS_FA,
+  ar: WEEK_VERBS_AR,
 };
 const VERBS_MAP: Record<string, { inf: string; pt: string; py?: string }[]> = {
-  fr: VERB_LIST, it: VERB_LIST_IT, de: VERBS_DE, es: VERBS_ES, en: VERBS_EN, zh: VERBS_ZH, ja: VERBS_JA, ru: VERBS_RU, fa: VERBS_FA, ar: VERBS_AR,
+  fr: VERB_LIST,
+  it: VERB_LIST_IT,
+  de: VERBS_DE,
+  es: VERBS_ES,
+  en: VERBS_EN,
+  zh: VERBS_ZH,
+  ja: VERBS_JA,
+  ru: VERBS_RU,
+  fa: VERBS_FA,
+  ar: VERBS_AR,
 };
 
 export interface FlashCard {
   id: string;
-  lang: string;
-  kind: "vocab" | "verb";
+  officialId?: string; // Ex.: FR-001, DE-009
+  lang: LangCode;
+  kind: "official" | "vocab" | "verb";
   word: string;
-  reading?: string; // IPA / pinyin / romaji
+  reading?: string;
   pt: string;
+  cefr: string;
+  note?: string;
+  island: number; // 1..15
+  day: number; // 1..90
+  /** Alias legado */
   week: number;
   unlocked: boolean;
 }
 
 export interface CardState {
-  b: number; // caixa Leitner 0–3
-  t: number; // timestamp da última avaliação
+  b: number;
+  t: number;
 }
 
-const DAY = 86400000;
-const INTERVALS = [0, DAY, 3 * DAY, 7 * DAY];
+const DAY_MS = 86400000;
+const INTERVALS = [0, DAY_MS, 3 * DAY_MS, 7 * DAY_MS];
 
-/** Cartão está "em dia" de revisão? */
 export function isDue(state: CardState | undefined): boolean {
-  if (!state) return true; // nova
+  if (!state) return true;
   return Date.now() - state.t >= INTERVALS[Math.min(state.b, 3)];
 }
 
@@ -99,48 +138,74 @@ export interface Catalog {
   totalByLang: Record<string, number>;
 }
 
-/** Constrói o catálogo completo a partir do progresso salvo. */
 export function buildCatalog(store: Store): Catalog {
   const cards: FlashCard[] = [];
   const unlockedByLang: Record<string, number> = {};
   const totalByLang: Record<string, number> = {};
 
   for (const lang of FC_LANGS) {
-    const weeks = WEEKS_MAP[lang.code];
+    const project = ODYSSEY_PROJECTS[lang.code];
+    const langWeeks = WEEKS_MAP[lang.code];
     const verbs = VERBS_MAP[lang.code];
     const weekVerbs = WEEKVERBS_MAP[lang.code];
     const p = store.langs[lang.code];
     const days = p?.days ?? {};
 
-    // vocabulário por semana
-    const verbWeeks = new Map<string, number>();
-    for (const w of weeks) {
-      const vocabDay = (w.num - 1) * 7 + 1;
-      const dialogueDay = (w.num - 1) * 7 + 2;
-      const vocabUnlocked = Boolean(days[vocabDay] || (w.num === 13 && days[dialogueDay]));
-      w.vocab.forEach((v, i) => {
+    // 1. Pares bilíngues oficiais do Drive (sempre disponíveis para a aula atual ou concluída; Dia 1 já aberto para prática imediata)
+    const officialList = OFFICIAL_PAIRS[lang.code] ?? [];
+    for (const pair of officialList) {
+      const unlocked = pair.day <= 2 || Boolean(days[pair.day] || days[pair.day - 1]);
+      cards.push({
+        id: `${lang.code}:off:${pair.idNum}`,
+        officialId: formatCardId(lang.code, pair.idNum),
+        lang: lang.code,
+        kind: "official",
+        word: pair.target,
+        reading: pair.reading,
+        pt: pair.pt,
+        cefr: pair.cefr,
+        note: pair.note,
+        island: pair.island,
+        day: pair.day,
+        week: pair.island,
+        unlocked,
+      });
+    }
+
+    // 2. Vocabulário das 15 Ilhas
+    const verbIslands = new Map<string, number>();
+    for (const bp of ISLAND_BLUEPRINTS) {
+      const wk = langWeeks[Math.min(bp.legacyWeekIdx, langWeeks.length - 1)] ?? langWeeks[0];
+      const islandStartDay = (bp.num - 1) * DAYS_PER_ISLAND + 1;
+      const islandStamp = bp.num * DAYS_PER_ISLAND;
+      const vocabUnlocked = Boolean(days[islandStartDay]) || (bp.num === 1 && officialList.length === 0);
+
+      wk.vocab.forEach((v, i) => {
         cards.push({
-          id: `${lang.code}:w${w.num}:${i}`,
+          id: `${lang.code}:i${bp.num}:${i}`,
           lang: lang.code,
           kind: "vocab",
           word: v.fr,
           reading: v.ipa || undefined,
           pt: v.pt,
-          week: w.num,
+          cefr: project.cefrStart,
+          island: bp.num,
+          day: islandStartDay,
+          week: bp.num,
           unlocked: vocabUnlocked,
         });
       });
-      const quizDay = (w.num - 1) * 7 + 3;
-      const verbsUnlocked = Boolean(days[quizDay]);
-      for (const inf of weekVerbs[w.id] ?? []) {
-        if (verbsUnlocked) verbWeeks.set(inf, w.num);
+
+      const verbsUnlocked = Boolean(days[islandStamp] || days[islandStartDay + 2]);
+      for (const inf of weekVerbs[wk.id] ?? []) {
+        if (verbsUnlocked && !verbIslands.has(inf)) verbIslands.set(inf, bp.num);
       }
     }
 
-    // verbos do conjugador
-    const extraVerbsUnlocked = Boolean(days[87]);
+    // 3. Verbos do conjugador
+    const extraVerbsUnlocked = Boolean(days[85]);
     for (const v of verbs) {
-      const wk = verbWeeks.get(v.inf);
+      const isl = verbIslands.get(v.inf);
       cards.push({
         id: `${lang.code}:v:${v.inf}`,
         lang: lang.code,
@@ -148,8 +213,11 @@ export function buildCatalog(store: Store): Catalog {
         word: v.inf,
         reading: v.py || undefined,
         pt: v.pt,
-        week: wk ?? 13,
-        unlocked: wk !== undefined || extraVerbsUnlocked,
+        cefr: project.cefrStart,
+        island: isl ?? 15,
+        day: (isl ?? 15) * DAYS_PER_ISLAND,
+        week: isl ?? 15,
+        unlocked: isl !== undefined || extraVerbsUnlocked,
       });
     }
 
@@ -162,14 +230,61 @@ export function buildCatalog(store: Store): Catalog {
 
 /* ------------------------- exportações ------------------------- */
 
+function escSemi(s: string): string {
+  if (s.includes(";") || s.includes('"') || s.includes("\n")) {
+    return `"${s.replace(/"/g, '""')}"`;
+  }
+  return s;
+}
+
 function escCsv(s: string): string {
   return `"${s.replace(/"/g, '""')}"`;
 }
 
 /**
- * Arquivo de importação do Anki (texto com tab).
- * Colunas: Frente | Verso | Leitura | Tags
+ * Exportação oficial Anki CSV UTF-8 com delimitador `;` (metodologia_idiomas.md Seção 4.2):
+ * #separator:Semicolon
+ * #columns:<Idioma>;Português;Tags (ou Hanzi;Pinyin;Português;Tags para Mandarim)
+ * #tags column:3 (ou 4 para Mandarim)
  */
+export function buildOfficialAnkiCsv(cards: FlashCard[], filterLang: string): string {
+  const code = (filterLang === "all" ? cards[0]?.lang ?? "fr" : filterLang) as LangCode;
+  const project = ODYSSEY_PROJECTS[code] ?? ODYSSEY_PROJECTS.fr;
+  const isZhOnly = filterLang === "zh";
+
+  const headerLines = isZhOnly
+    ? [
+        "#separator:Semicolon",
+        "#columns:Hanzi;Pinyin;Português;Tags",
+        "#tags column:4",
+      ]
+    : [
+        "#separator:Semicolon",
+        `#columns:${filterLang === "all" ? "IdiomaAlvo" : project.ankiColumn};Português;Tags`,
+        "#tags column:3",
+      ];
+
+  const rows = cards.map((c) => {
+    const p = ODYSSEY_PROJECTS[c.lang];
+    const bp = ISLAND_BLUEPRINTS[Math.min(Math.max(c.island, 1), 15) - 1];
+    const dayStr = String(c.day).padStart(3, "0");
+    const tags = [
+      `${p.ankiLevelKey}::${c.cefr}`,
+      `${p.ankiIslandKey}::${bp.slug}`,
+      `${p.ankiDayKey}::${dayStr}`,
+      c.officialId ? `id::${c.officialId}` : `tipo::${c.kind}`,
+    ].join(" ");
+
+    if (isZhOnly) {
+      return [c.word, c.reading ?? "", c.pt, tags].map(escSemi).join(";");
+    }
+    return [c.word, c.pt, tags].map(escSemi).join(";");
+  });
+
+  return [...headerLines, ...rows].join("\n") + "\n";
+}
+
+/** Arquivo legado Anki (.txt tab-separated). */
 export function buildAnkiExport(cards: FlashCard[]): string {
   const rows = cards.map((c) => {
     const meta = langMetaMap[c.lang];
@@ -179,22 +294,24 @@ export function buildAnkiExport(cards: FlashCard[]): string {
       : c.word;
     const back = `${c.pt}<br><i>${meta.name}</i>`;
     const read = c.reading ?? "";
-    return [front, back, read, `rumo::${c.lang}::${c.kind}`].join("\t");
+    return [front, back, read, `odyssey::${c.lang}::${c.kind}`].join("\t");
   });
   return ["#separator:tab", "#html:true", "#tags column:4", ...rows].join("\n");
 }
 
-/** CSV genérico (Excel / Sheets / outros apps de flashcards). */
+/** CSV genérico (Excel / Sheets). */
 export function buildCsvExport(cards: FlashCard[]): string {
-  const header = ["Idioma", "Tipo", "Frente", "Leitura", "Verso", "Semana"];
+  const header = ["ID", "Idioma", "Nível", "Ilha", "Dia", "Frente", "Leitura", "Verso"];
   const rows = cards.map((c) =>
     [
+      c.officialId ?? c.id,
       langMetaMap[c.lang].name,
-      c.kind === "verb" ? "verbo" : "vocabulário",
+      c.cefr,
+      String(c.island),
+      String(c.day),
       c.word,
       c.reading ?? "",
       c.pt,
-      String(c.week),
     ]
       .map(escCsv)
       .join(","),

@@ -41,7 +41,7 @@ export function CopyBook({ week, day, prog }: { week: Week; day: number; prog: U
   const showReading = READING_LANGS.has(lang);
 
   const info = getDayInfo(day);
-  const dayInWeek = day - (info.week - 1) * 7; // 1..7 (semana final: 1..6)
+  const dayInWeek = info.dayInIsland; // 1..6 na Ilha
   const lines = useMemo(() => dicteeLines(week.id, dayInWeek), [week.id, dayInWeek]);
 
   const [values, setValues] = useState<string[]>(() => lines.map(() => ""));
@@ -54,7 +54,7 @@ export function CopyBook({ week, day, prog }: { week: Week; day: number; prog: U
   const targets = lines.map((l) => l.fr.trim());
   const lineDone = targets.map((t, i) => (values[i] ?? "").trim() === t);
   const allDone = lineDone.every(Boolean);
-  const stars = Math.min(5, Math.ceil(info.week / 2.6));
+  const stars = Math.min(5, Math.ceil(info.island / 3));
 
   const totalChars = targets.reduce((s, t) => s + t.length, 0);
   const goodChars = targets.reduce((acc, t, i) => {
@@ -103,7 +103,7 @@ export function CopyBook({ week, day, prog }: { week: Week; day: number; prog: U
             <div className="leading-tight">
               <p className="font-display text-[15px] font-extrabold tracking-tight">{ui.cahierTitle}</p>
               <p className="font-mono text-[9.5px] font-semibold tracking-[0.16em] text-ink-soft uppercase">
-                {`${ui.dayLabel} ${day}${ui.daySuffix} · ${info.week <= 12 ? weekTag(info.week) : ui.grandeRevisionShort}`}
+                {`${ui.dayLabel} ${day}${ui.daySuffix} · ${weekTag(info.island)}`}
               </p>
             </div>
           </div>

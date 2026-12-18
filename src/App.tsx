@@ -4,24 +4,17 @@ import { ToastProvider, useToast } from "./components/Toasts";
 import { Header, type AppView } from "./components/Header";
 import { LangGate } from "./components/LangGate";
 import { PlanView } from "./components/PlanView";
-import { GrandTourMap } from "./components/GrandTourMap";
-import { ItalyMap } from "./components/ItalyMap";
-import { IberiaMap } from "./components/IberiaMap";
-import { GermanyMap } from "./components/GermanyMap";
-import { BritainIrelandMap } from "./components/BritainIrelandMap";
-import { ChinaMap } from "./components/ChinaMap";
-import { JapanMap } from "./components/JapanMap";
-import { RussiaMap } from "./components/RussiaMap";
-import { PersiaMap } from "./components/PersiaMap";
-import { ArabiaMap } from "./components/ArabiaMap";
+import { RealAtlasMap } from "./components/RealAtlasMap";
+import { WorkbookView } from "./components/WorkbookView";
 import { OfflineView } from "./components/OfflineView";
 import { PassportView } from "./components/PassportView";
 import { CastView } from "./components/CastView";
 import { VerbsView } from "./components/VerbsView";
 import { FlashcardsView } from "./components/FlashcardsView";
 import { SessionModal } from "./components/SessionModal";
-import { getDayInfo, TOTAL_DAYS } from "./lib/engine";
-import { setLang, langMeta } from "./data/content";
+import { DAYS_PER_ISLAND, getDayInfo, TOTAL_DAYS } from "./lib/engine";
+import { islandTag, langMeta, setLang } from "./data/content";
+import { getOdysseyProject } from "./data/odyssey";
 
 function Ambient() {
   return (
@@ -44,33 +37,38 @@ function Shell() {
   const toast = useToast();
   const [view, setView] = useState<AppView>("plan");
   const [sessionDay, setSessionDay] = useState<number | null>(null);
+  const [workbookDay, setWorkbookDay] = useState<number | undefined>(undefined);
+  const [mapIsland, setMapIsland] = useState<number | undefined>(undefined);
   const firstLoad = useRef(true);
 
-  // Ao escolher idioma pela primeira vez, começa no plano; depois, lembra a aba.
   useEffect(() => {
     if (firstLoad.current) {
       firstLoad.current = false;
       return;
     }
-    if (prog.lang) setView("plan");
+    if (prog.lang) {
+      setView("plan");
+      setWorkbookDay(undefined);
+      setMapIsland(undefined);
+    }
   }, [prog.lang]);
 
   if (!prog.lang) {
     return <LangGate onPick={prog.chooseLanguage} />;
   }
 
-  // Mantém o resolvedor de conteúdo sincronizado com o idioma ativo.
-  // prog.lang já é do tipo LangCode (inclui ru/fa/ar) — nenhum fallback para o francês.
   setLang(prog.lang);
+  const project = getOdysseyProject(prog.lang);
+  const activeErrorsCount = prog.progress.workbook.errorQueue.filter(
+    (e) => !e.practicedInDay,
+  ).length;
 
   const openDay = (d: number) => {
     if (d < 1 || d > TOTAL_DAYS) return;
     if (!prog.unlockedDay(d)) {
-      const currentWeek = getDayInfo(Math.min(prog.currentDay, 84)).week;
+      const currentIsl = getDayInfo(Math.min(prog.currentDay, TOTAL_DAYS), prog.lang!).island;
       toast(
-        d <= 84
-          ? `Dia bloqueado: conclua antes a Semana ${String(currentWeek).padStart(2, "0")}.`
-          : "A Grande Revisão abre depois do dia 84.",
+        `Dia bloqueado: conclua antes a ${islandTag(currentIsl)} seguindo a sequência pedagógica.`,
         "lock",
       );
       return;
@@ -100,52 +98,52 @@ function Shell() {
           streak={prog.progress.streak}
           day={prog.currentDay}
           lang={prog.lang}
+          errorCount={activeErrorsCount}
           onLanguages={() => prog.backToGate()}
         />
 
-        <main className="mx-auto max-w-[1400px] px-4 py-5 sm:px-6 sm:py-6">
+        <main className="mx-auto max-w-[1440px] px-4 py-5 sm:px-6 sm:py-6">
           {view === "plan" && (
-            <PlanView prog={prog} onOpenDay={openDay} onPassport={() => setView("passport")} />
+            <PlanView
+              prog={prog}
+              onOpenDay={openDay}
+              onOpenWorkbook={(day) => {
+                setWorkbookDay(day);
+                setView("workbook");
+              }}
+              onPassport={() => setView("passport")}
+            />
           )}
-          {view === "map" &&
-            (() => {
-              const MapComp =
-                prog.lang === "it"
-                  ? ItalyMap
-                  : prog.lang === "de"
-                    ? GermanyMap
-                    : prog.lang === "es"
-                      ? IberiaMap
-                      : prog.lang === "en"
-                        ? BritainIrelandMap
-                        : prog.lang === "zh"
-                          ? ChinaMap
-                          : prog.lang === "ja"
-                            ? JapanMap
-                            : prog.lang === "ru"
-                              ? RussiaMap
-                              : prog.lang === "fa"
-                                ? PersiaMap
-                                : prog.lang === "ar"
-                                  ? ArabiaMap
-                                  : GrandTourMap;
-              return (
-                <MapComp
-                  prog={prog}
-                  onSelectWeek={(week: number) => {
-                    const firstDay = (week - 1) * 7 + 1;
-                    if (prog.unlockedDay(firstDay)) setSessionDay(firstDay);
-                    else toast(`A Semana ${String(week).padStart(2, "0")} ainda está fechada — siga a rota em ordem.`, "lock");
-                  }}
-                  onGoPlan={() => setView("plan")}
-                />
-              );
-            })()}
+          {view === "workbook" && (
+            <WorkbookView
+              key={`${prog.lang}-${workbookDay ?? prog.currentDay}`}
+              prog={prog}
+              initialDay={workbookDay}
+            />
+          )}
+          {view === "map" && (
+            <RealAtlasMap
+              key={`${prog.lang}-${mapIsland ?? prog.currentIsland}`}
+              prog={prog}
+              islandOverride={undefined}
+              onSelectIsland={(island) => {
+                const firstDay = (island - 1) * DAYS_PER_ISLAND + 1;
+                if (prog.unlockedDay(firstDay)) setSessionDay(firstDay);
+                else
+                  toast(
+                    `${islandTag(island)} ainda está bloqueada — avance pelas ilhas em ordem.`,
+                    "lock",
+                  );
+              }}
+              onGoPlan={() => setView("plan")}
+            />
+          )}
           {view === "cast" && (
             <CastView
-              onOpenWeek={(week) => {
+              onOpenWeek={(island) => {
+                setMapIsland(island);
                 setView("map");
-                toast(`Semana ${String(week).padStart(2, "0")} destacada no mapa da rota.`, "info");
+                toast(`${islandTag(island)} aberta no Atlas Cartográfico Real.`, "info");
               }}
             />
           )}
@@ -157,7 +155,7 @@ function Shell() {
               prog={prog}
               onReset={() => {
                 prog.resetActive();
-                toast(`Progresso de ${langMeta().name.toLowerCase()} apagado. Boa nova rota!`, "info");
+                toast(`Progresso de ${langMeta().name.toLowerCase()} apagado. Boa nova odisseia!`, "info");
               }}
               onResetAll={() => {
                 prog.resetAll();
@@ -167,25 +165,34 @@ function Shell() {
           )}
         </main>
 
-        <footer className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-2 border-t-2 border-ink/10 px-4 py-5 font-mono text-[11px] text-ink/45 sm:px-6">
+        <footer className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 border-t-2 border-ink/10 px-4 py-5 font-mono text-[11px] text-ink/50 sm:px-6">
           <p>
-            <span className="font-semibold text-ink">RUMO</span> · 90 dias · nível A1 — {langMeta().greeting} Rota de{" "}
-            {langMeta().name.toLowerCase()} ativa.
+            <span className="font-semibold text-ink">{project.projectTitle}</span> · 15 ilhas × 6
+            dias (90 sessões) · {project.cefrGoal} — “{project.motto}”
           </p>
-          <p className="tracking-[0.14em] uppercase">A2 em breve · {langMeta().native}</p>
+          <p className="tracking-[0.12em] uppercase">
+            {project.methodTitle} · Elenco 31+ · Atlas OSM
+          </p>
         </footer>
       </div>
 
       {sessionDay !== null && (
         <SessionModal
-          key={`${sessionDay}`}
+          key={`${prog.lang}-${sessionDay}`}
           day={sessionDay}
           dayDone={Boolean(activeRecord)}
           totalXp={prog.progress.xp}
           prog={prog}
           onClose={() => setSessionDay(null)}
           onFinish={finishDay}
-          onExamFail={() => toast("Não foi dessa vez — o exame final pode ser refeito com novas questões.", "info")}
+          onOpenWorkbook={(d) => {
+            setSessionDay(null);
+            setWorkbookDay(d);
+            setView("workbook");
+          }}
+          onExamFail={() =>
+            toast("Não foi dessa vez — a avaliação pode ser refeita com novas questões.", "info")
+          }
           onCertificate={() => {
             setSessionDay(null);
             setView("passport");
