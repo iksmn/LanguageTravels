@@ -94,6 +94,7 @@ interface SelectedMarker {
   lon: number;
   castText?: string;
   islandNum?: number;
+  wikiUrl?: string;
 }
 
 export function RealAtlasMap({
@@ -169,6 +170,7 @@ export function RealAtlasMap({
     lon: spot.lon,
     castText: cast.slice(0, 3).map((c) => `${c.name} (${c.age})`).join(" · "),
     islandNum: spot.island,
+    wikiUrl: spot.wikiUrl,
   };
 
   const scaleMeta = SCALE_TABS[scale - 1];
@@ -370,6 +372,7 @@ export function RealAtlasMap({
                           lat: s.lat,
                           lon: s.lon,
                           islandNum: s.island,
+                          wikiUrl: s.wikiUrl,
                         });
                       }}
                     >
@@ -515,6 +518,17 @@ export function RealAtlasMap({
               <p className="mt-0.5 font-mono text-[10px] font-semibold text-navy">
                 Elenco 31+: {activeInfo.castText}
               </p>
+            )}
+            {activeInfo.wikiUrl && (
+              <a
+                href={activeInfo.wikiUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-flex items-center gap-1 font-mono text-[10px] font-bold text-cobalt underline decoration-cobalt/40 hover:decoration-cobalt"
+              >
+                <Icon name="globe" size={11} strokeWidth={2.2} />
+                Wikipedia (EN): página do local
+              </a>
             )}
           </div>
           {!compact && onSelectIsland && (

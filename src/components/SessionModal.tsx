@@ -708,6 +708,15 @@ export function SessionModal({
                     <p className="mt-1 text-[13px] leading-relaxed text-ink-soft italic">
                       {localizeNames(week.story)}
                     </p>
+                    <a
+                      href={geo.wikiUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1.5 inline-flex items-center gap-1 font-mono text-[10px] font-bold text-cobalt underline decoration-cobalt/40 hover:decoration-cobalt"
+                    >
+                      <Icon name="globe" size={12} strokeWidth={2.2} />
+                      Wikipedia (EN): {geo.landmark} — {geo.city}
+                    </a>
                   </div>
                 </div>
                 <button
