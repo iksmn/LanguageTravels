@@ -3,21 +3,18 @@ import { Icon } from "./Icons";
 import { Flag } from "./Flag";
 import { TOTAL_DAYS, levelTitle } from "../lib/engine";
 import { uiStrings } from "../data/content";
+import { getOdysseyProject } from "../data/odyssey";
+import type { LangCode } from "../data/curriculum";
 
-const LANG_NAME: Record<string, string> = {
-  fr: "Francês",
-  it: "Italiano",
-  de: "Alemão",
-  es: "Espanhol",
-  en: "Inglês",
-  zh: "Mandarim",
-  ja: "Japonês",
-  ru: "Russo",
-  fa: "Farsi",
-  ar: "Árabe",
-};
-
-export type AppView = "plan" | "map" | "verbs" | "cards" | "cast" | "passport" | "offline";
+export type AppView =
+  | "plan"
+  | "workbook"
+  | "map"
+  | "verbs"
+  | "cards"
+  | "cast"
+  | "offline"
+  | "passport";
 
 function useAnimatedNumber(target: number, duration = 700): number {
   const [display, setDisplay] = useState(target);
@@ -41,15 +38,16 @@ function useAnimatedNumber(target: number, duration = 700): number {
   return display;
 }
 
-type TabIcon = "calendar" | "compass" | "passport" | "users" | "book" | "harddrive" | "cards";
+type TabIcon = "calendar" | "pen" | "compass" | "passport" | "users" | "book" | "harddrive" | "cards";
 
 function getTabs(): { id: AppView; label: string; icon: TabIcon }[] {
   return [
-    { id: "plan", label: "Plano 90 dias", icon: "calendar" },
-    { id: "map", label: "Mapa da rota", icon: "compass" },
-    { id: "verbs", label: "Verbos", icon: "book" },
+    { id: "plan", label: "15 Ilhas", icon: "calendar" },
+    { id: "workbook", label: "Caderno", icon: "pen" },
+    { id: "map", label: "Atlas 4×", icon: "compass" },
     { id: "cards", label: "Cartões", icon: "cards" },
-    { id: "cast", label: uiStrings().companions, icon: "users" },
+    { id: "verbs", label: "Verbos", icon: "book" },
+    { id: "cast", label: `${uiStrings().companions} 31+`, icon: "users" },
     { id: "offline", label: "Offline", icon: "harddrive" },
     { id: "passport", label: "Passaporte", icon: "passport" },
   ];
@@ -62,6 +60,7 @@ export function Header({
   streak,
   day,
   lang,
+  errorCount = 0,
   onLanguages,
 }: {
   view: AppView;
@@ -69,25 +68,27 @@ export function Header({
   xp: number;
   streak: number;
   day: number;
-  lang: string;
+  lang: LangCode;
+  errorCount?: number;
   onLanguages: () => void;
 }) {
   const axp = useAnimatedNumber(xp);
+  const project = getOdysseyProject(lang);
   const dayLabel = Math.min(day, TOTAL_DAYS);
   const pct = Math.min(100, Math.round(((day - 1) / TOTAL_DAYS) * 100));
 
   return (
     <header className="sticky top-0 z-40 border-b-2 border-ink/12 bg-paper/92 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5 sm:px-6">
+      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 sm:px-6">
         {/* marca */}
         <div className="flex items-center gap-2.5">
           <span className="grid h-9 w-9 place-items-center rounded-lg border-2 border-ink bg-bus text-card shadow-print-sm">
             <Icon name="compass" size={19} strokeWidth={2} />
           </span>
           <div className="leading-none">
-            <p className="font-display text-lg font-extrabold tracking-tight">RUMO</p>
-            <p className="mt-0.5 font-mono text-[9px] font-semibold tracking-[0.22em] text-ink-soft uppercase">
-              90 dias · nível A1
+            <p className="font-display text-lg font-extrabold tracking-tight">RUMO · Odisseia</p>
+            <p className="mt-0.5 font-mono text-[9px] font-semibold tracking-[0.18em] text-ink-soft uppercase">
+              15 ilhas · 90 dias · {project.cefrGoal}
             </p>
           </div>
         </div>
@@ -98,18 +99,20 @@ export function Header({
           className="btn-press ml-1 flex items-center gap-2 rounded-lg border-2 border-ink/20 bg-card px-2.5 py-1.5 shadow-print-sm"
           title="Trocar de idioma"
         >
-          <Flag code={lang} size={20} />
-          <span className="font-mono text-[11px] font-semibold tracking-wide uppercase">{LANG_NAME[lang] ?? lang}</span>
+          <Flag code={project.flag} size={20} />
+          <span className="font-mono text-[11px] font-semibold tracking-wide uppercase">
+            {project.name}
+          </span>
           <span className="font-mono text-[9px] text-ink/40">trocar</span>
         </button>
 
-        {/* abas */}
-        <nav className="order-3 -mx-1 flex w-full gap-1 overflow-x-auto pb-0.5 md:order-none md:mx-0 md:w-auto md:flex-1 md:justify-center">
+        {/* abas — linha dedicada até 2xl para evitar overflow horizontal sob o cabeçalho */}
+        <nav className="order-3 flex w-full items-center gap-1 overflow-x-auto border-t border-ink/10 pt-2 pb-0.5 2xl:order-none 2xl:min-w-0 2xl:flex-1 2xl:justify-center 2xl:border-t-0 2xl:pt-0">
           {getTabs().map((t) => (
             <button
               key={t.id}
               onClick={() => onView(t.id)}
-              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-[11px] font-semibold tracking-wide uppercase transition-all duration-200 ${
+              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-mono text-[10.5px] font-semibold tracking-wide uppercase transition-all duration-200 ${
                 view === t.id
                   ? "border-2 border-ink bg-ink text-paper shadow-print-sm"
                   : "border-2 border-transparent text-ink-soft hover:border-ink/20 hover:bg-card"
@@ -117,12 +120,17 @@ export function Header({
             >
               <Icon name={t.icon} size={14} strokeWidth={2.2} />
               {t.label}
+              {t.id === "workbook" && errorCount > 0 && (
+                <span className="rounded-full bg-bus px-1.5 py-0.2 font-mono text-[9px] font-bold text-card">
+                  {errorCount}
+                </span>
+              )}
             </button>
           ))}
         </nav>
 
         {/* estatísticas */}
-        <div className="ml-auto flex items-center gap-2 md:ml-0">
+        <div className="ml-auto flex items-center gap-2 2xl:ml-0">
           <div
             className="flex items-center gap-1.5 rounded-lg border-2 border-ink/15 bg-card px-2.5 py-1.5"
             title="Sequência de dias com sessão concluída"
@@ -155,9 +163,8 @@ export function Header({
             <span className="text-mustard">
               <Icon name="star" size={15} strokeWidth={2.2} />
             </span>
-            <span className="font-mono text-[13px] font-bold tabular-nums">{axp.toLocaleString("pt-BR")} XP</span>
-            <span className="hidden font-mono text-[9px] font-semibold tracking-wider text-ink-soft uppercase lg:block">
-              {levelTitle(xp)}
+            <span className="font-mono text-[13px] font-bold tabular-nums">
+              {axp.toLocaleString("pt-BR")} XP
             </span>
           </div>
         </div>

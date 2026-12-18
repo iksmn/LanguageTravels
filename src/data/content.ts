@@ -456,8 +456,25 @@ export function uiStrings(): UiStrings {
   return UI[_lang] ?? UI.fr;
 }
 
-/** Etiqueta da semana: "Semaine 01", "第01周", "Woche 01"… */
+/** Etiqueta da ilha: "Île 01", "Insel 01", "Island 01", "语言岛 01"… */
+export function islandTag(n: number): string {
+  const num = String(n).padStart(2, "0");
+  switch (_lang) {
+    case "fr": return `Île ${num}`;
+    case "de": return `Insel ${num}`;
+    case "en": return `Island ${num}`;
+    case "es": return `Isla ${num}`;
+    case "it": return `Isola ${num}`;
+    case "zh": return `第${num}岛`;
+    case "ru": return `Остров ${num}`;
+    case "ja": return `第${num}島`;
+    case "fa": return `جزیره ${num}`;
+    case "ar": return `الجزيرة ${num}`;
+    default: return `Ilha ${num}`;
+  }
+}
+
+/** Alias de compatibilidade: agora formata no padrão oficial das 15 Ilhas. */
 export function weekTag(n: number): string {
-  const ui = uiStrings();
-  return `${ui.weekPrefix}${String(n).padStart(2, "0")}${ui.weekSuffix}`;
+  return islandTag(n);
 }

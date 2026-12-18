@@ -1,70 +1,200 @@
-import type { Week } from "../data/curriculum";
+import type { LangCode, Week } from "../data/curriculum";
 import {
+  activeLang,
+  conjugateLang,
+  dicteeLines,
+  langMeta,
+  verbList,
   weeks,
   weekVerbs,
-  verbList,
-  conjugateLang,
   withPronounLang,
 } from "../data/content";
+import {
+  DAYS_PER_ISLAND,
+  DAY_STAGES,
+  ISLANDS_TOTAL,
+  PAIRS_PER_CONTENT_DAY,
+  STAGE_ORDER,
+  TOTAL_DAYS,
+  formatCardId,
+  getIslandBlueprint,
+  getOdysseyProject,
+  officialCardIdRange,
+  type DayStageKey,
+  type DayStageMeta,
+  type IslandBlueprint,
+} from "../data/odyssey";
+import { OFFICIAL_PAIRS } from "../data/officialPairs";
 import type { IconName } from "../components/Icons";
 
-export const SESSION_ICONS: Record<string, IconName> = {
-  vocab: "book",
-  dialogue: "chat",
-  quiz: "help",
-  review: "repeat",
-  listening: "ear",
-  challenge: "trophy",
-  culture: "sparkle",
-  exam: "cap",
+export { DAYS_PER_ISLAND, ISLANDS_TOTAL, TOTAL_DAYS };
+export const WEEKS_TOTAL = ISLANDS_TOTAL; // alias de compatibilidade para mapas/componentes
+
+export const SESSION_ICONS: Record<DayStageKey, IconName> = {
+  exploration: "book",
+  construction: "pen",
+  interaction: "chat",
+  expansion: "ear",
+  connexion: "trophy",
+  immersion: "cap",
 };
 
-export type SessionType =
-  | "vocab"
-  | "dialogue"
-  | "quiz"
-  | "review"
-  | "listening"
-  | "challenge"
-  | "culture"
-  | "exam";
+export type SessionType = DayStageKey;
 
-export interface DayInfo {
-  day: number;
-  week: number; // 1..13
-  type: SessionType;
-  weekData: Week | null;
+export interface DayCardPair {
+  id: string; // Ex.: FR-001
+  idNum: number; // 1..600
+  island: number; // 1..15
+  day: number; // 1..90
+  target: string;
+  pt: string;
+  reading?: string;
+  cefr: "A1" | "A2" | "B1" | "B2";
+  note?: string;
+  officialFromDrive: boolean;
 }
 
-export const TOTAL_DAYS = 90;
-export const WEEKS_TOTAL = 13;
+export interface DayInfo {
+  day: number; // 1..90
+  island: number; // 1..15
+  /** Alias para compatibilidade com componentes legados. */
+  week: number;
+  dayInIsland: 1 | 2 | 3 | 4 | 5 | 6;
+  stage: DayStageMeta;
+  type: DayStageKey;
+  blueprint: IslandBlueprint;
+  weekData: Week;
+  cardRange: { start: number; end: number; prefix: string; label: string } | null;
+  isFinalExam: boolean;
+}
 
-/** Tipo de sessão por dia dentro da semana (1..7). */
-const WEEK_TYPES: SessionType[] = ["vocab", "dialogue", "quiz", "review", "listening", "challenge", "culture"];
+export const SESSION_META = DAY_STAGES;
 
-/** Dias 85–90: a semana final em Mônaco (revisão, último diálogo, escuta, desafio e exame). */
-const FINAL_TYPES: SessionType[] = ["review", "dialogue", "review", "listening", "challenge", "exam"];
+export function getIslandWeekData(islandNum: number, langWeeks: Week[] = weeks()): Week {
+  const bp = getIslandBlueprint(islandNum);
+  const base = langWeeks[Math.min(bp.legacyWeekIdx, langWeeks.length - 1)] ?? langWeeks[0];
+  return {
+    ...base,
+    num: islandNum,
+    theme: bp.themePt,
+    color: bp.color,
+  };
+}
 
-export const SESSION_META: Record<SessionType, { label: string; color: string; xpHint: string }> = {
-  vocab: { label: "Vocabulário", color: "#0e8f8b", xpHint: "+20 XP" },
-  dialogue: { label: "Diálogo", color: "#2b6cb0", xpHint: "+20 XP" },
-  quiz: { label: "Quiz da semana", color: "#d7263d", xpHint: "até +70 XP" },
-  review: { label: "Revisão ativa", color: "#e8930c", xpHint: "12 XP/questão" },
-  listening: { label: "Compreensão auditiva", color: "#8d4fa0", xpHint: "12 XP/questão" },
-  challenge: { label: "Desafio", color: "#e4572e", xpHint: "12 XP/questão" },
-  culture: { label: "Cultura", color: "#4a9c2f", xpHint: "+10 XP" },
-  exam: { label: "Exame final A1", color: "#24457c", xpHint: "20 XP/questão" },
-};
+export function getDayInfo(day: number, lang: LangCode = activeLang()): DayInfo {
+  const d = Math.min(Math.max(Math.round(day), 1), TOTAL_DAYS);
+  const island = Math.ceil(d / DAYS_PER_ISLAND); // 1..15
+  const dayInIsland = (((d - 1) % DAYS_PER_ISLAND) + 1) as 1 | 2 | 3 | 4 | 5 | 6;
+  const type = STAGE_ORDER[dayInIsland - 1];
+  const stage = DAY_STAGES[type];
+  const blueprint = getIslandBlueprint(island);
+  const weekData = getIslandWeekData(island);
+  const cardRange = officialCardIdRange(lang, island, dayInIsland);
+  return {
+    day: d,
+    island,
+    week: island,
+    dayInIsland,
+    stage,
+    type,
+    blueprint,
+    weekData,
+    cardRange,
+    isFinalExam: d === TOTAL_DAYS,
+  };
+}
 
-export function getDayInfo(day: number): DayInfo {
-  const d = Math.min(Math.max(day, 1), TOTAL_DAYS);
-  if (d <= 84) {
-    const week = Math.ceil(d / 7);
-    const dayInWeek = ((d - 1) % 7) + 1;
-    return { day: d, week, type: WEEK_TYPES[dayInWeek - 1], weekData: weeks()[week - 1] ?? null };
+/**
+ * Retorna os 8 pares oficiais do dia (dias 1..5 de cada ilha; 0 no dia 6 Immersion).
+ * Prioriza integralmente os pares oficiais publicados no Drive (OFFICIAL_PAIRS).
+ */
+export function getDayPairs(day: number, lang: LangCode = activeLang()): DayCardPair[] {
+  const info = getDayInfo(day, lang);
+  if (!info.cardRange) return []; // Dia 6 (Immersion): 0 novos pares
+
+  const published = (OFFICIAL_PAIRS[lang] ?? []).filter((p) => p.day === info.day);
+  if (published.length > 0) {
+    return published.map((p) => ({
+      id: formatCardId(lang, p.idNum),
+      idNum: p.idNum,
+      island: info.island,
+      day: info.day,
+      target: p.target,
+      pt: p.pt,
+      reading: p.reading,
+      cefr: p.cefr,
+      note: p.note,
+      officialFromDrive: true,
+    }));
   }
-  const idx = d - 85; // 0..5
-  return { day: d, week: 13, type: FINAL_TYPES[idx], weekData: weeks()[12] ?? null };
+
+  // Fallback estruturado usando vocabulário, diálogos e ditados do currículo do idioma
+  const wk = info.weekData;
+  const project = getOdysseyProject(lang);
+  const defaultCefr = (project.cefrStart === "B1" ? "B1" : info.island >= 11 ? "A2" : "A1") as
+    | "A1"
+    | "A2"
+    | "B1";
+
+  const rawPool: { target: string; pt: string; reading?: string; note?: string }[] = [];
+  for (const v of wk.vocab) {
+    rawPool.push({ target: v.fr, pt: v.pt, reading: v.ipa || undefined });
+  }
+  for (const dl of wk.dialogue) {
+    rawPool.push({ target: dl.fr, pt: dl.pt, reading: dl.py || undefined });
+  }
+  for (const dt of dicteeLines(wk.id, 6)) {
+    rawPool.push({ target: dt.fr, pt: dt.pt, reading: dt.py || undefined });
+  }
+
+  // Completa com ilhas vizinhas se o pool local tiver < 8 itens únicos
+  const seen = new Set<string>();
+  const unique: typeof rawPool = [];
+  for (const item of rawPool) {
+    const k = item.target.trim().toLowerCase();
+    if (!k || seen.has(k)) continue;
+    seen.add(k);
+    unique.push(item);
+  }
+
+  const allWeeks = weeks();
+  for (let offset = 1; unique.length < PAIRS_PER_CONTENT_DAY * 5 && offset < allWeeks.length; offset++) {
+    const other = allWeeks[(info.blueprint.legacyWeekIdx + offset) % allWeeks.length];
+    for (const v of other.vocab) {
+      const k = v.fr.trim().toLowerCase();
+      if (!seen.has(k)) {
+        seen.add(k);
+        unique.push({ target: v.fr, pt: v.pt, reading: v.ipa || undefined });
+      }
+    }
+    for (const dl of other.dialogue) {
+      const k = dl.fr.trim().toLowerCase();
+      if (!seen.has(k)) {
+        seen.add(k);
+        unique.push({ target: dl.fr, pt: dl.pt, reading: dl.py || undefined });
+      }
+    }
+  }
+
+  const offsetStart = (info.dayInIsland - 1) * PAIRS_PER_CONTENT_DAY;
+  const result: DayCardPair[] = [];
+  for (let i = 0; i < PAIRS_PER_CONTENT_DAY; i++) {
+    const src = unique[(offsetStart + i) % unique.length];
+    const idNum = info.cardRange.start + i;
+    result.push({
+      id: formatCardId(lang, idNum),
+      idNum,
+      island: info.island,
+      day: info.day,
+      target: src.target,
+      pt: src.pt,
+      reading: src.reading,
+      cefr: defaultCefr,
+      note: src.note,
+      officialFromDrive: false,
+    });
+  }
+  return result;
 }
 
 /* ------------------------- RNG determinístico ------------------------- */
@@ -92,16 +222,23 @@ export function shuffle<T>(arr: T[], rng: () => number): T[] {
 /* ---------------------- geradores de questões ------------------------- */
 
 export interface GenQ {
+  id?: string;
   prompt: string;
   options: string[];
-  a: number; // índice da correta
-  audio?: string; // texto a ser falado (compreensão auditiva)
+  a: number;
+  audio?: string;
   why?: string;
 }
 
 type Pool = { fr: string; pt: string }[];
 
-function pickDistractors(pool: Pool, correct: { fr: string; pt: string }, field: "fr" | "pt", n: number, rng: () => number): string[] {
+function pickDistractors(
+  pool: Pool,
+  correct: { fr: string; pt: string },
+  field: "fr" | "pt",
+  n: number,
+  rng: () => number,
+): string[] {
   const others = pool.filter((v) => v.fr !== correct.fr).map((v) => v[field]);
   return shuffle([...new Set(others)], rng).slice(0, n);
 }
@@ -110,27 +247,31 @@ function translateQs(pool: Pool, n: number, seed: number): GenQ[] {
   const rng = mulberry32(seed);
   return shuffle(pool, rng)
     .slice(0, n)
-    .map((v) => {
+    .map((v, idx) => {
       const opts = shuffle([v.pt, ...pickDistractors(pool, v, "pt", 3, rng)], rng);
       return {
+        id: `TR-${idx + 1}`,
         prompt: `O que significa «${v.fr}»?`,
         options: opts,
         a: opts.indexOf(v.pt),
-        why: `«${v.fr}» = ${v.pt}.`,
+        why: `«${v.fr}» significa “${v.pt}”.`,
       };
     });
 }
 
 function reverseQs(pool: Pool, n: number, seed: number): GenQ[] {
   const rng = mulberry32(seed);
+  const langName = langMeta().name.toLowerCase();
   return shuffle(pool, rng)
     .slice(0, n)
-    .map((v) => {
+    .map((v, idx) => {
       const opts = shuffle([v.fr, ...pickDistractors(pool, v, "fr", 3, rng)], rng);
       return {
-        prompt: `Como se diz “${v.pt}” em francês?`,
+        id: `RV-${idx + 1}`,
+        prompt: `Como se diz “${v.pt}” em ${langName}?`,
         options: opts,
         a: opts.indexOf(v.fr),
+        why: `Em ${langName}: «${v.fr}».`,
       };
     });
 }
@@ -139,10 +280,11 @@ function listeningQs(pool: Pool, n: number, seed: number): GenQ[] {
   const rng = mulberry32(seed);
   return shuffle(pool, rng)
     .slice(0, n)
-    .map((v) => {
+    .map((v, idx) => {
       const opts = shuffle([v.fr, ...pickDistractors(pool, v, "fr", 3, rng)], rng);
       return {
-        prompt: "Ouça e toque no que você ouviu",
+        id: `LS-${idx + 1}`,
+        prompt: "Ouça com atenção e selecione a expressão correta",
         options: opts,
         a: opts.indexOf(v.fr),
         audio: v.fr,
@@ -158,21 +300,37 @@ function mixedQs(pool: Pool, n: number, seed: number): GenQ[] {
   return shuffle([...t, ...r], rng);
 }
 
-function poolForWeeks(weekNums: number[]): Pool {
-  const w = weeks();
-  return weekNums.flatMap((n) => (w[n - 1] ? w[n - 1].vocab : []));
+function poolForIslands(islandNums: number[], lang: LangCode = activeLang()): Pool {
+  const items: Pool = [];
+  const seen = new Set<string>();
+  for (const num of islandNums) {
+    // Inclui os pares oficiais da ilha (se existirem) + vocabulário do currículo
+    const official = (OFFICIAL_PAIRS[lang] ?? []).filter((p) => p.island === num);
+    for (const p of official) {
+      if (!seen.has(p.target)) {
+        seen.add(p.target);
+        items.push({ fr: p.target, pt: p.pt });
+      }
+    }
+    const wk = getIslandWeekData(num);
+    for (const v of wk.vocab) {
+      if (!seen.has(v.fr)) {
+        seen.add(v.fr);
+        items.push({ fr: v.fr, pt: v.pt });
+      }
+    }
+  }
+  return items;
 }
 
-const allWeeks = () => Array.from({ length: 12 }, (_, i) => i + 1);
-
-/** Questões de conjugação (présent / presente) a partir dos verbos da semana. */
+/** Questões de conjugação no presente a partir dos verbos da ilha. */
 function conjugateQs(verbInfs: string[], n: number, seed: number): GenQ[] {
   const rng = mulberry32(seed);
   const vmap = Object.fromEntries(verbList().map((v) => [v.inf, v]));
   const usable = verbInfs.filter((inf) => vmap[inf] && conjugateLang(inf) !== null);
   return shuffle(usable, rng)
     .slice(0, n)
-    .map((inf) => {
+    .map((inf, idx) => {
       const verb = vmap[inf];
       const forms = conjugateLang(inf)!;
       const person = Math.floor(rng() * 6);
@@ -183,6 +341,7 @@ function conjugateQs(verbInfs: string[], n: number, seed: number): GenQ[] {
       const distractors = shuffle(others, rng).slice(0, 3);
       const options = shuffle([correct, ...distractors], rng);
       const q: GenQ = {
+        id: `CJ-${idx + 1}`,
         prompt: `Conjugue: « ${pronoun} ___ » (${inf})`,
         options,
         a: options.indexOf(correct),
@@ -190,85 +349,74 @@ function conjugateQs(verbInfs: string[], n: number, seed: number): GenQ[] {
       };
       return q;
     })
-    .filter((q) => q !== null) as GenQ[];
+    .filter((q): q is GenQ => q !== null);
 }
 
-/** Questões de uma sessão gerada (review / listening / challenge / exam). */
+/** Questões de uma sessão (Expansion = escuta, Connexion = desafio acumulado, Immersion = avaliação/exame). */
 export function sessionQuestions(info: DayInfo, seed: number): GenQ[] {
-  const { day, week, type } = info;
+  const { island, type, weekData, isFinalExam } = info;
+  const upToIslands = Array.from({ length: island }, (_, i) => i + 1);
+  const currentPool = poolForIslands([island]);
+  const fullPool = poolForIslands(upToIslands);
 
-  // Semana 13 — Mônaco, dias 85..90
-  if (week === 13) {
-    const full = poolForWeeks(allWeeks());
-    const wk13 = weeks()[12];
-    switch (type) {
-      case "review":
-        return day === 85
-          ? translateQs(poolForWeeks([1, 2, 3, 4, 5, 6]), 8, seed)
-          : reverseQs(poolForWeeks([7, 8, 9, 10, 11, 12]), 8, seed);
-      case "listening":
-        return listeningQs([...full, ...(wk13 ? wk13.vocab : [])], 6, seed);
-      case "challenge":
-        return [
-          ...mixedQs(full, 5, seed),
-          ...conjugateQs(weekVerbs()[wk13?.id ?? ""] ?? [], 3, seed + 31),
-        ];
-      case "exam":
-        return [
-          ...mixedQs(full, 7, seed),
-          ...conjugateQs(weekVerbs()[wk13?.id ?? ""] ?? [], 3, seed + 37),
-        ];
-      default:
-        return [];
-    }
+  if (isFinalExam) {
+    const allPool = poolForIslands(Array.from({ length: ISLANDS_TOTAL }, (_, i) => i + 1));
+    return [
+      ...mixedQs(allPool, 7, seed),
+      ...conjugateQs(weekVerbs()[weekData.id] ?? [], 3, seed + 37),
+    ];
   }
 
-  if (week <= 12 && info.weekData) {
-    const wk = info.weekData;
-    const upTo = poolForWeeks(allWeeks().filter((w) => w <= week));
-    switch (type) {
-      case "review":
-        return translateQs(wk.vocab, 5, seed);
-      case "listening":
-        return listeningQs(wk.vocab, 5, seed);
-      case "challenge":
-        return [
-          ...mixedQs(upTo, 5, seed),
-          ...conjugateQs(weekVerbs()[wk.id] ?? [], 3, seed + 31),
-        ];
-      default:
-        return [];
+  switch (type) {
+    case "expansion":
+      return listeningQs(currentPool.length >= 4 ? currentPool : fullPool, 5, seed);
+    case "connexion":
+      return [
+        ...mixedQs(fullPool, 5, seed),
+        ...conjugateQs(weekVerbs()[weekData.id] ?? [], 3, seed + 31),
+      ];
+    case "immersion": {
+      const authored = weekData.quiz.map((q, idx) => ({
+        id: `IM-${idx + 1}`,
+        prompt: q.q,
+        options: q.options,
+        a: q.a,
+        why: q.why,
+      }));
+      const extra = mixedQs(currentPool.length >= 4 ? currentPool : fullPool, Math.max(0, 6 - authored.length), seed + 19);
+      return [...authored, ...extra];
     }
+    default:
+      return [];
   }
-  return [];
 }
 
 /* ------------------------------ XP e níveis --------------------------- */
 
 export const XP = {
-  vocab: 20,
-  dialogue: 20,
-  culture: 10,
+  exploration: 25,
+  construction: 25,
+  interaction: 30,
   perQuestion: 12,
-  perfectBonus: 18,
-  quizPerQuestion: 15,
-  quizPerfectBonus: 25,
+  perfectBonus: 20,
+  immersionPerQuestion: 15,
+  immersionPerfectBonus: 30,
   examPerQuestion: 20,
   examPerfectBonus: 100,
   examPassScore: 6,
 };
 
-export const LEVEL_STEP = 300;
+export const LEVEL_STEP = 350;
 
 export const LEVEL_TITLES = [
-  "Novice",
-  "Débutant",
-  "Apprenti",
-  "Voyageur",
-  "Explorateur",
-  "Connaisseur",
-  "Francophile",
-  "Francophone",
+  "Viajante I",
+  "Explorador II",
+  "Navegador III",
+  "Cartógrafo IV",
+  "Poliglota V",
+  "Embaixador VI",
+  "Mestre das Ilhas VII",
+  "Guardião da Odisseia VIII",
 ];
 
 export function levelFromXp(xp: number): number {
@@ -281,27 +429,30 @@ export function levelTitle(xp: number): string {
   return lvl > LEVEL_TITLES.length ? `${t} · Nv. ${lvl}` : t;
 }
 
-/** XP ganho ao concluir uma sessão com determinado desempenho. */
-export function xpForSession(type: SessionType, score: number, total: number): number {
+export function xpForSession(type: SessionType, score: number, total: number, isFinalExam = false): number {
   const perfect = total > 0 && score === total;
+  if (isFinalExam) {
+    return score * XP.examPerQuestion + (perfect ? XP.examPerfectBonus : 0);
+  }
   switch (type) {
-    case "vocab":
-      return XP.vocab;
-    case "dialogue":
-      return XP.dialogue;
-    case "culture":
-      return XP.culture;
-    case "quiz":
-      return score * XP.quizPerQuestion + (perfect ? XP.quizPerfectBonus : 0);
-    case "exam":
-      return score * XP.examPerQuestion + (perfect ? XP.examPerfectBonus : 0);
+    case "exploration":
+      return XP.exploration;
+    case "construction":
+      return XP.construction;
+    case "interaction":
+      return XP.interaction;
+    case "immersion":
+      return score * XP.immersionPerQuestion + (perfect ? XP.immersionPerfectBonus : 0);
     default:
       return score * XP.perQuestion + (perfect ? XP.perfectBonus : 0);
   }
 }
 
-/** O carimbo da semana é garantido ao concluir o quiz (dia 3). Em Mônaco, vale o exame (dia 90). */
-export function weekStampDay(week: number): number | null {
-  if (week === 13) return 90;
-  return week <= 12 ? (week - 1) * 7 + 3 : null;
+/** O carimbo de cada Ilha (1..15) é conquistado no Dia 6 — Immersion (dias 6, 12, 18, ..., 90). */
+export function islandStampDay(island: number): number | null {
+  if (island < 1 || island > ISLANDS_TOTAL) return null;
+  return island * DAYS_PER_ISLAND;
 }
+
+/** Alias de compatibilidade. */
+export const weekStampDay = islandStampDay;

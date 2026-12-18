@@ -6,19 +6,30 @@ import {
   SESSION_META,
   XP,
   getDayInfo,
+  getDayPairs,
   sessionQuestions,
   xpForSession,
+  type DayCardPair,
   type GenQ,
 } from "../lib/engine";
-import { canSpeak, speak, stopSpeaking } from "../lib/speech";
-import { speechLang, resolveSpeaker, castMap, localizeNames, uiStrings, weekTag } from "../data/content";
+import { speak, stopSpeaking } from "../lib/speech";
+import {
+  activeLang,
+  castMap,
+  islandTag,
+  localizeNames,
+  resolveSpeaker,
+  speechLang,
+  uiStrings,
+} from "../data/content";
+import { getOdysseyProject } from "../data/odyssey";
+import { getIslandGeo } from "../data/geo";
 import { Icon, type IconName } from "./Icons";
 import { useToast } from "./Toasts";
 import { Avatar } from "./Avatar";
 import { CopyBook } from "./CopyBook";
+import { RealAtlasMap } from "./RealAtlasMap";
 import type { UseProgressReturn } from "../hooks/useProgress";
-
-/* ------------------------------ confete ------------------------------ */
 
 const CONFETTI = ["#d7263d", "#e8930c", "#0e8f8b", "#2b6cb0", "#4a9c2f", "#8d4fa0", "#e4572e"];
 
@@ -57,61 +68,76 @@ function Confetti() {
   );
 }
 
-function Stamp({ week }: { week: Week }) {
+function Stamp({ islandNum, city, color, icon }: { islandNum: number; city: string; color: string; icon: IconName }) {
   return (
     <div
       className="stamp-in -rotate-6 grid h-40 w-40 place-items-center rounded-full border-4 border-double"
-      style={{ borderColor: week.color, color: week.color }}
+      style={{ borderColor: color, color }}
     >
       <div className="text-center leading-tight">
-        <Icon name={week.icon} size={26} strokeWidth={2} className="mx-auto" />
-        <p className="mt-1 font-display text-[15px] font-extrabold tracking-wide uppercase">{week.city}</p>
-        <p className="font-mono text-[9.5px] font-semibold tracking-[0.22em]">{weekTag(week.num).toUpperCase()}</p>
-        <p className="mt-0.5 font-mono text-[8.5px] tracking-[0.14em]">A1 · RUMO</p>
+        <Icon name={icon} size={26} strokeWidth={2} className="mx-auto" />
+        <p className="mt-1 font-display text-[15px] font-extrabold tracking-wide uppercase">{city}</p>
+        <p className="font-mono text-[9.5px] font-semibold tracking-[0.22em]">
+          {islandTag(islandNum).toUpperCase()}
+        </p>
+        <p className="mt-0.5 font-mono text-[8.5px] tracking-[0.14em]">
+          {getOdysseyProject(activeLang()).cefrGoal} · ODISSEIA
+        </p>
       </div>
     </div>
   );
 }
 
 function Certificate({ xp, examXp }: { xp: number; examXp: number }) {
+  const project = getOdysseyProject(activeLang());
   return (
     <div className="relative rounded-xl border-4 border-double border-mustard bg-card p-6 text-center">
       <Confetti />
-      <p className="font-mono text-[10px] font-bold tracking-[0.3em] text-mustard uppercase">République du Voyage</p>
+      <p className="font-mono text-[10px] font-bold tracking-[0.26em] text-mustard uppercase">
+        {project.methodTitle}
+      </p>
       <div className="mx-auto mt-3 flex h-14 w-14 items-center justify-center rounded-full border-2 border-mustard text-mustard">
         <Icon name="cap" size={26} strokeWidth={1.8} />
       </div>
-      <h3 className="mt-3 font-display text-2xl font-extrabold tracking-tight">Diplôme de Français</h3>
-      <p className="font-mono text-[11px] font-semibold tracking-[0.24em] text-ink-soft uppercase">Niveau A1 · 90 jours</p>
+      <h3 className="mt-3 font-display text-2xl font-extrabold tracking-tight">
+        {project.diplomaTitle}
+      </h3>
+      <p className="font-mono text-[11px] font-semibold tracking-[0.22em] text-ink-soft uppercase">
+        {project.cefrGoal} · 15 Ilhas · 90 Sessões
+      </p>
       <p className="mx-auto mt-3 max-w-sm text-[13.5px] leading-relaxed text-ink-soft">
-        Certificat attribué pour la conclusion de la route complète — de l'aéroport Charles de Gaulle au port
-        d'Ajaccio — avec <strong className="text-ink">{xp.toLocaleString("pt-BR")} XP</strong> acumulés.
+        Certificado de conclusão do 1.º ciclo de <strong className="text-ink">{project.projectTitle}</strong>{" "}
+        com <strong className="text-ink">{xp.toLocaleString("pt-BR")} XP</strong> acumulados.
       </p>
       <div className="mx-auto mt-4 grid max-w-xs grid-cols-3 gap-2 font-mono text-[10px] text-ink-soft">
         <div className="rounded-md border border-ink/15 px-1 py-1.5">
           <p className="text-[13px] font-bold text-ink">90</p>
-          dias
+          sessões
         </div>
         <div className="rounded-md border border-ink/15 px-1 py-1.5">
-          <p className="text-[13px] font-bold text-ink">13</p>
-          carimbos
+          <p className="text-[13px] font-bold text-ink">15</p>
+          ilhas
         </div>
         <div className="rounded-md border border-ink/15 px-1 py-1.5">
           <p className="text-[13px] font-bold text-ink">+{examXp}</p>
-          XP no exame
+          XP final
         </div>
       </div>
       <p className="mt-4 font-mono text-[10px] tracking-[0.2em] text-ink/40 uppercase">
-        {new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" })} · RUMO
+        {new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" })} · RUMO Odisseia
       </p>
     </div>
   );
 }
 
-/* --------------------------- vocabulário ----------------------------- */
+/* ------------------ 8 Pares Bilíngues Oficiais do Dia ----------------- */
 
-function VocabCards({ week }: { week: Week }) {
+function OfficialPairsDeck({ pairs, color }: { pairs: DayCardPair[]; color: string }) {
+  const project = getOdysseyProject(activeLang());
   const [flipped, setFlipped] = useState<Set<number>>(new Set());
+  const [reverseMode, setReverseMode] = useState(false);
+  const [showReading, setShowReading] = useState(!project.hideReadingOnFrontByDefault);
+
   const toggle = (i: number) =>
     setFlipped((s) => {
       const n = new Set(s);
@@ -120,53 +146,103 @@ function VocabCards({ week }: { week: Week }) {
       return n;
     });
 
+  if (!pairs.length) return null;
+
   return (
-    <div>
-      <p className="mb-3 text-[13px] text-ink-soft">
-        Toque para virar o cartão · <span className="font-mono text-[12px]">5 palavras novas</span>
-      </p>
-      <div className="grid gap-3 sm:grid-cols-2">
-        {week.vocab.map((v, i) => {
+    <div className="mb-4">
+      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-[12.5px] text-ink-soft">
+          <strong className="text-ink">{pairs.length} pares bilíngues oficiais</strong>{" "}
+          ({pairs[0].id}–{pairs[pairs.length - 1].id}) · toque para virar
+        </p>
+        <div className="flex gap-1.5">
+          <button
+            onClick={() => {
+              setReverseMode((r) => !r);
+              setFlipped(new Set());
+            }}
+            className="btn-press rounded-md border-2 border-ink/20 bg-card px-2 py-0.5 font-mono text-[9.5px] font-bold uppercase"
+          >
+            {reverseMode ? `PT-BR → ${project.idPrefix}` : `${project.idPrefix} → PT-BR`}
+          </button>
+          <button
+            onClick={() => setShowReading((v) => !v)}
+            className="btn-press rounded-md border-2 border-ink/20 bg-card px-2 py-0.5 font-mono text-[9.5px] font-bold uppercase"
+          >
+            {project.readingLabel}: {showReading ? "ON" : "OFF"}
+          </button>
+        </div>
+      </div>
+
+      <div className="grid gap-2.5 sm:grid-cols-2">
+        {pairs.map((p, i) => {
           const isFlipped = flipped.has(i);
           return (
             <button
-              key={v.fr}
+              key={p.id}
               onClick={() => toggle(i)}
-              className="perspective-900 group h-[104px] text-left outline-none"
-              aria-label={`Cartão de vocabulário: ${v.fr}`}
+              className="perspective-900 group h-[118px] text-left outline-none"
+              aria-label={`Cartão ${p.id}: ${p.target}`}
             >
               <div
-                className={`preserve-3d relative h-full w-full rounded-xl border-2 border-ink/20 bg-card transition-transform duration-500 group-hover:border-ink/40 ${isFlipped ? "[transform:rotateY(180deg)]" : ""}`}
+                className={`preserve-3d relative h-full w-full rounded-xl border-2 border-ink/20 bg-card transition-transform duration-500 group-hover:border-ink/45 ${
+                  isFlipped ? "[transform:rotateY(180deg)]" : ""
+                }`}
               >
-                <div className="backface-hidden absolute inset-0 flex flex-col justify-between rounded-xl p-3.5">
+                <div className="backface-hidden absolute inset-0 flex flex-col justify-between rounded-xl p-3">
                   <div className="flex items-start justify-between gap-2">
-                    <p className="font-display text-xl font-bold tracking-tight">{v.fr}</p>
-                    <span
-                      role="button"
-                      tabIndex={0}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        speak(v.fr, speechLang());
-                      }}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter") {
+                    <div className="min-w-0">
+                      <span className="font-mono text-[9px] font-bold tracking-wider text-navy uppercase">
+                        {p.id} · {p.cefr}
+                      </span>
+                      <p className="mt-0.5 font-display text-[15px] leading-snug font-bold tracking-tight">
+                        {reverseMode ? p.pt : p.target}
+                      </p>
+                    </div>
+                    {!reverseMode && (
+                      <span
+                        role="button"
+                        tabIndex={0}
+                        onClick={(e) => {
                           e.stopPropagation();
-                          speak(v.fr, speechLang());
-                        }
-                      }}
-                      className="grid h-8 w-8 shrink-0 place-items-center rounded-md border-2 border-ink/15 text-ink-soft transition-all hover:scale-110 hover:border-ink hover:text-bus"
-                      title="Ouvir pronúncia"
-                    >
-                      <Icon name="volume" size={15} strokeWidth={2} />
-                    </span>
+                          speak(p.target, speechLang());
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.stopPropagation();
+                            speak(p.target, speechLang());
+                          }
+                        }}
+                        className="grid h-7 w-7 shrink-0 place-items-center rounded-md border-2 border-ink/15 text-ink-soft hover:border-ink hover:text-bus"
+                        title="Ouvir pronúncia"
+                      >
+                        <Icon name="volume" size={14} strokeWidth={2} />
+                      </span>
+                    )}
                   </div>
-                  <p className="font-mono text-[11px] text-ink-soft">{v.ipa}</p>
+                  {!reverseMode && showReading && p.reading && (
+                    <p className="truncate font-mono text-[10.5px] text-ink-soft">{p.reading}</p>
+                  )}
                 </div>
-                <div className="backface-hidden absolute inset-0 flex flex-col justify-center rounded-xl border-2 border-ink/15 p-3.5 [transform:rotateY(180deg)]" style={{ background: `${week.color}14` }}>
-                  <p className="font-mono text-[10px] font-bold tracking-[0.18em] uppercase" style={{ color: week.color }}>
-                    Tradução
+
+                <div
+                  className="backface-hidden absolute inset-0 flex flex-col justify-center rounded-xl border-2 border-ink/15 p-3 [transform:rotateY(180deg)]"
+                  style={{ background: `${color}14` }}
+                >
+                  <p className="font-mono text-[9px] font-bold tracking-[0.16em] uppercase" style={{ color }}>
+                    {reverseMode ? project.name : "PT-BR"} · {p.id}
                   </p>
-                  <p className="mt-1 font-display text-lg font-bold">{v.pt}</p>
+                  <p className="mt-0.5 font-display text-[14.5px] leading-snug font-bold">
+                    {reverseMode ? p.target : p.pt}
+                  </p>
+                  {p.reading && (
+                    <p className="mt-0.5 truncate font-mono text-[10px] text-cobalt">{p.reading}</p>
+                  )}
+                  {p.note && (
+                    <p className="mt-1 line-clamp-2 text-[10.5px] leading-tight text-ink-soft">
+                      {p.note}
+                    </p>
+                  )}
                 </div>
               </div>
             </button>
@@ -217,13 +293,13 @@ function DialogueScript({ week }: { week: Week }) {
   };
 
   const localChar = resolveSpeaker(week.localName);
-  const localLabel = localChar ? localChar.name.split(" ")[0] : week.localName;
+  const localLabel = localChar ? `${localChar.name.split(" ")[0]} (${localChar.age})` : week.localName;
 
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <p className="text-[13px] text-ink-soft">
-          Conversa com <strong className="text-ink">{localLabel}</strong> · {week.localRole}
+          Diálogo com <strong className="text-ink">{localLabel}</strong> · leitura em voz alta (10 min)
         </p>
         <div className="flex gap-2">
           <button
@@ -234,10 +310,12 @@ function DialogueScript({ week }: { week: Week }) {
           </button>
           <button
             onClick={playAll}
-            className={`btn-press flex items-center gap-1.5 rounded-md border-2 border-ink px-2.5 py-1 font-mono text-[10.5px] font-semibold tracking-wide uppercase shadow-print-sm ${playing ? "bg-bus text-card" : "bg-card"}`}
+            className={`btn-press flex items-center gap-1.5 rounded-md border-2 border-ink px-2.5 py-1 font-mono text-[10.5px] font-semibold tracking-wide uppercase shadow-print-sm ${
+              playing ? "bg-bus text-card" : "bg-card"
+            }`}
           >
             <Icon name={playing ? "stop" : "play"} size={12} strokeWidth={2.4} />
-            {playing ? "Parar" : "Reproduzir"}
+            {playing ? "Parar" : "Ouvir diálogo"}
           </button>
         </div>
       </div>
@@ -249,13 +327,13 @@ function DialogueScript({ week }: { week: Week }) {
           const speakerLabel = you
             ? "Você"
             : ch
-              ? ch.name.split(" ")[0]
+              ? `${ch.name.split(" ")[0]} (${ch.age})`
               : line.speaker ?? week.localName;
           return (
             <div key={i} className={`flex items-end gap-2 ${you ? "justify-end" : "justify-start"}`}>
-              {!you && (
-                <span className={`shrink-0 rounded-full ring-2 ring-paper ${ch ? "" : "hidden"}`}>
-                  {ch && <Avatar char={ch} size={30} />}
+              {!you && ch && (
+                <span className="shrink-0 rounded-full ring-2 ring-paper">
+                  <Avatar char={ch} size={30} />
                 </span>
               )}
               <div
@@ -266,8 +344,11 @@ function DialogueScript({ week }: { week: Week }) {
               >
                 <div className="mb-1 flex items-center gap-2">
                   <span
-                    className="rounded px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-[0.14em] uppercase"
-                    style={{ background: `${you ? "#4c5f74" : ch?.color ?? week.color}1f`, color: you ? "#4c5f74" : ch?.color ?? week.color }}
+                    className="rounded px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-[0.12em] uppercase"
+                    style={{
+                      background: `${you ? "#4c5f74" : ch?.color ?? week.color}1f`,
+                      color: you ? "#4c5f74" : ch?.color ?? week.color,
+                    }}
                   >
                     {speakerLabel}
                   </span>
@@ -280,6 +361,7 @@ function DialogueScript({ week }: { week: Week }) {
                   </button>
                 </div>
                 <p className="font-display text-[15.5px] leading-snug font-semibold">{line.fr}</p>
+                {line.py && <p className="mt-0.5 font-mono text-[11px] text-cobalt">{line.py}</p>}
                 {(showTrans || active === i) && (
                   <p className="mt-1 text-[12.5px] text-ink-soft italic">{line.pt}</p>
                 )}
@@ -292,56 +374,21 @@ function DialogueScript({ week }: { week: Week }) {
   );
 }
 
-/* --------------------------- cultura --------------------------------- */
+/* ----------------------- quiz genérico --------------------- */
 
-function CultureSession({ week }: { week: Week }) {
-  return (
-    <div className="flex flex-col gap-3">
-      <div className="relative overflow-hidden rounded-xl border-2 border-ink bg-navy p-5 text-paper shadow-print">
-        <div className="paper-noise pointer-events-none absolute inset-0 opacity-[0.06]" />
-        <div className="relative">
-          <p className="flex items-center gap-2 font-mono text-[10px] font-bold tracking-[0.24em] text-mustard uppercase">
-            <Icon name="sparkle" size={14} strokeWidth={2.2} />
-            {uiStrings().didYouKnow}
-          </p>
-          <p className="mt-2.5 font-display text-[19px] leading-snug font-bold">{week.culture}</p>
-          <p className="mt-2 font-mono text-[10.5px] tracking-[0.16em] text-paper/60 uppercase">
-            {week.place} · {week.region}
-          </p>
-        </div>
-      </div>
-      <div className="rounded-xl border-2 border-ink/15 bg-card p-5">
-        <p className="flex items-center gap-2 font-mono text-[10px] font-bold tracking-[0.24em] text-leaf uppercase">
-          <Icon name="pin" size={14} strokeWidth={2.2} />
-          Dica de local
-        </p>
-        <p className="mt-2 text-[14.5px] leading-relaxed text-ink">{week.tip}</p>
-        <p className="mt-3 text-right font-mono text-[11px] text-ink-soft">
-          — {resolveSpeaker(week.localName)?.name.split(" ")[0] ?? week.localName}, {week.localRole.toLowerCase()}
-        </p>
-      </div>
-      <button
-        onClick={() => speak(week.culture.replace(/[«»]/g, ""), speechLang())}
-        className="flex w-fit items-center gap-2 self-end rounded-md border-2 border-ink/20 bg-card px-3 py-1.5 font-mono text-[10.5px] font-semibold tracking-wide uppercase shadow-print-sm btn-press"
-      >
-        <Icon name="volume" size={13} strokeWidth={2.2} />
-        Ouvir o fato em francês
-      </button>
-    </div>
-  );
-}
-
-/* ----------------------- quiz genérico / autoral --------------------- */
-
-interface QuizShellProps {
+function QuizShell({
+  total,
+  progress,
+  title,
+  color,
+  children,
+}: {
   total: number;
   progress: number;
   title: string;
   color: string;
   children: ReactNode;
-}
-
-function QuizShell({ total, progress, title, color, children }: QuizShellProps) {
+}) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center gap-3">
@@ -351,7 +398,7 @@ function QuizShell({ total, progress, title, color, children }: QuizShellProps) 
         <div className="h-2 flex-1 overflow-hidden rounded-full bg-ink/10">
           <div
             className="h-full rounded-full transition-all duration-500"
-            style={{ width: `${(progress / total) * 100}%`, background: color }}
+            style={{ width: `${(progress / Math.max(total, 1)) * 100}%`, background: color }}
           />
         </div>
         <p className="shrink-0 font-mono text-[11px] font-semibold text-ink-soft">
@@ -401,49 +448,6 @@ function Options({
   );
 }
 
-function AuthoredQuiz({ week, onDone }: { week: Week; onDone: (score: number) => void }) {
-  const qs = week.quiz;
-  const [qi, setQi] = useState(0);
-  const [picked, setPicked] = useState<number | null>(null);
-  const [answers, setAnswers] = useState<number[]>([]);
-  const q = qs[qi];
-
-  const pick = (i: number) => {
-    if (picked !== null) return;
-    setPicked(i);
-    setAnswers((a) => [...a, i]);
-  };
-  const next = () => {
-    if (qi + 1 < qs.length) {
-      setQi(qi + 1);
-      setPicked(null);
-    } else {
-      onDone(answers.filter((a, idx) => a === qs[idx].a).length);
-    }
-  };
-
-  return (
-    <QuizShell total={qs.length} progress={qi + (picked !== null ? 1 : 0)} title="Quiz da semana" color={week.color}>
-      <h3 className="font-display text-[19px] leading-snug font-bold">{q.q}</h3>
-      <Options options={q.options} picked={picked} correct={q.a} onPick={pick} />
-      {picked !== null && (
-        <div className={`fade-up flex items-start justify-between gap-3 rounded-lg border-2 px-3.5 py-3 ${picked === q.a ? "border-leaf/50 bg-leaf/10" : "border-bus/50 bg-bus/8"}`}>
-          <div>
-            <p className={`font-mono text-[11px] font-bold tracking-[0.14em] uppercase ${picked === q.a ? "text-leaf" : "text-bus"}`}>
-              {picked === q.a ? "Exato! Très bien." : "Quase! A resposta certa está em verde."}
-            </p>
-            <p className="mt-1 text-[13px] leading-snug text-ink-soft">{q.why}</p>
-          </div>
-          <button onClick={next} className="btn-press flex shrink-0 items-center gap-1.5 rounded-lg border-2 border-ink bg-ink px-3.5 py-2 font-mono text-[11px] font-bold tracking-wide text-paper uppercase shadow-print-sm">
-            {qi + 1 < qs.length ? "Próxima" : "Concluir"}
-            <Icon name="arrowRight" size={13} strokeWidth={2.6} />
-          </button>
-        </div>
-      )}
-    </QuizShell>
-  );
-}
-
 function GenQuiz({
   questions,
   kindLabel,
@@ -457,17 +461,20 @@ function GenQuiz({
   listen: boolean;
   onDone: (score: number) => void;
 }) {
+  const project = getOdysseyProject(activeLang());
   const [qi, setQi] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [answers, setAnswers] = useState<number[]>([]);
   const q = questions[qi];
 
   useEffect(() => {
-    if (listen && q.audio) {
+    if (listen && q?.audio) {
       const t = window.setTimeout(() => speak(q.audio!, speechLang()), 350);
       return () => window.clearTimeout(t);
     }
-  }, [qi, listen, q.audio]);
+  }, [qi, listen, q?.audio]);
+
+  if (!q) return null;
 
   const pick = (i: number) => {
     if (picked !== null) return;
@@ -494,17 +501,24 @@ function GenQuiz({
             style={{ background: `${color}18`, color }}
           >
             <Icon name="volume" size={14} strokeWidth={2.2} />
-            Tocar de novo
+            Tocar novamente ({speechLang()})
           </button>
         )}
       </div>
       <Options options={q.options} picked={picked} correct={q.a} onPick={pick} />
       {picked !== null && (
-        <div className={`fade-up flex items-center justify-between gap-3 rounded-lg border-2 px-3.5 py-2.5 ${picked === q.a ? "border-leaf/50 bg-leaf/10" : "border-bus/50 bg-bus/8"}`}>
+        <div
+          className={`fade-up flex items-center justify-between gap-3 rounded-lg border-2 px-3.5 py-2.5 ${
+            picked === q.a ? "border-leaf/50 bg-leaf/10" : "border-bus/50 bg-bus/8"
+          }`}
+        >
           <p className={`text-[13px] leading-snug ${picked === q.a ? "text-leaf" : "text-ink-soft"}`}>
-            {picked === q.a ? "Bonne réponse !" : q.why ?? `A resposta era «${q.options[q.a]}».`}
+            {picked === q.a ? project.praiseExact : q.why ?? `A resposta correta era «${q.options[q.a]}».`}
           </p>
-          <button onClick={next} className="btn-press flex shrink-0 items-center gap-1.5 rounded-lg border-2 border-ink bg-ink px-3.5 py-2 font-mono text-[11px] font-bold tracking-wide text-paper uppercase shadow-print-sm">
+          <button
+            onClick={next}
+            className="btn-press flex shrink-0 items-center gap-1.5 rounded-lg border-2 border-ink bg-ink px-3.5 py-2 font-mono text-[11px] font-bold tracking-wide text-paper uppercase shadow-print-sm"
+          >
             {qi + 1 < questions.length ? "Próxima" : "Concluir"}
             <Icon name="arrowRight" size={13} strokeWidth={2.6} />
           </button>
@@ -530,6 +544,7 @@ export function SessionModal({
   prog,
   onClose,
   onFinish,
+  onOpenWorkbook,
   onExamFail,
   onCertificate,
 }: {
@@ -539,23 +554,29 @@ export function SessionModal({
   prog: UseProgressReturn;
   onClose: () => void;
   onFinish: (day: number, xp: number, score?: number, total?: number) => number;
+  onOpenWorkbook: (day: number) => void;
   onExamFail: () => void;
   onCertificate: () => void;
 }) {
-  const info = getDayInfo(day);
+  const lang = activeLang();
+  const project = getOdysseyProject(lang);
+  const info = getDayInfo(day, lang);
+  const geo = getIslandGeo(lang, info.island);
   const meta = SESSION_META[info.type];
   const icon = SESSION_ICONS[info.type] as IconName;
   const week = info.weekData;
+  const pairs = useMemo(() => getDayPairs(day, lang), [day, lang]);
 
-  // Concluído ou não, o dia sempre abre na sessão (em modo revisão, se já feito).
   const [phase, setPhase] = useState<"session" | "result">("session");
   const [result, setResult] = useState<Result | null>(null);
   const [attempt, setAttempt] = useState(0);
+  const [showMapDay, setShowMapDay] = useState(info.type === "interaction");
   const bodyRef = useRef<HTMLDivElement>(null);
+  const toast = useToast();
 
   const seed = day * 97 + attempt * 13 + 5;
   const genQs = useMemo(
-    () => (["review", "listening", "challenge", "exam"].includes(info.type) ? sessionQuestions(info, seed) : []),
+    () => (["expansion", "connexion", "immersion"].includes(info.type) ? sessionQuestions(info, seed) : []),
     [info, seed],
   );
 
@@ -574,15 +595,20 @@ export function SessionModal({
   useEffect(() => () => stopSpeaking(), []);
 
   const handleDone = (score: number, total: number) => {
-    if (info.type === "exam" && score < XP.examPassScore) {
+    if (info.isFinalExam && score < XP.examPassScore) {
       onExamFail();
       setAttempt((a) => a + 1);
       return;
     }
-    const xp = xpForSession(info.type, score, total);
+    const xp = xpForSession(info.type, score, total, info.isFinalExam);
     const gained = onFinish(day, xp, total > 0 ? score : undefined, total > 0 ? total : undefined);
     const reviewBonus = gained === 0 && total > 0;
-    setResult({ xp: reviewBonus ? Math.max(5, Math.round(xp / 4)) : gained, score: total > 0 ? score : undefined, total: total > 0 ? total : undefined, reviewBonus });
+    setResult({
+      xp: reviewBonus ? Math.max(5, Math.round(xp / 4)) : gained,
+      score: total > 0 ? score : undefined,
+      total: total > 0 ? total : undefined,
+      reviewBonus,
+    });
     setPhase("result");
   };
 
@@ -593,59 +619,65 @@ export function SessionModal({
     setPhase("result");
   };
 
-  /** Reabre o dia do zero: apaga o registro e reinicia a sessão com novas questões. */
   const handleRedo = () => {
     prog.clearDay(day);
     setResult(null);
     setPhase("session");
     setAttempt((a) => a + 1);
     bodyRef.current?.scrollTo({ top: 0, behavior: "smooth" });
-    toast(`Dia ${day} reaberto — refaça para ganhar o XP cheio.`, "info");
+    toast(`Dia ${day} reaberto para refazer do zero.`, "info");
   };
 
-  const toast = useToast();
-
-  const isExam = info.type === "exam";
-  const stamp = info.type === "quiz" && week;
-  const bodyColor = week?.color ?? meta.color;
+  const isStampDay = info.type === "immersion";
+  const bodyColor = meta.color;
+  const hasInteractiveQuiz = ["expansion", "connexion", "immersion"].includes(info.type);
 
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-5">
       <div className="absolute inset-0 bg-ink/45 backdrop-blur-[3px]" onClick={onClose} />
-      <div className="fade-up relative flex max-h-[94vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border-2 border-ink bg-paper shadow-print">
-        {phase === "result" && (stamp || (isExam && day === 90)) && <Confetti />}
+      <div className="fade-up relative flex max-h-[94vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border-2 border-ink bg-paper shadow-print">
+        {phase === "result" && isStampDay && <Confetti />}
 
         {/* cabeçalho */}
         <header className="flex items-center gap-3 border-b-2 border-ink/12 bg-card px-4 py-3 sm:px-5">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border-2 border-ink text-card shadow-print-sm" style={{ background: bodyColor }}>
+          <span
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border-2 border-ink text-card shadow-print-sm"
+            style={{ background: bodyColor }}
+          >
             <Icon name={icon} size={19} strokeWidth={2} />
           </span>
           <div className="min-w-0 flex-1 leading-tight">
-            <p className="font-mono text-[9.5px] font-bold tracking-[0.2em] text-ink-soft uppercase">
-              Dia {day} de 90 · {meta.label}
+            <p className="font-mono text-[9.5px] font-bold tracking-[0.18em] text-ink-soft uppercase">
+              {project.dayWord} {String(day).padStart(3, "0")}/090 · {islandTag(info.island)} ·{" "}
+              {meta.label}
+              {info.cardRange ? ` · ${info.cardRange.label}` : ""}
             </p>
             <h2 className="truncate font-display text-[17px] font-extrabold tracking-tight">
-              {week ? `${week.title} — ${week.place}` : isExam ? "L'examen final" : "La Grande Révision"}
+              {info.blueprint.themePt} — {geo.city} ({geo.country})
             </h2>
           </div>
-          {dayDone && phase === "session" && (
-            <span className="rounded-full border border-leaf/50 bg-leaf/10 px-2 py-0.5 font-mono text-[9px] font-bold tracking-[0.14em] text-leaf uppercase">
-              Revisão
-            </span>
-          )}
+
+          <button
+            onClick={() => onOpenWorkbook(day)}
+            className="btn-press hidden items-center gap-1 rounded-md border-2 border-ink bg-mustard/25 px-2.5 py-1.5 font-mono text-[10px] font-bold tracking-wide text-ink uppercase sm:flex"
+            title="Abrir Caderno Interativo desta aula"
+          >
+            <Icon name="pen" size={12} strokeWidth={2.2} />
+            Caderno
+          </button>
+
           {dayDone && phase === "session" && (
             <button
               onClick={handleRedo}
-              title="Apaga o registro deste dia e refaz a lição do zero, valendo XP cheio"
-              className="btn-press flex shrink-0 items-center gap-1.5 rounded-md border-2 border-bus/60 bg-card px-2.5 py-1.5 font-mono text-[10px] font-bold tracking-wide text-bus uppercase shadow-print-sm transition-colors hover:bg-bus hover:text-card"
+              className="btn-press flex shrink-0 items-center gap-1 rounded-md border-2 border-bus/60 bg-card px-2 py-1.5 font-mono text-[10px] font-bold text-bus uppercase"
             >
-              <Icon name="reset" size={13} strokeWidth={2.4} />
-              Refazer do zero
+              <Icon name="reset" size={12} strokeWidth={2.4} />
+              Refazer
             </button>
           )}
           <button
             onClick={onClose}
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-md border-2 border-ink/15 text-ink-soft transition-colors hover:border-bus hover:text-bus"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-md border-2 border-ink/15 text-ink-soft hover:border-bus hover:text-bus"
             title="Fechar (Esc)"
           >
             <Icon name="x" size={15} strokeWidth={2.4} />
@@ -655,95 +687,152 @@ export function SessionModal({
         {/* corpo */}
         <div ref={bodyRef} className="slim-scroll flex-1 overflow-y-auto px-4 py-5 sm:px-6">
           {phase === "session" ? (
-            <div key={`redo-${attempt}`} className="flex flex-col">
-              {week && (
-                <div className="fade-up mb-4 flex items-start gap-3 rounded-lg border-2 border-ink/12 bg-card px-3.5 py-3">
+            <div key={`redo-${attempt}`} className="flex flex-col gap-4">
+              {/* Ficha narrativa + elenco 31+ + botão Map Day 4 escalas */}
+              <div className="flex flex-wrap items-start justify-between gap-3 rounded-lg border-2 border-ink/12 bg-card px-3.5 py-3">
+                <div className="flex items-start gap-3">
                   <div className="flex shrink-0 -space-x-2 pt-1">
                     {week.cast.map((id) => {
                       const c = castMap()[id];
                       return c ? (
-                        <span key={id} className="rounded-full ring-2 ring-paper" title={c.name}>
+                        <span key={id} className="rounded-full ring-2 ring-paper" title={`${c.name} (${c.age})`}>
                           <Avatar char={c} size={30} />
                         </span>
                       ) : null;
                     })}
                   </div>
                   <div className="min-w-0">
-                    <p className="font-mono text-[9px] font-bold tracking-[0.2em] uppercase" style={{ color: week.color }}>
-                      {uiStrings().recit} · {week.themes.map((t) => t.fr).join(" · ")}
+                    <p className="font-mono text-[9.5px] font-bold tracking-[0.16em] uppercase" style={{ color: bodyColor }}>
+                      {uiStrings().recit} · {geo.street}, {geo.neighborhood}
                     </p>
-                    <p className="mt-1 text-[13px] leading-relaxed text-ink-soft italic">{localizeNames(week.story)}</p>
+                    <p className="mt-1 text-[13px] leading-relaxed text-ink-soft italic">
+                      {localizeNames(week.story)}
+                    </p>
                   </div>
                 </div>
+                <button
+                  onClick={() => setShowMapDay((m) => !m)}
+                  className="btn-press flex shrink-0 items-center gap-1.5 rounded-md border-2 border-ink/25 bg-paper px-2.5 py-1 font-mono text-[10px] font-bold uppercase"
+                >
+                  <Icon name="compass" size={13} strokeWidth={2.2} />
+                  {showMapDay ? "Ocultar Mapa 4×" : "Mapa Real do Dia (4×)"}
+                </button>
+              </div>
+
+              {/* Módulo 2 — Mapa Cartográfico Real do Dia (4 escalas OSM) */}
+              {showMapDay && <RealAtlasMap prog={prog} islandOverride={info.island} compact />}
+
+              {/* 8 pares oficiais do dia nos dias 1..5 */}
+              {pairs.length > 0 && <OfficialPairsDeck pairs={pairs} color={bodyColor} />}
+
+              {/* Conteúdo específico de cada etapa (1..6) */}
+              {info.type === "construction" && (
+                <div className="rounded-xl border-2 border-ink/15 bg-card p-4">
+                  <p className="font-mono text-[10px] font-bold tracking-[0.2em] text-cobalt uppercase">
+                    Gramática & Construção Contrastiva ({project.idPrefix} ↔ PT-BR)
+                  </p>
+                  <p className="mt-1.5 text-[14px] leading-relaxed text-ink">
+                    <strong>Foco da {islandTag(info.island)}:</strong> {info.blueprint.grammarPt}.
+                  </p>
+                  <p className="mt-1.5 text-[13px] text-ink-soft">{week.tip}</p>
+                </div>
               )}
-              {info.type === "vocab" && week && <VocabCards week={week} />}
-              {info.type === "dialogue" && week && (
-                <>
-                  {week.num === 13 && (
-                    <div className="mb-4">
-                      <VocabCards week={week} />
-                    </div>
-                  )}
-                  <DialogueScript week={week} />
-                </>
-              )}
-              {info.type === "culture" && week && <CultureSession week={week} />}
-              {info.type === "quiz" && week && <AuthoredQuiz week={week} onDone={(s) => handleDone(s, week.quiz.length)} />}
-              {info.type === "review" && (
+
+              {info.type === "interaction" && <DialogueScript week={week} />}
+
+              {info.type === "expansion" && (
                 <GenQuiz
-                  key={`rv-${attempt}`}
+                  key={`ex-${attempt}`}
                   questions={genQs}
-                  kindLabel={week ? "Revisão da semana" : "Revisão geral"}
-                  color={bodyColor}
-                  listen={false}
-                  onDone={(s) => handleDone(s, genQs.length)}
-                />
-              )}
-              {info.type === "listening" && (
-                <GenQuiz
-                  key={`ls-${attempt}`}
-                  questions={genQs}
-                  kindLabel="Escuta · fr-FR"
+                  kindLabel={`Expansion · Escuta (${speechLang()})`}
                   color={bodyColor}
                   listen
                   onDone={(s) => handleDone(s, genQs.length)}
                 />
               )}
-              {info.type === "challenge" && (
+
+              {info.type === "connexion" && (
                 <GenQuiz
-                  key={`ch-${attempt}`}
+                  key={`cn-${attempt}`}
                   questions={genQs}
-                  kindLabel={week ? "Desafio acumulado" : "Desafio da rota"}
+                  kindLabel="Connexion · Desafio acumulado entre ilhas"
                   color={bodyColor}
                   listen={false}
                   onDone={(s) => handleDone(s, genQs.length)}
                 />
               )}
-              {isExam && (
+
+              {info.type === "immersion" && (
                 <GenQuiz
-                  key={`ex-${attempt}`}
+                  key={`im-${attempt}`}
                   questions={genQs}
-                  kindLabel={`Exame final · mínimo ${XP.examPassScore}/10`}
-                  color="#24457c"
+                  kindLabel={
+                    info.isFinalExam
+                      ? `Avaliação Final do Ciclo · mínimo ${XP.examPassScore}/10`
+                      : `Immersion · Avaliação Temática da ${islandTag(info.island)}`
+                  }
+                  color={bodyColor}
                   listen={false}
                   onDone={(s) => handleDone(s, genQs.length)}
                 />
               )}
-              {/* Caderno de cópia — presente em todas as lições */}
-              {week && <CopyBook week={week} day={day} prog={prog} />}
+
+              {/* Ficha cultural verificável */}
+              {(info.type === "exploration" || info.type === "construction") && (
+                <div className="rounded-xl border-2 border-ink bg-navy p-4 text-paper shadow-print-sm">
+                  <p className="flex items-center gap-2 font-mono text-[10px] font-bold tracking-[0.2em] text-mustard uppercase">
+                    <Icon name="sparkle" size={13} strokeWidth={2.2} />
+                    {uiStrings().didYouKnow} · {geo.city}
+                  </p>
+                  <p className="mt-2 font-display text-[16px] leading-snug font-bold">
+                    {week.culture}
+                  </p>
+                </div>
+              )}
+
+              {/* Caderno de transcrição manual */}
+              <CopyBook week={week} day={day} prog={prog} />
+
+              {/* Botão concluir para etapas sem quiz (Exploration, Construction, Interaction) */}
+              {!hasInteractiveQuiz && (
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-ink/10 pt-3">
+                  <button
+                    onClick={() => onOpenWorkbook(day)}
+                    className="btn-press flex items-center gap-1.5 rounded-lg border-2 border-ink bg-mustard/25 px-4 py-2.5 font-mono text-[11px] font-bold tracking-wide text-ink uppercase shadow-print-sm"
+                  >
+                    <Icon name="pen" size={14} strokeWidth={2.2} />
+                    Resolver exercícios no Caderno Interativo
+                  </button>
+                  <button
+                    onClick={finishPlain}
+                    className="btn-press flex items-center gap-2 rounded-lg border-2 border-ink px-5 py-2.5 font-mono text-[11.5px] font-bold tracking-wide text-card uppercase shadow-print-sm"
+                    style={{ background: bodyColor }}
+                  >
+                    <Icon name="check" size={15} strokeWidth={2.6} />
+                    Concluir {meta.label} ({meta.xpHint.split(" · ")[0]})
+                  </button>
+                </div>
+              )}
             </div>
           ) : (
-            /* resultado */
             result && (
               <div className="flex flex-col items-center py-2 text-center">
-                {isExam && day === 90 ? (
+                {info.isFinalExam ? (
                   <div className="w-full">
                     <Certificate xp={totalXp} examXp={result.xp} />
                   </div>
-                ) : stamp ? (
-                  <Stamp week={week!} />
+                ) : isStampDay ? (
+                  <Stamp
+                    islandNum={info.island}
+                    city={geo.city.split(" · ")[0]}
+                    color={info.blueprint.color}
+                    icon={week.icon}
+                  />
                 ) : (
-                  <div className="grid h-36 w-36 place-items-center rounded-full border-4 border-double" style={{ borderColor: bodyColor, color: bodyColor }}>
+                  <div
+                    className="grid h-36 w-36 place-items-center rounded-full border-4 border-double"
+                    style={{ borderColor: bodyColor, color: bodyColor }}
+                  >
                     <div className="leading-tight">
                       <p className="font-display text-3xl font-extrabold">+{result.xp}</p>
                       <p className="font-mono text-[10px] font-bold tracking-[0.2em] uppercase">XP</p>
@@ -752,99 +841,52 @@ export function SessionModal({
                 )}
 
                 <h3 className="mt-5 font-display text-2xl font-extrabold tracking-tight">
-                  {isExam && day === 90
-                    ? "Approuvé! Você é A1."
-                    : dayDone
-                      ? "Revisão concluída!"
-                      : stamp
-                        ? "Carimbo conquistado!"
-                        : "Sessão concluída!"}
+                  {info.isFinalExam
+                    ? `Ciclo concluído! ${project.cefrGoal}`
+                    : isStampDay
+                      ? `${islandTag(info.island)} carimbada!`
+                      : "Sessão concluída!"}
                 </h3>
 
                 {result.score !== undefined && (
                   <div className="mt-3 flex flex-wrap items-center justify-center gap-2 font-mono text-[11px] font-semibold">
-                    <span className={`rounded-full border-2 px-3 py-1 ${result.score === result.total ? "border-leaf bg-leaf/10 text-leaf" : "border-ink/20 bg-card text-ink-soft"}`}>
+                    <span className="rounded-full border-2 border-leaf bg-leaf/10 px-3 py-1 text-leaf">
                       {result.score}/{result.total} acertos
                     </span>
                     <span className="rounded-full border-2 border-mustard bg-mustard/12 px-3 py-1 text-ink">
-                      +{result.xp} XP{result.reviewBonus ? " (bônus de revisão)" : ""}
+                      +{result.xp} XP
                     </span>
                   </div>
                 )}
-                {result.score === undefined && result.xp > 0 && (
-                  <span className="mt-3 rounded-full border-2 border-mustard bg-mustard/12 px-3 py-1 font-mono text-[11px] font-semibold text-ink">
-                    +{result.xp} XP {result.reviewBonus ? "(bônus de revisão)" : ""}
-                  </span>
-                )}
-
-                {stamp && (
-                  <p className="mt-2 max-w-sm text-[13.5px] text-ink-soft">
-                    Semana {week!.num} carimbada no passaporte. Próxima parada da rota desbloqueada!
-                  </p>
-                )}
-                {dayDone && (
-                  <p className="mt-2 text-[12px] text-ink-soft italic">
-                    Este dia já estava concluído — você ganhou só um bônus de revisão. Praticar nunca é demais!
-                  </p>
-                )}
 
                 <div className="mt-5 flex flex-wrap justify-center gap-2.5">
-                  {isExam && day === 90 ? (
-                    <>
-                      <button onClick={onCertificate} className="btn-press flex items-center gap-2 rounded-lg border-2 border-ink bg-mustard px-4 py-2.5 font-mono text-[12px] font-bold tracking-wide text-ink uppercase shadow-print-sm">
-                        <Icon name="passport" size={15} strokeWidth={2.2} />
-                        Ver no passaporte
-                      </button>
-                      <button onClick={onClose} className="btn-press rounded-lg border-2 border-ink bg-card px-4 py-2.5 font-mono text-[12px] font-semibold tracking-wide uppercase shadow-print-sm">
-                        Voltar ao plano
-                      </button>
-                    </>
-                  ) : (
-                    <>
-                      <button onClick={onClose} className="btn-press flex items-center gap-2 rounded-lg border-2 border-ink bg-bus px-4 py-2.5 font-mono text-[12px] font-bold tracking-wide text-card uppercase shadow-print-sm">
-                        Continuar
-                        <Icon name="arrowRight" size={14} strokeWidth={2.4} />
-                      </button>
-                    </>
+                  <button
+                    onClick={() => onOpenWorkbook(day)}
+                    className="btn-press flex items-center gap-1.5 rounded-lg border-2 border-ink bg-mustard px-4 py-2.5 font-mono text-[11.5px] font-bold tracking-wide text-ink uppercase shadow-print-sm"
+                  >
+                    <Icon name="pen" size={14} strokeWidth={2.2} />
+                    Abrir Caderno & Boletim YAML
+                  </button>
+                  {info.isFinalExam && (
+                    <button
+                      onClick={onCertificate}
+                      className="btn-press flex items-center gap-1.5 rounded-lg border-2 border-ink bg-navy px-4 py-2.5 font-mono text-[11.5px] font-bold tracking-wide text-paper uppercase shadow-print-sm"
+                    >
+                      <Icon name="passport" size={14} strokeWidth={2.2} />
+                      Ver no passaporte
+                    </button>
                   )}
                   <button
-                    onClick={handleRedo}
-                    title="Apaga o registro deste dia para refazer a lição do zero e ganhar XP cheio"
-                    className="btn-press flex items-center gap-2 rounded-lg border-2 border-bus/60 bg-card px-4 py-2.5 font-mono text-[12px] font-semibold tracking-wide text-bus uppercase shadow-print-sm transition-colors hover:bg-bus hover:text-card"
+                    onClick={onClose}
+                    className="btn-press rounded-lg border-2 border-ink bg-card px-4 py-2.5 font-mono text-[11.5px] font-semibold tracking-wide uppercase shadow-print-sm"
                   >
-                    <Icon name="reset" size={14} strokeWidth={2.4} />
-                    Refazer do zero
+                    Voltar às 15 Ilhas
                   </button>
                 </div>
               </div>
             )
           )}
         </div>
-
-        {/* rodapé da sessão */}
-        {phase === "session" && (info.type === "vocab" || info.type === "dialogue" || info.type === "culture") && (
-          <footer className="flex items-center justify-between gap-3 border-t-2 border-ink/12 bg-card px-4 py-3 sm:px-5">
-            <p className="font-mono text-[10.5px] font-semibold tracking-wide text-ink-soft uppercase">
-              {dayDone ? "Modo revisão" : meta.xpHint}
-            </p>
-            <button
-              onClick={finishPlain}
-              className="btn-press flex items-center gap-2 rounded-lg border-2 border-ink px-4 py-2 font-mono text-[11.5px] font-bold tracking-wide text-card uppercase shadow-print-sm"
-              style={{ background: bodyColor }}
-            >
-              <Icon name="check" size={14} strokeWidth={2.6} />
-              Concluir sessão
-            </button>
-          </footer>
-        )}
-        {phase === "session" && ["quiz", "review", "listening", "challenge", "exam"].includes(info.type) && (
-          <footer className="flex items-center justify-between border-t-2 border-ink/12 bg-card px-4 py-2.5 sm:px-5">
-            <p className="font-mono text-[10px] font-semibold tracking-wide text-ink-soft uppercase">
-              {isExam ? `Aprovação com ${XP.examPassScore}+ acertos` : canSpeak() ? "Dica: leia as opções em voz alta" : meta.xpHint}
-            </p>
-            <p className="font-mono text-[10px] font-semibold text-ink-soft uppercase">{meta.xpHint}</p>
-          </footer>
-        )}
       </div>
     </div>
   );
