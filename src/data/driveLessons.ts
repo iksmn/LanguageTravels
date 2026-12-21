@@ -1,5 +1,6 @@
 import type { LangCode } from "./curriculum";
 import { DRIVE_LESSONS_EXTRA } from "./driveLessonsExtra";
+import { localizeWiki } from "../lib/wiki";
 
 export interface DriveLexicalRow {
   lemma: string;
@@ -60,6 +61,8 @@ export interface DriveOfficialLesson {
   cefr: string;
   locationLabel: string;
   wikiUrl: string;
+  /** Artigo original em inglês (preenchido na mesclagem). */
+  wikiUrlEn?: string;
   /** Caminho público do PDF oficial original da pasta do Drive (ex.: /pdfs/fr/Archipel_Francophone_Jour_005.pdf). */
   pdfPath?: string;
   /** Nome da pasta específica do idioma no Google Drive. */
@@ -1023,7 +1026,9 @@ const OFFICIAL_PDF_BY_KEY: Record<string, { pdfPath: string; driveFolder: string
 const ALL_DRIVE_LESSONS: Record<string, DriveOfficialLesson> = Object.fromEntries(
   Object.entries({ ...DRIVE_LESSONS, ...DRIVE_LESSONS_EXTRA }).map(([key, lesson]) => {
     const meta = OFFICIAL_PDF_BY_KEY[key];
-    return [key, meta ? { ...lesson, ...meta } : lesson];
+    // Link no idioma estudado (fallback EN); o original fica em wikiUrlEn.
+    const wiki = { wikiUrl: localizeWiki(lesson.wikiUrl, lesson.lang).url, wikiUrlEn: lesson.wikiUrl };
+    return [key, { ...lesson, ...wiki, ...(meta ?? {}) }];
   }),
 );
 

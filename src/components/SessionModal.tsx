@@ -34,6 +34,7 @@ import { getLesson } from "../lib/lessonGenerator";
 import { downloadLessonPdf } from "../lib/pdfExport";
 import { buildOfficialAnkiCsv, type FlashCard } from "../lib/flashcards";
 import { saveFile } from "../lib/save";
+import { wikiLabel } from "../lib/wiki";
 import { Icon, type IconName } from "./Icons";
 import { useToast } from "./Toasts";
 import { Avatar } from "./Avatar";
@@ -1135,7 +1136,7 @@ export function SessionModal({
         <div ref={bodyRef} className="slim-scroll flex-1 overflow-y-auto px-4 py-5 sm:px-6">
           {phase === "session" ? (
             <div key={`redo-${attempt}`} className="flex flex-col gap-4">
-              {/* Ficha narrativa + elenco 31+ + Wikipedia (EN) + botão Map Day 4 escalas */}
+              {/* Ficha narrativa + elenco 31+ + Wikipedia (idioma estudado, fallback EN) + botão Map Day 4 escalas */}
               <div className="flex flex-wrap items-start justify-between gap-3 rounded-lg border-2 border-ink/12 bg-card px-3.5 py-3">
                 <div className="flex items-start gap-3">
                   <div className="flex shrink-0 -space-x-2 pt-1">
@@ -1162,7 +1163,7 @@ export function SessionModal({
                       className="mt-1.5 inline-flex items-center gap-1 font-mono text-[10px] font-bold text-cobalt underline decoration-cobalt/40 hover:decoration-cobalt"
                     >
                       <Icon name="globe" size={12} strokeWidth={2.2} />
-                      Wikipedia (EN): {activeLocationLabel}
+                      {wikiLabel(activeWikiUrl, activeLang())}: {activeLocationLabel}
                     </a>
                   </div>
                 </div>

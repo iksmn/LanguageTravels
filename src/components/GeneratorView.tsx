@@ -8,6 +8,7 @@ import { buildOfficialAnkiCsv, type FlashCard } from "../lib/flashcards";
 import { saveFile } from "../lib/save";
 import { getOdysseyProject } from "../data/odyssey";
 import { Icon } from "./Icons";
+import { wikiLabel } from "../lib/wiki";
 import { useToast } from "./Toasts";
 
 /** Gerador de lição do dia dentro do app (prioriza aulas oficiais do Drive + PDF oficial). */
@@ -135,7 +136,7 @@ export function GeneratorView({
         </p>
         <p className="mt-1 text-[13px] text-ink-soft">
           Gera a lição completa (objetivos, controle lexical, gramática contrastiva, diálogo 31+, conversação, missão,
-          Anki, PDF e Wikipedia EN) direto no app, sem abrir o chat. Dias com aula oficial no Drive priorizam sempre o
+          Anki, PDF e Wikipedia no idioma estudado) direto no app, sem abrir o chat. Dias com aula oficial no Drive priorizam sempre o
           material original do chat.
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -181,7 +182,7 @@ export function GeneratorView({
           <p className="mt-1 text-[13px]">
             {lesson.locationLabel} ·{" "}
             <a href={lesson.wikiUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-cobalt underline">
-              Wikipedia (EN)
+              {wikiLabel(lesson.wikiUrl, lesson.lang)}
             </a>
           </p>
 

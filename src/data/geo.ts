@@ -1,4 +1,5 @@
 import type { LangCode } from "./curriculum";
+import { localizeWiki } from "../lib/wiki";
 
 export interface IslandGeoSpot {
   island: number; // 1..15
@@ -11,8 +12,10 @@ export interface IslandGeoSpot {
   lat: number;
   lon: number;
   landmark: string;
-  /** Página oficial em inglês (Wikipedia EN) do local referido na história. */
+  /** Artigo da Wikipedia no idioma estudado (fallback: artigo EN quando não existir). */
   wikiUrl: string;
+  /** Artigo original em inglês (referência canônica usada na resolução de langlinks). */
+  wikiUrlEn: string;
   /** Eixo viário aproximado (pares [lat, lon]) para destacar a rua no Painel 1 (z=17). */
   streetLine?: [number, number][];
 }
@@ -50,7 +53,7 @@ type RawSpot = [
   wikiSlug: string,
 ];
 
-function hydrate(raws: RawSpot[]): IslandGeoSpot[] {
+function hydrate(lang: LangCode, raws: RawSpot[]): IslandGeoSpot[] {
   return raws.map((r, i) => ({
     island: i + 1,
     street: r[0],
@@ -62,7 +65,8 @@ function hydrate(raws: RawSpot[]): IslandGeoSpot[] {
     lat: r[6],
     lon: r[7],
     landmark: r[8],
-    wikiUrl: `https://en.wikipedia.org/wiki/${r[9]}`,
+    wikiUrl: localizeWiki(`https://en.wikipedia.org/wiki/${r[9]}`, lang).url,
+    wikiUrlEn: `https://en.wikipedia.org/wiki/${r[9]}`,
     streetLine: [
       [r[6] - 0.00055, r[7] - 0.0009],
       [r[6], r[7]],
@@ -72,7 +76,7 @@ function hydrate(raws: RawSpot[]): IslandGeoSpot[] {
 }
 
 export const GEO_BY_LANG: Record<LangCode, IslandGeoSpot[]> = {
-  fr: hydrate([
+  fr: hydrate("fr", [
     ["Boulevard Saint-Germain, 172", "75006", "Saint-Germain-des-Prés · 6e arr.", "Paris", "Île-de-France", "France", 48.854, 2.3327, "Café de Flore / Quartier Latin", "Saint-Germain-des-Pr%C3%A9s"],
     ["Avenue de l’Observatoire, 61", "75014", "Montparnasse · 14e arr.", "Paris", "Île-de-France", "France", 48.8364, 2.3365, "Observatoire de Paris", "Paris_Observatory"],
     ["Place du Panthéon", "75005", "Sorbonne · 5e arr.", "Paris", "Île-de-France", "France", 48.8462, 2.3464, "Panthéon & Bibliothèque Sainte-Geneviève", "Panth%C3%A9on,_Paris"],
@@ -89,7 +93,7 @@ export const GEO_BY_LANG: Record<LangCode, IslandGeoSpot[]> = {
     ["Avenue Mohammed V", "10000", "Hassan", "Rabat", "Rabat-Salé-Kénitra", "Maroc", 34.0209, -6.8416, "Tour Hassan & Médina", "Rabat"],
     ["Place du Casino", "98000", "Monte-Carlo", "Monaco", "Principauté de Monaco", "Monaco", 43.7396, 7.4272, "Musée Océanographique", "Monte_Carlo"],
   ]),
-  de: hydrate([
+  de: hydrate("de", [
     ["Unter den Linden, 17", "10117", "Mitte", "Berlin", "Berlin", "Deutschland", 52.517, 13.3889, "Brandenburger Tor & Humboldt-Universität", "Unter_den_Linden"],
     ["Am Sandtorkai, 32", "20457", "HafenCity / Speicherstadt", "Hamburg", "Freie und Hansestadt Hamburg", "Deutschland", 53.5438, 9.9921, "Speicherstadt & Elbphilharmonie", "Speicherstadt"],
     ["Neumarkt, 2", "01067", "Innere Altstadt", "Dresden", "Sachsen", "Deutschland", 51.0519, 13.7415, "Frauenkirche & Elbufer", "Dresden_Frauenkirche"],
@@ -106,7 +110,7 @@ export const GEO_BY_LANG: Record<LangCode, IslandGeoSpot[]> = {
     ["Freie Straße", "4001", "Grossbasel", "Basel", "Kanton Basel-Stadt", "Schweiz", 47.5581, 7.5891, "Basler Münster & Rhein", "Basel"],
     ["Städtle, 35", "9490", "Zentrum", "Vaduz", "Oberland", "Liechtenstein", 47.141, 9.5209, "Schloss Vaduz", "Vaduz"],
   ]),
-  en: hydrate([
+  en: hydrate("en", [
     ["Blackheath Avenue", "SE10 8XJ", "Greenwich Park", "London", "Greater London · England", "United Kingdom", 51.4769, -0.0005, "Royal Observatory Greenwich (0° Meridian)", "Royal_Observatory,_Greenwich"],
     ["Great Russell Street", "WC1B 3DG", "Bloomsbury · Camden", "London", "Greater London · England", "United Kingdom", 51.5194, -0.127, "British Museum & Russell Square", "Bloomsbury"],
     ["High Street", "OX1 4BG", "City Centre", "Oxford", "Oxfordshire · England", "United Kingdom", 51.752, -1.255, "Bodleian Library & Radcliffe Camera", "Oxford"],
@@ -123,7 +127,7 @@ export const GEO_BY_LANG: Record<LangCode, IslandGeoSpot[]> = {
     ["Quay Street", "H91 K5Y9", "Latin Quarter", "Galway", "Connacht", "Ireland", 53.2712, -9.0542, "Spanish Arch & Galway Bay", "Galway"],
     ["King Street West", "M5H 1J9", "Old Toronto", "Toronto", "Ontario", "Canada", 43.6487, -79.3854, "St. Lawrence Market & CN Tower", "Toronto"],
   ]),
-  es: hydrate([
+  es: hydrate("es", [
     ["Calle Mayor, 4", "28013", "Sol / Centro", "Madrid", "Comunidad de Madrid", "España", 40.4155, -3.7074, "Plaza Mayor & Puerta del Sol", "Plaza_Mayor,_Madrid"],
     ["Plaza de la Virgen", "46001", "Ciutat Vella", "Valencia", "Comunidad Valenciana", "España", 39.4765, -0.3752, "Catedral & Ciudad de las Artes", "Valencia"],
     ["Passeig de Gràcia", "08007", "Eixample", "Barcelona", "Cataluña", "España", 41.3917, 2.1649, "Casa Batlló & Sagrada Família", "Passeig_de_Gr%C3%A0cia"],
@@ -140,7 +144,7 @@ export const GEO_BY_LANG: Record<LangCode, IslandGeoSpot[]> = {
     ["Carrera 7", "111711", "La Candelaria", "Bogotá", "Distrito Capital", "Colombia", 4.5981, -74.076, "Plaza de Bolívar & Monserrate", "La_Candelaria"],
     ["Avenida Francisco I. Madero", "06000", "Centro Histórico", "Ciudad de México", "CDMX", "México", 19.4335, -99.1367, "Zócalo & Palacio de Bellas Artes", "Historic_center_of_Mexico_City"],
   ]),
-  it: hydrate([
+  it: hydrate("it", [
     ["Piazza di Sant’Eustachio, 82", "00186", "Sant’Eustachio · Municipio I", "Roma", "Lazio", "Italia", 41.8986, 12.4754, "Pantheon & Sant’Eustachio il Caffè", "Sant%27Eustachio"],
     ["Piazza di Santa Maria in Trastevere", "00153", "Trastevere · Municipio I", "Roma", "Lazio", "Italia", 41.8895, 12.4699, "Basilica & Vicoli di Trastevere", "Trastevere"],
     ["Via dei Calzaiuoli", "50122", "Centro Storico", "Firenze", "Toscana", "Italia", 43.7712, 11.2554, "Duomo & Ponte Vecchio", "Florence"],
@@ -157,7 +161,7 @@ export const GEO_BY_LANG: Record<LangCode, IslandGeoSpot[]> = {
     ["Via Nassa", "6900", "Centro", "Lugano", "Canton Ticino", "Svizzera", 46.0024, 8.9499, "Lago di Lugano & Piazza della Riforma", "Lugano"],
     ["Contrada del Pianello", "47890", "Città di San Marino", "San Marino", "Castello di Città", "San Marino", 43.9367, 12.4463, "Palazzo Pubblico & Monte Titano", "City_of_San_Marino"],
   ]),
-  zh: hydrate([
+  zh: hydrate("zh", [
     ["南锣鼓巷 Nanluoguxiang", "100009", "东城区 Dongcheng", "北京 · Pequim", "北京市", "China", 39.9372, 116.4034, "Hutongs históricos & Torre do Tambor", "Nanluoguxiang"],
     ["南大街 Nándàjiē", "710001", "碑林区 Beilin", "西安 · Xian", "陕西省 Shaanxi", "China", 34.2594, 108.947, "Torre do Sino & Muralha Ming", "Xi%27an"],
     ["中山路 Zhōngshān Lù", "210008", "玄武区 Xuanwu", "南京 · Nanjing", "江苏省 Jiangsu", "China", 32.0584, 118.7965, "Montanha Púrpura & Observatório", "Nanjing"],
@@ -174,7 +178,7 @@ export const GEO_BY_LANG: Record<LangCode, IslandGeoSpot[]> = {
     ["平江路 Píngjiāng Lù", "215005", "姑苏区 Gusu", "苏州 · Suzhou", "江苏省 Jiangsu", "China", 31.3145, 120.634, "Jardins Clássicos & Canais", "Suzhou"],
     ["翠湖环路 Cuihu Rd", "650031", "五华区 Wuhua", "昆明 · Kunming", "云南省 Yunnan", "China", 25.0493, 102.7037, "Lago Verde & Universidade de Yunnan", "Kunming"],
   ]),
-  ru: hydrate([
+  ru: hydrate("ru", [
     ["Улица Арбат, 24", "119002", "Район Арбат · ЦАО", "Москва · Moscou", "Москва", "Россия", 55.7497, 37.5906, "Rua Arbat & Teatro Vakhtangov", "Arbat_Street"],
     ["Невский проспект, 28", "191186", "Центральный район", "Санкт-Петербург", "Санкт-Петербург", "Россия", 59.9356, 30.3259, "Casa do Livro (Дом книги) & Hermitage", "Nevsky_Prospect"],
     ["Улица Баумана, 44", "420111", "Вахитовский район", "Казань · Kazan", "Республика Татарстан", "Россия", 55.7905, 49.1144, "Kremlin de Kazan & Universidade", "Kazan"],
@@ -191,7 +195,7 @@ export const GEO_BY_LANG: Record<LangCode, IslandGeoSpot[]> = {
     ["Улица Жибек Жолы", "050000", "Алмалинский район", "Алматы · Almaty", "Алматы", "Казахстан", 43.2614, 76.9442, "Arbat de Almaty & Tian Shan", "Almaty"],
     ["Проспект Чуй", "720040", "Первомайский район", "Бишкек · Bishkek", "Бишкек", "Кыргызстан", 42.8765, 74.6037, "Praça Ala-Too", "Bishkek"],
   ]),
-  ja: hydrate([
+  ja: hydrate("ja", [
     ["丸の内一丁目 Marunouchi", "100-0005", "千代田区 Chiyoda", "東京 · Tóquio", "東京都", "Japan", 35.6812, 139.7671, "Estação de Tóquio & Palácio Imperial", "Marunouchi"],
     ["道玄坂 Dogenzaka", "150-0043", "渋谷区 Shibuya", "東京 · Tóquio", "東京都", "Japan", 35.6595, 139.7004, "Cruzamento de Shibuya", "Shibuya"],
     ["四条通 Shijo-dori", "600-8008", "中京区 Nakagyo", "京都 · Quioto", "京都府", "Japan", 35.0037, 135.7681, "Gion & Rio Kamo", "Gion"],
@@ -208,7 +212,7 @@ export const GEO_BY_LANG: Record<LangCode, IslandGeoSpot[]> = {
     ["大浦町 Ouramachi", "850-0918", "長崎市", "長崎 · Nagasaki", "長崎県", "Japan", 32.7341, 129.8705, "Dejima & Baía de Nagasaki", "Nagasaki"],
     ["国際通り Kokusai-dori", "900-0013", "那覇市", "那覇 · Naha", "沖縄県 Okinawa", "Japan", 26.2156, 127.6844, "Castelo Shuri", "Naha"],
   ]),
-  fa: hydrate([
+  fa: hydrate("fa", [
     ["خیابان ولیعصر Valiasr St", "14155", "منطقه ۶", "تهران · Teerã", "استان تهران", "Irã", 35.7022, 51.4062, "Universidade de Teerã & Parque Laleh", "Valiasr_Street"],
     ["میدان نقش جهان Naqsh-e Jahan", "81465", "منطقه ۳", "اصفهان · Isfahan", "استان اصفهان", "Irã", 32.6577, 51.6776, "Praça Naqsh-e Jahan & Ponte Si-o-se-pol", "Naqsh-e_Jahan_Square"],
     ["بلوار حافظ Hafez Blvd", "71446", "منطقه ۳", "شیراز · Shiraz", "استان فارس", "Irã", 29.6257, 52.5585, "Hafezieh & Jardim Eram", "Shiraz"],
@@ -225,7 +229,7 @@ export const GEO_BY_LANG: Record<LangCode, IslandGeoSpot[]> = {
     ["جاده تخت جمشید", "73715", "مرودشت", "تخت جمشید · Persépolis", "استان فارس", "Irã", 29.9352, 52.8914, "Sítio Histórico de Persépolis", "Persepolis"],
     ["میدان آزادی", "13919", "منطقه ۹", "تهران · Teerã", "استان تهران", "Irã", 35.6997, 51.338, "Torre Azadi", "Azadi_Tower"],
   ]),
-  ar: hydrate([
+  ar: hydrate("ar", [
     ["شارع المعز لدين الله Al-Muizz St", "11511", "القاهرة التاريخية", "القاهرة · Cairo", "محافظة القاهرة", "Egito", 30.0504, 31.2615, "Khan el-Khalili & Cairo Histórico", "Al-Muizz_Street"],
     ["طريق الكورنيش Corniche", "21526", "الشاطبي", "الإسكندرية · Alexandria", "الإسكندرية", "Egito", 31.2089, 29.9092, "Bibliotheca Alexandrina", "Alexandria"],
     ["شارع الرينبو Rainbow St", "11183", "جبل عمّان", "عمّان · Amã", "محافظة العاصمة", "Jordânia", 31.951, 35.9255, "Jabal Amman & Cidadela", "Amman"],

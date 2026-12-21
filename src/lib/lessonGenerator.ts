@@ -2,13 +2,14 @@
  * Gerador determinístico (100% offline) de lições no formato oficial.
  * Garante que TODOS os 90 dias × 10 idiomas exponham a mesma estrutura:
  * objetivos, controle lexical, gramática contrastiva, diálogo 31+,
- * Ex. 1–5, conversação de 5 turnos, missão, Anki CSV (;) e Wikipedia EN.
+ * Ex. 1–5, conversação de 5 turnos, missão, Anki CSV (;) e Wikipedia no idioma estudado (fallback EN).
  * Lições oficiais do Drive têm prioridade; as demais são derivadas do currículo.
  */
 import type { LangCode } from "../data/curriculum";
 import { getDriveLesson, type DriveOfficialLesson } from "../data/driveLessons";
 import { resolveSpeaker } from "../data/content";
 import { getIslandGeo } from "../data/geo";
+import { wikiLabel } from "./wiki";
 import { getOdysseyProject } from "../data/odyssey";
 import { getDayInfo, getDayPairs } from "./engine";
 
@@ -95,7 +96,7 @@ export function generateLesson(lang: LangCode, day: number): AnyLesson {
       `Ler os pares oficiais e o diálogo de ${geo.city} em voz alta com áudio nativo.`,
       `Resolver as unidades Ex. 1–5 do Caderno Interativo (trava 100%) e revisar o Bloco R.`,
       `Completar os 5 turnos de Conversação Diária e exportar o Boletim YAML se desejar.`,
-      `Abrir a página em inglês (Wikipedia EN) de ${geo.landmark}: ${geo.wikiUrl}`,
+      `Abrir a página da ${wikiLabel(geo.wikiUrl, lang)} sobre ${geo.landmark}: ${geo.wikiUrl}`,
     ],
   };
 }
@@ -110,7 +111,7 @@ export function lessonToMarkdown(l: AnyLesson): string {
   const L: string[] = [];
   L.push(`# ${l.title} (${l.titlePt})`, "");
   L.push(`**Dia ${l.day} · Ilha ${l.island} · ${l.stageLabel} · ${l.cefr}**  `);
-  L.push(`Local: ${l.locationLabel} — [Wikipedia EN](${l.wikiUrl})`, "");
+  L.push(`Local: ${l.locationLabel} — [${wikiLabel(l.wikiUrl, l.lang)}](${l.wikiUrl})`, "");
   L.push("## Objetivos", ...l.objectives.map((o) => `- ${o}`), "");
   if (l.expressionOfDay) L.push("## Expressão do dia", `> ${l.expressionOfDay.target} — ${l.expressionOfDay.pt}`, "");
   L.push("## Controle Lexical", l.lexicalSource, "", "| Lema | Classe | PT-BR | Rank |", "|---|---|---|---|");

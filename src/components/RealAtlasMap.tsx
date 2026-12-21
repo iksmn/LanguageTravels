@@ -9,6 +9,7 @@ import {
 import { getIslandBlueprint, getOdysseyProject, ISLANDS_TOTAL } from "../data/odyssey";
 import type { UseProgressReturn } from "../hooks/useProgress";
 import { Icon } from "./Icons";
+import { wikiLabel } from "../lib/wiki";
 
 type ScaleKey = 1 | 2 | 3 | 4;
 
@@ -578,7 +579,7 @@ export function RealAtlasMap({
                   className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-cobalt underline decoration-cobalt/40 hover:decoration-cobalt"
                 >
                   <Icon name="globe" size={11} strokeWidth={2.2} />
-                  Wikipedia (EN): página do local
+                  {wikiLabel(activeInfo.wikiUrl, activeLang())}: página do local
                 </a>
               )}
             </div>

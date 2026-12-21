@@ -4,6 +4,7 @@
  * latim, cirílico, hanzi, kana, árabe e persa).
  */
 import type { DriveOfficialLesson } from "../data/driveLessons";
+import { wikiLabel } from "./wiki";
 
 function escapeHtml(s: string): string {
   return s
@@ -58,7 +59,7 @@ export async function downloadLessonPdf(lesson: DriveOfficialLesson): Promise<"o
 </style></head><body>
   <h1>${escapeHtml(lesson.title)} — ${escapeHtml(lesson.titlePt)}</h1>
   <div class="meta">Dia ${String(lesson.day).padStart(3, "0")}/090 · Ilha ${lesson.island} · ${escapeHtml(lesson.stageLabel)} · ${escapeHtml(lesson.cefr)}<br/>
-  Local: ${escapeHtml(lesson.locationLabel)} · Wikipedia (EN): ${escapeHtml(lesson.wikiUrl)}</div>
+  Local: ${escapeHtml(lesson.locationLabel)} · ${escapeHtml(wikiLabel(lesson.wikiUrl, lesson.lang))}: ${escapeHtml(lesson.wikiUrl)}</div>
   ${lesson.expressionOfDay ? `<div class="box"><strong>Expressão do dia:</strong> ${escapeHtml(lesson.expressionOfDay.target)} — <em>${escapeHtml(lesson.expressionOfDay.pt)}</em></div>` : ""}
   <h2>Objetivos</h2>
   <ul>${lesson.objectives.map((o) => `<li>${escapeHtml(o)}</li>`).join("")}</ul>
