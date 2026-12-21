@@ -36,10 +36,50 @@ function resolveSafeAssetPath(urlPath) {
   return fullPath;
 }
 
+const DRIVE_ID_RE = /^[A-Za-z0-9_-]{20,64}$/;
+
+async function handleDriveAudioProxy(fileId, res) {
+  if (!DRIVE_ID_RE.test(fileId)) {
+    res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("Invalid audio file ID");
+    return;
+  }
+  try {
+    const upstream = await fetch(
+      `https://drive.usercontent.google.com/download?id=${encodeURIComponent(fileId)}&export=download`,
+      { redirect: "follow" },
+    );
+    if (!upstream.ok) {
+      res.writeHead(upstream.status, { "Content-Type": "text/plain; charset=utf-8" });
+      res.end("Audio unavailable");
+      return;
+    }
+    const buf = Buffer.from(await upstream.arrayBuffer());
+    res.writeHead(200, {
+      "Content-Type": "audio/mpeg",
+      "Content-Length": String(buf.length),
+      "Content-Disposition": "inline",
+      "Cache-Control": "public, max-age=86400",
+      "Accept-Ranges": "bytes",
+      "X-Content-Type-Options": "nosniff",
+    });
+    res.end(buf);
+  } catch {
+    res.writeHead(502, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("Failed to fetch audio from Google Drive");
+  }
+}
+
 const server = http.createServer((req, res) => {
   if (req.url === "/healthz") {
     res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
     res.end(JSON.stringify({ status: "ok", service: "language-travels" }));
+    return;
+  }
+
+  const audioMatch = (req.url || "").match(/^\/api\/audio\/([^/?#]+)/);
+  if (audioMatch) {
+    void handleDriveAudioProxy(decodeURIComponent(audioMatch[1]), res);
     return;
   }
 
