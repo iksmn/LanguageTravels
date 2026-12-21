@@ -141,7 +141,7 @@ export const GEO_BY_LANG: Record<LangCode, IslandGeoSpot[]> = {
     ["Calle de los Suspiros", "70000", "Barrio Histórico", "Colonia del Sacramento", "Colonia", "Uruguay", -34.4712, -57.8511, "Faro & Río de la Plata", "Colonia_del_Sacramento"],
     ["Paseo Bandera", "8320000", "Centro", "Santiago", "Región Metropolitana", "Chile", -33.4429, -70.6539, "Plaza de Armas & Cerro Santa Lucía", "Santiago"],
     ["Jirón de la Unión", "15001", "Centro Histórico", "Lima", "Lima Metropolitana", "Perú", -12.0464, -77.0305, "Plaza Mayor de Lima", "Historic_Centre_of_Lima"],
-    ["Carrera 7", "111711", "La Candelaria", "Bogotá", "Distrito Capital", "Colombia", 4.5981, -74.076, "Plaza de Bolívar & Monserrate", "La_Candelaria"],
+    ["Carrera 7", "111711", "La Candelaria", "Bogotá", "Distrito Capital", "Colombia", 4.5981, -74.076, "Plaza de Bolívar & Monserrate", "La_Candelaria,_Bogot%C3%A1"],
     ["Avenida Francisco I. Madero", "06000", "Centro Histórico", "Ciudad de México", "CDMX", "México", 19.4335, -99.1367, "Zócalo & Palacio de Bellas Artes", "Historic_center_of_Mexico_City"],
   ]),
   it: hydrate("it", [
@@ -151,7 +151,7 @@ export const GEO_BY_LANG: Record<LangCode, IslandGeoSpot[]> = {
     ["Via Rizzoli", "40125", "Santo Stefano", "Bologna", "Emilia-Romagna", "Italia", 44.4943, 11.3458, "Le Due Torri & Università di Bologna", "Bologna"],
     ["Riva degli Schiavoni", "30122", "San Marco", "Venezia", "Veneto", "Italia", 45.4337, 12.3422, "Piazza San Marco & Canal Grande", "Piazza_San_Marco"],
     ["Via Brera, 28", "20121", "Brera · Municipio 1", "Milano", "Lombardia", "Italia", 45.4722, 9.1878, "Pinacoteca di Brera & Duomo", "Brera,_Milan"],
-    ["Via San Biagio dei Librai", "80138", "Spaccanapoli", "Napoli", "Campania", "Italia", 40.8495, 14.2575, "Centro Storico & Vesuvio", "Spaccanapoli"],
+    ["Via San Biagio dei Librai", "80138", "Spaccanapoli", "Napoli", "Campania", "Italia", 40.8495, 14.2575, "Centro Storico & Vesuvio", "Spaccanapoli_(street)"],
     ["Corso Vittorio Emanuele", "90133", "Kalsa / Quattro Canti", "Palermo", "Sicilia", "Italia", 38.1157, 13.3615, "Quattro Canti & Teatro Massimo", "Palermo"],
     ["Via Po, 18", "10123", "Centro", "Torino", "Piemonte", "Italia", 45.069, 7.6908, "Mole Antonelliana & Politecnico", "Turin"],
     ["Via Garibaldi", "16124", "Maddalena", "Genova", "Liguria", "Italia", 44.4112, 8.9328, "Palazzi dei Rolli & Porto Antico", "Genoa"],
@@ -230,7 +230,7 @@ export const GEO_BY_LANG: Record<LangCode, IslandGeoSpot[]> = {
     ["میدان آزادی", "13919", "منطقه ۹", "تهران · Teerã", "استان تهران", "Irã", 35.6997, 51.338, "Torre Azadi", "Azadi_Tower"],
   ]),
   ar: hydrate("ar", [
-    ["شارع المعز لدين الله Al-Muizz St", "11511", "القاهرة التاريخية", "القاهرة · Cairo", "محافظة القاهرة", "Egito", 30.0504, 31.2615, "Khan el-Khalili & Cairo Histórico", "Al-Muizz_Street"],
+    ["شارع المعز لدين الله Al-Muizz St", "11511", "القاهرة التاريخية", "القاهرة · Cairo", "محافظة القاهرة", "Egito", 30.0504, 31.2615, "Khan el-Khalili & Cairo Histórico", "Al-Mu%27izz_Street"],
     ["طريق الكورنيش Corniche", "21526", "الشاطبي", "الإسكندرية · Alexandria", "الإسكندرية", "Egito", 31.2089, 29.9092, "Bibliotheca Alexandrina", "Alexandria"],
     ["شارع الرينبو Rainbow St", "11183", "جبل عمّان", "عمّان · Amã", "محافظة العاصمة", "Jordânia", 31.951, 35.9255, "Jabal Amman & Cidadela", "Amman"],
     ["شارع الحمراء Hamra St", "1103", "الحمراء", "بيروت · Beirute", "محافظة بيروت", "Líbano", 33.8965, 35.4823, "Hamra & Corniche", "Beirut"],

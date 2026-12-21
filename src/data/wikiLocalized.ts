@@ -3,7 +3,13 @@
 import type { LangCode } from "./curriculum";
 
 export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> = {
-  "Al-Muizz_Street": {},
+  "Al-Mu%27izz_Street": {
+    "ar": "https://ar.wikipedia.org/wiki/%D8%B4%D8%A7%D8%B1%D8%B9_%D8%A7%D9%84%D9%85%D8%B9%D8%B2_%D9%84%D8%AF%D9%8A%D9%86_%D8%A7%D9%84%D9%84%D9%87_%D8%A7%D9%84%D9%81%D8%A7%D8%B7%D9%85%D9%8A",
+    "de": "https://de.wikipedia.org/wiki/Al-Muizz-Stra%C3%9Fe",
+    "es": "https://es.wikipedia.org/wiki/Calle_Al-Muizz",
+    "fa": "https://fa.wikipedia.org/wiki/%D8%AE%DB%8C%D8%A7%D8%A8%D8%A7%D9%86_%D9%85%D8%B9%D8%B2",
+    "it": "https://it.wikipedia.org/wiki/Via_Al-Muizz"
+  },
   "Albaic%C3%ADn": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D8%B2%D9%8A%D9%86",
     "de": "https://de.wikipedia.org/wiki/Albaic%C3%ADn",
@@ -412,6 +418,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
     "it": "https://it.wikipedia.org/wiki/Fes_el-Bali",
     "ru": "https://ru.wikipedia.org/wiki/%D0%A4%D0%B5%D1%81_%D1%8D%D0%BB%D1%8C-%D0%91%D0%B0%D0%BB%D0%B8"
   },
+  "Flamsteed_House": {},
   "Florence": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%81%D9%84%D9%88%D8%B1%D9%86%D8%B3%D8%A7",
     "de": "https://de.wikipedia.org/wiki/Florenz",
@@ -704,7 +711,12 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
     "ru": "https://ru.wikipedia.org/wiki/%D0%9A%D1%83%D0%BD%D1%8C%D0%BC%D0%B8%D0%BD",
     "zh": "https://zh.wikipedia.org/wiki/%E6%98%86%E6%98%8E%E5%B8%82"
   },
-  "La_Candelaria": {},
+  "La_Candelaria,_Bogot%C3%A1": {
+    "de": "https://de.wikipedia.org/wiki/La_Candelaria_(Bogot%C3%A1)",
+    "es": "https://es.wikipedia.org/wiki/La_Candelaria",
+    "fr": "https://fr.wikipedia.org/wiki/La_Candelaria_(Bogota)",
+    "it": "https://it.wikipedia.org/wiki/La_Candelaria"
+  },
   "Latin_Quarter,_Paris": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%AD%D9%8A_%D8%A7%D9%84%D9%84%D8%A7%D8%AA%D9%8A%D9%86%D9%8A",
     "de": "https://de.wikipedia.org/wiki/Quartier_Latin",
@@ -1373,7 +1385,12 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
     "ru": "https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D0%BA_%D0%92%D0%B0%D0%BA%D0%B8%D1%84",
     "zh": "https://zh.wikipedia.org/wiki/%E7%93%A6%E5%85%B6%E5%A4%AB%E5%82%B3%E7%B5%B1%E5%B8%82%E5%A0%B4"
   },
-  "Spaccanapoli": {},
+  "Spaccanapoli_(street)": {
+    "es": "https://es.wikipedia.org/wiki/Spaccanapoli",
+    "fr": "https://fr.wikipedia.org/wiki/Spaccanapoli",
+    "it": "https://it.wikipedia.org/wiki/Spaccanapoli",
+    "zh": "https://zh.wikipedia.org/wiki/%E6%96%AF%E5%B8%95%E5%8D%A1%E9%82%A3%E6%B3%A2%E5%88%A9%E8%A1%97"
+  },
   "Speicherstadt": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%85%D8%AF%D9%8A%D9%86%D8%A9_%D8%A7%D9%84%D8%AA%D8%AE%D8%B2%D9%8A%D9%86",
     "de": "https://de.wikipedia.org/wiki/Speicherstadt",
