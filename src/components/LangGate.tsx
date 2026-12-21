@@ -51,7 +51,7 @@ export function LangGate({ onPick }: { onPick: (code: string) => void }) {
             </span>
             <div className="leading-none">
               <p className="font-display text-2xl font-extrabold tracking-tight">
-                RUMO · Odisseia das Ilhas
+                Odisséia de idiomas
               </p>
               <p className="mt-1 font-mono text-[9.5px] font-semibold tracking-[0.22em] text-ink-soft uppercase">
                 15 ilhas linguísticas · 90 dias · elenco 31+ · atlas real osm

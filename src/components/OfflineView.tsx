@@ -49,7 +49,7 @@ async function saveFile(name: string, content: string, mime: string): Promise<"p
 
 function buildCorpus(langLabel: string): string {
   const lines: string[] = [
-    `# RUMO — corpus de frases · ${langLabel}`,
+    `# Odisséia de idiomas — corpus de frases · ${langLabel}`,
     `# Gerado em ${new Date().toLocaleString("pt-BR")} — use com qualquer TTS offline`,
     "",
   ];

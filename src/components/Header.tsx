@@ -100,7 +100,7 @@ export function Header({
                 <Icon name="compass" size={19} strokeWidth={2} />
               </span>
               <div className="leading-none">
-                <p className="font-display text-lg font-extrabold tracking-tight">RUMO · Odisseia</p>
+                <p className="font-display text-lg font-extrabold tracking-tight">Odisséia de idiomas</p>
                 <p className="mt-0.5 font-mono text-[9px] font-semibold tracking-[0.18em] text-ink-soft uppercase">
                   15 ilhas · 90 dias · {project.cefrGoal}
                 </p>
