@@ -9,6 +9,7 @@ import type { LangCode } from "../data/curriculum";
 export type AppView =
   | "plan"
   | "generator"
+  | "listening"
   | "workbook"
   | "map"
   | "verbs"
@@ -42,6 +43,7 @@ function useAnimatedNumber(target: number, duration = 700): number {
 type TabIcon =
   | "calendar"
   | "sparkle"
+  | "volume"
   | "pen"
   | "compass"
   | "passport"
@@ -54,6 +56,7 @@ function getTabs(): { id: AppView; label: string; icon: TabIcon }[] {
   return [
     { id: "plan", label: "15 Ilhas", icon: "calendar" },
     { id: "generator", label: "Gerar Aula", icon: "sparkle" },
+    { id: "listening", label: "Listening", icon: "volume" },
     { id: "workbook", label: "Caderno", icon: "pen" },
     { id: "map", label: "Atlas 4×", icon: "compass" },
     { id: "cards", label: "Cartões", icon: "cards" },

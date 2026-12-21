@@ -16,6 +16,7 @@ import { DAYS_PER_ISLAND, getDayInfo, TOTAL_DAYS } from "./lib/engine";
 import { islandTag, langMeta, setLang } from "./data/content";
 import { getOdysseyProject } from "./data/odyssey";
 import { GeneratorView } from "./components/GeneratorView";
+import { ListeningView } from "./components/ListeningView";
 import { getDriveLesson } from "./data/driveLessons";
 
 function Ambient() {
@@ -126,6 +127,14 @@ function Shell() {
                 setWorkbookDay(day);
                 setView("workbook");
               }}
+            />
+          )}
+          {view === "listening" && (
+            <ListeningView
+              key={`listening-tab-${prog.lang}`}
+              prog={prog}
+              onOpenDay={openDay}
+              onLanguages={() => prog.backToGate()}
             />
           )}
           {view === "workbook" && (
