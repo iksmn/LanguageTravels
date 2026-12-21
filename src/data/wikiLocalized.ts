@@ -149,6 +149,17 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
     "ru": "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D1%80%D0%BB%D0%B8%D0%BD",
     "zh": "https://zh.wikipedia.org/wiki/%E6%9F%8F%E6%9E%97"
   },
+  "Berlin_State_Library": {
+    "ar": "https://ar.wikipedia.org/wiki/%D9%85%D9%83%D8%AA%D8%A8%D8%A9_%D8%A8%D8%B1%D9%84%D9%8A%D9%86_%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D9%8A%D8%A9",
+    "de": "https://de.wikipedia.org/wiki/Staatsbibliothek_zu_Berlin",
+    "es": "https://es.wikipedia.org/wiki/Biblioteca_Estatal_de_Berl%C3%ADn",
+    "fa": "https://fa.wikipedia.org/wiki/%DA%A9%D8%AA%D8%A7%D8%A8%D8%AE%D8%A7%D9%86%D9%87_%D8%AF%D9%88%D9%84%D8%AA%DB%8C_%D8%A8%D8%B1%D9%84%DB%8C%D9%86",
+    "fr": "https://fr.wikipedia.org/wiki/Biblioth%C3%A8que_d'%C3%89tat_de_Berlin",
+    "it": "https://it.wikipedia.org/wiki/Biblioteca_di_Stato_di_Berlino",
+    "ja": "https://ja.wikipedia.org/wiki/%E3%83%99%E3%83%AB%E3%83%AA%E3%83%B3%E5%B7%9E%E7%AB%8B%E5%9B%B3%E6%9B%B8%E9%A4%A8",
+    "ru": "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B3%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0",
+    "zh": "https://zh.wikipedia.org/wiki/%E6%9F%8F%E6%9E%97%E5%9B%BD%E7%AB%8B%E5%9B%BE%E4%B9%A6%E9%A6%86"
+  },
   "Bern": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A8%D8%B1%D9%86",
     "de": "https://de.wikipedia.org/wiki/Bern",

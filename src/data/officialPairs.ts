@@ -86,6 +86,15 @@ export const OFFICIAL_PAIRS: Partial<Record<LangCode, OfficialPair[]>> = {
     { idNum: 14, island: 1, day: 2, target: "Sie ist Deutsche und wohnt in Berlin.", pt: "Ela é alemã e mora em Berlim.", reading: "/ziː ɪst ˈdɔɪ̯tʃə ʊnt voːnt ɪn bɛʁˈliːn/", cefr: "A1" },
     { idNum: 15, island: 1, day: 2, target: "Er kommt aus Österreich und lebt in Wien.", pt: "Ele é da Áustria e vive em Viena.", reading: "/eːɐ̯ kɔmt aʊ̯s ˈøːstəʁaɪ̯ç ʊnt leːpt ɪn viːn/", cefr: "A1", note: "Österreich não leva artigo (nunca in der Österreich)." },
     { idNum: 16, island: 1, day: 2, target: "Sie kommt aus der Schweiz und spricht Deutsch.", pt: "Ela é da Suíça e fala alemão.", reading: "/ziː kɔmt aʊ̯s deːɐ̯ ʃvaɪ̯ts ʊnt ʃpʁɪçt dɔɪ̯tʃ/", cefr: "A1", note: "die Schweiz exige artigo no dativo: aus der Schweiz; sprechen → spricht." },
+    // Tag 003 (DE-017..DE-024)
+    { idNum: 17, island: 1, day: 3, target: "Welche Sprachen sprechen Sie?", pt: "Quais idiomas você fala? (formal)", reading: "/ˈvɛlçə ˈʃpʁaːxn̩ ˈʃpʁɛçn̩ ziː/", cefr: "A1", note: "W-Frage V2: bloco interrogativo Welche Sprachen (1) + sprechen (2)." },
+    { idNum: 18, island: 1, day: 3, target: "Ich spreche Portugiesisch und ein bisschen Deutsch.", pt: "Falo português e um pouco de alemão.", reading: "/ɪç ˈʃpʁɛçə pɔʁtuˈɡiːzɪʃ ʊnt aɪ̯n ˈbɪsçən dɔɪ̯tʃ/", cefr: "A1", note: "Nomes de idiomas sempre com inicial maiúscula; ch em bisschen = ich-Laut [ç]." },
+    { idNum: 19, island: 1, day: 3, target: "Sprichst du auch Englisch?", pt: "Você também fala inglês? (informal)", reading: "/ʃpʁɪçst duː aʊ̯x ˈɛŋlɪʃ/", cefr: "A1", note: "Pergunta Sim/Não (V1) + verbo forte sprechen (e→i em du/er)." },
+    { idNum: 20, island: 1, day: 3, target: "Ja, ich spreche Englisch gut, aber Französisch nur ein bisschen.", pt: "Sim, falo inglês bem, mas francês só um pouco.", reading: "/jaː ɪç ˈʃpʁɛçə ˈɛŋlɪʃ ɡuːt ˈaːbɐ fʁanˈtsøːzɪʃ nuːɐ̯ aɪ̯n ˈbɪsçən/", cefr: "A1", note: "Vírgula obrigatória antes de aber (posição 0)." },
+    { idNum: 21, island: 1, day: 3, target: "Verstehen Sie Deutsch?", pt: "Você entende alemão? (formal)", reading: "/fɛɐ̯ˈʃteːən ziː dɔɪ̯tʃ/", cefr: "A1", note: "ver- soa [fɛɐ̯] e st- na raiz soa [ʃt]; pergunta V1." },
+    { idNum: 22, island: 1, day: 3, target: "Ich verstehe viel, aber ich spreche noch nicht so gut.", pt: "Eu entendo muito, mas ainda não falo tão bem.", reading: "/ɪç fɛɐ̯ˈʃteːə fiːl ˈaːbɐ ɪç ˈʃpʁɛçə nɔx nɪçt zoː ɡuːt/", cefr: "A1", note: "noch nicht = ainda não (posição de nicht antes de advérbio)." },
+    { idNum: 23, island: 1, day: 3, target: "Bitte sprechen Sie langsam.", pt: "Por favor, fale devagar. (formal)", reading: "/ˈbɪtə ˈʃpʁɛçn̩ ziː ˈlaŋzaːm/", cefr: "A1", note: "Imperativo formal com Sie: verbo na 1ª posição + Sie." },
+    { idNum: 24, island: 1, day: 3, target: "Ich verstehe das nicht. Was bedeutet das Wort?", pt: "Eu não entendo isso. O que significa essa palavra?", reading: "/ɪç fɛɐ̯ˈʃteːə das nɪçt vas bəˈdɔɪ̯tət das vɔʁt/", cefr: "A1", note: "nicht vai após o objeto definido das; bedeuten ganha -e- (bedeutet)." },
   ],
   en: [
     // Day 001 (EN-001..EN-008)

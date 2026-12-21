@@ -1005,6 +1005,7 @@ export const DRIVE_LESSONS: Record<string, DriveOfficialLesson> = {
 const OFFICIAL_PDF_BY_KEY: Record<string, { pdfPath: string; driveFolder: string }> = {
   "de:1": { pdfPath: "/pdfs/de/DE_001_Sich_vorstellen.pdf", driveFolder: "Deutsch" },
   "de:2": { pdfPath: "/pdfs/de/DE_002_Meine_Herkunft.pdf", driveFolder: "Deutsch" },
+  "de:3": { pdfPath: "/pdfs/de/DE_003_Meine_Sprachen.pdf", driveFolder: "Deutsch" },
   "en:1": { pdfPath: "/pdfs/en/English_Odyssey_001_Introducing_Yourself.pdf", driveFolder: "English" },
   "en:2": { pdfPath: "/pdfs/en/English_Odyssey_002_Origins_Nationalities.pdf", driveFolder: "English" },
   "en:3": { pdfPath: "/pdfs/en/English_Odyssey_003_Professions_Academia.pdf", driveFolder: "English" },
