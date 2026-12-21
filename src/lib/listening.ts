@@ -7,15 +7,17 @@ import type { LangCode } from "../data/curriculum";
  * - Inglês (en): dias 1–4 já entregues → ativo a partir do Dia 5
  * - Italiano (it): dias 1–2 já entregues → ativo a partir do Dia 3
  * - Espanhol (es): dias 1–2 já entregues → ativo a partir do Dia 3
+ * - Francês (fr): dias 1–5 já entregues → ativo a partir do Dia 6
  */
 export const LISTENING_START_DAY: Partial<Record<LangCode, number>> = {
   de: 3,
   en: 5,
   it: 3,
   es: 3,
+  fr: 6,
 };
 
-export const LISTENING_PRIORITY_LANGS: readonly LangCode[] = ["de", "en", "it", "es"];
+export const LISTENING_PRIORITY_LANGS: readonly LangCode[] = ["de", "en", "it", "es", "fr"];
 
 export function isListeningEnabled(lang: LangCode, day: number): boolean {
   const start = LISTENING_START_DAY[lang];
@@ -123,6 +125,7 @@ export const QUICK_CHARS_BY_LANG: Partial<Record<LangCode, string[]>> = {
   es: ["á", "é", "í", "ó", "ú", "ü", "ñ", "¿", "¡"],
   it: ["à", "è", "é", "ì", "ò", "ù"],
   en: ["'"],
+  fr: ["é", "è", "ê", "ë", "à", "â", "ç", "î", "ï", "ô", "ù", "û", "œ", "'"],
 };
 
 /**
