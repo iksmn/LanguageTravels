@@ -173,7 +173,7 @@ export function Header({
               onClick={() => onView(t.id)}
               className={`flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-mono text-[10.5px] font-semibold tracking-wide uppercase transition-all duration-200 ${
                 view === t.id
-                  ? "border-2 border-ink bg-ink text-paper shadow-print-sm"
+                  ? "border-2 border-bus bg-bus text-paper shadow-print-sm"
                   : t.id === "generator"
                     ? "border-2 border-mustard/70 bg-mustard/15 text-ink hover:border-ink hover:bg-mustard/30"
                     : "border-2 border-transparent text-ink-soft hover:border-ink/20 hover:bg-card"

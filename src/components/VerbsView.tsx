@@ -109,7 +109,7 @@ function VerbQuiz({ verb, onDone }: { verb: VerbShape; onDone: (score: number, t
           </p>
           <button
             onClick={next}
-            className="btn-press flex items-center gap-1 rounded-md border-2 border-ink bg-ink px-3 py-1.5 font-mono text-[10.5px] font-bold tracking-wide text-paper uppercase"
+            className="btn-press flex items-center gap-1 rounded-md border-2 border-bus bg-bus px-3 py-1.5 font-mono text-[10.5px] font-bold tracking-wide text-paper uppercase"
           >
             {qi + 1 < questions.length ? "Próxima" : "Concluir"}
             <Icon name="arrowRight" size={12} strokeWidth={2.6} />
@@ -196,7 +196,7 @@ function ZhVerbQuiz({ verb, onDone }: { verb: VerbShape; onDone: (score: number,
           </p>
           <button
             onClick={next}
-            className="btn-press flex items-center gap-1 rounded-md border-2 border-ink bg-ink px-3 py-1.5 font-mono text-[10.5px] font-bold tracking-wide text-paper uppercase"
+            className="btn-press flex items-center gap-1 rounded-md border-2 border-bus bg-bus px-3 py-1.5 font-mono text-[10.5px] font-bold tracking-wide text-paper uppercase"
           >
             {qi + 1 < questions.length ? "Próxima" : "Concluir"}
             <Icon name="arrowRight" size={12} strokeWidth={2.6} />
@@ -230,7 +230,7 @@ function VerbDetail({
 
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-5">
-      <div className="absolute inset-0 bg-ink/45 backdrop-blur-[3px]" onClick={onClose} />
+      <div className="absolute inset-0 bg-paper/75 backdrop-blur-[3px]" onClick={onClose} />
       <div className="fade-up slim-scroll relative max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-2xl border-2 border-ink bg-paper p-5 shadow-print">
         <div className="flex items-start justify-between gap-3">
           <div>
@@ -282,7 +282,7 @@ function VerbDetail({
 
         {/* tabela de conjugação */}
         {!isZh && <div className="mt-4 overflow-hidden rounded-lg border-2 border-ink/15">
-          <div className="flex items-center justify-between bg-ink px-3 py-1.5">
+          <div className="flex items-center justify-between bg-navy px-3 py-1.5">
             <p className="font-mono text-[10px] font-bold tracking-[0.18em] text-paper uppercase">
               {activeLang() === "it"
                 ? "Presente indicativo"
@@ -469,7 +469,7 @@ export function VerbsView({ prog }: { prog: UseProgressReturn }) {
   return (
     <div className="flex flex-col gap-5">
       {/* topo */}
-      <section className="fade-up relative overflow-hidden rounded-xl border-2 border-ink bg-ink p-5 text-paper shadow-print sm:p-6">
+      <section className="fade-up relative overflow-hidden rounded-xl border-2 border-bus/40 bg-navy p-5 text-ink shadow-print sm:p-6">
         <div className="paper-noise pointer-events-none absolute inset-0 opacity-[0.06]" />
         <div className="relative flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0">
@@ -490,7 +490,7 @@ export function VerbsView({ prog }: { prog: UseProgressReturn }) {
                 <>Les {allVerbs.length} verbes <span className="text-mustard">essentiels</span></>
               )}
             </h1>
-            <p className="mt-1.5 max-w-xl text-[13.5px] leading-relaxed text-paper/75">
+            <p className="mt-1.5 max-w-xl text-[13.5px] leading-relaxed text-ink-soft">
               Baseados na lista dos verbos mais conjugados do{" "}
               <a href={conjugatorSourceUrl()} target="_blank" rel="noreferrer" className="font-semibold text-mustard underline decoration-mustard/40 hover:decoration-mustard">
                 Reverso Conjugator

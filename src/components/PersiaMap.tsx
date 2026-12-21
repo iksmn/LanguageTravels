@@ -245,7 +245,7 @@ export function PersiaMap({
             {/* tooltip */}
             {hoverWeek && (
               <div
-                className="pointer-events-none absolute z-20 w-52 rounded-lg border-2 border-paper/25 bg-ink px-3 py-2 text-paper shadow-print-sm"
+                className="pointer-events-none absolute z-20 w-52 rounded-lg border-2 border-bus/45 bg-navy px-3 py-2 text-ink shadow-print-sm"
                 style={{
                   left: `${(hoverWeek.x / VB_W) * 100}%`,
                   top: `${(hoverWeek.y / VB_H) * 100}%`,

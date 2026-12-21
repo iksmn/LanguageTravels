@@ -230,7 +230,7 @@ export function RealAtlasMap({
                 }}
                 className={`btn-press flex items-center gap-1 rounded-full border-2 px-2.5 py-1 font-mono text-[10px] font-bold tracking-wide uppercase transition-colors ${
                   active
-                    ? "border-ink bg-ink text-paper shadow-print-sm"
+                    ? "border-bus bg-bus text-paper shadow-print-sm"
                     : stamped
                       ? "border-leaf/50 bg-leaf/10 text-leaf"
                       : unlocked

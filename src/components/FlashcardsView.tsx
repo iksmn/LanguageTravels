@@ -171,7 +171,7 @@ export function FlashcardsView({ prog }: { prog: UseProgressReturn }) {
             onClick={() => setLangFilter("all")}
             className={`btn-press rounded-full border-2 px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wide uppercase transition-colors ${
               langFilter === "all"
-                ? "border-ink bg-ink text-paper shadow-print-sm"
+                ? "border-bus bg-bus text-paper shadow-print-sm"
                 : "border-ink/20 bg-card text-ink-soft hover:border-ink/50"
             }`}
           >
@@ -187,7 +187,7 @@ export function FlashcardsView({ prog }: { prog: UseProgressReturn }) {
                 onClick={() => setLangFilter(l.code)}
                 className={`btn-press flex items-center gap-1.5 rounded-full border-2 px-3 py-1.5 font-mono text-[11px] font-semibold tracking-wide uppercase transition-colors ${
                   active
-                    ? "border-ink bg-ink text-paper shadow-print-sm"
+                    ? "border-bus bg-bus text-paper shadow-print-sm"
                     : "border-ink/20 bg-card text-ink-soft hover:border-ink/50"
                 }`}
               >
@@ -333,26 +333,37 @@ export function FlashcardsView({ prog }: { prog: UseProgressReturn }) {
                   </div>
 
                   {/* verso */}
-                  <div className="backface-hidden absolute inset-0 flex flex-col items-center justify-center rounded-xl border-2 border-ink bg-ink px-6 text-center text-paper [transform:rotateY(180deg)]">
+                  <div className="backface-hidden absolute inset-0 flex flex-col items-center justify-center rounded-xl border-2 border-bus/60 bg-navy px-6 text-center text-ink [transform:rotateY(180deg)]">
                     <p className="font-mono text-[9.5px] font-bold tracking-[0.2em] text-mustard uppercase">
                       {frontIsTarget ? "Tradução PT-BR" : `Forma em ${currentMeta.name}`}
                     </p>
-                    <p className="mt-2 font-display text-[24px] leading-snug font-extrabold tracking-tight sm:text-[27px]">
+                    <p className="mt-2 font-display text-[24px] leading-snug font-extrabold tracking-tight text-ink sm:text-[27px]">
                       {frontIsTarget ? current.pt : current.word}
                     </p>
-                    <p className="mt-2 font-display text-[14px] text-paper/75">
+                    <p className="mt-2 font-display text-[14px] text-ink-soft">
                       {frontIsTarget ? current.word : current.pt}
                     </p>
                     {current.reading && (
-                      <p className="mt-1 font-mono text-[12px] text-mustard/90">
+                      <p className="mt-1 font-mono text-[12px] text-mustard">
                         {currentMeta.readingLabel}: {current.reading}
                       </p>
                     )}
                     {current.note && (
-                      <p className="mt-2 max-w-sm rounded-md border border-paper/20 bg-paper/10 px-2.5 py-1 text-[11px] leading-snug text-paper/85">
+                      <p className="mt-2 max-w-sm rounded-md border border-bus/30 bg-card/90 px-2.5 py-1 text-[11px] leading-snug text-ink-soft">
                         {current.note}
                       </p>
                     )}
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        speak(current.word, currentMeta.speech);
+                      }}
+                      className="mt-3 flex items-center gap-1.5 rounded-full border-2 border-bus/60 bg-card px-3 py-1 font-mono text-[10px] font-bold text-bus uppercase transition hover:border-bus hover:bg-bus hover:text-paper"
+                      title="Ouvir pronúncia gravada"
+                    >
+                      <Icon name="volume" size={14} strokeWidth={2.2} />
+                      Ouvir áudio
+                    </button>
                   </div>
                 </div>
               </div>

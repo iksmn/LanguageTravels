@@ -576,7 +576,7 @@ function GenQuiz({
           </p>
           <button
             onClick={next}
-            className="btn-press flex shrink-0 items-center gap-1.5 rounded-lg border-2 border-ink bg-ink px-3.5 py-2 font-mono text-[11px] font-bold tracking-wide text-paper uppercase shadow-print-sm"
+            className="btn-press flex shrink-0 items-center gap-1.5 rounded-lg border-2 border-bus bg-bus px-3.5 py-2 font-mono text-[11px] font-bold tracking-wide text-paper uppercase shadow-print-sm"
           >
             {qi + 1 < questions.length ? "Próxima" : "Concluir"}
             <Icon name="arrowRight" size={13} strokeWidth={2.6} />
@@ -1058,7 +1058,7 @@ export function SessionModal({
 
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-5">
-      <div className="absolute inset-0 bg-ink/45 backdrop-blur-[3px]" onClick={onClose} />
+      <div className="absolute inset-0 bg-paper/75 backdrop-blur-[3px]" onClick={onClose} />
       <div className="fade-up relative flex max-h-[94vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border-2 border-ink bg-paper shadow-print">
         {phase === "result" && isStampDay && <Confetti />}
 

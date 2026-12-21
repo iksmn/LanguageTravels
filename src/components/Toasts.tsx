@@ -11,7 +11,7 @@ export const useToast = () => useContext(ToastCtx);
 const KIND_META: Record<Kind, { icon: IconName; cls: string }> = {
   success: { icon: "check", cls: "bg-leaf text-card" },
   xp: { icon: "star", cls: "bg-mustard text-ink" },
-  lock: { icon: "lock", cls: "bg-ink text-paper" },
+  lock: { icon: "lock", cls: "bg-navy text-ink border border-bus/50" },
   info: { icon: "pin", cls: "bg-cobalt text-card" },
 };
 

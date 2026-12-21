@@ -662,7 +662,7 @@ export function WorkbookView({
                     onClick={() => selectUnit(u.id)}
                     className={`btn-press flex items-center justify-between gap-2 rounded-lg border-2 px-3 py-2 text-left transition-all ${
                       isSel
-                        ? "border-ink bg-ink text-paper shadow-print-sm"
+                        ? "border-bus bg-bus text-paper shadow-print-sm"
                         : rec
                           ? "border-leaf/40 bg-leaf/8 text-ink"
                           : "border-ink/15 bg-paper text-ink hover:border-ink/50"
@@ -1037,7 +1037,7 @@ export function WorkbookView({
 
             {/* Painel de Exportação Boletim YAML */}
             {showYamlPanel && (
-              <div className="rounded-lg border-2 border-ink/20 bg-ink p-4 text-paper">
+              <div className="rounded-lg border-2 border-bus/40 bg-navy p-4 text-ink">
                 <div className="mb-2 flex items-center justify-between">
                   <p className="font-mono text-[10px] font-bold tracking-[0.18em] text-mustard uppercase">
                     Exportar Boletim YAML · sync_caderno_interativo
@@ -1045,12 +1045,12 @@ export function WorkbookView({
                   <button
                     type="button"
                     onClick={handleCopyYaml}
-                    className="rounded border border-paper/30 px-2 py-0.5 font-mono text-[10px] hover:bg-paper/10"
+                    className="rounded border border-bus/40 bg-card px-2 py-0.5 font-mono text-[10px] text-ink hover:border-bus"
                   >
                     Copiar
                   </button>
                 </div>
-                <pre className="max-h-64 overflow-auto font-mono text-[11px] leading-relaxed text-paper/90">
+                <pre className="max-h-64 overflow-auto font-mono text-[11px] leading-relaxed text-ink">
                   {yamlText}
                 </pre>
               </div>
