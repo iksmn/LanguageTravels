@@ -64,14 +64,14 @@ function pickVoice(voices: SpeechSynthesisVoice[], lang: string): SpeechSynthesi
   );
 }
 
-export function speak(text: string, lang: string = "fr-FR"): void {
+export function speak(text: string, lang: string = "fr-FR", rate: number = 0.92): void {
   if (!canSpeak()) return;
   try {
     const synth = window.speechSynthesis;
     synth.cancel();
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = lang;
-    utter.rate = 0.92;
+    utter.rate = rate;
     utter.pitch = 1;
     const match = pickVoice(synth.getVoices(), lang);
     if (match) utter.voice = match;

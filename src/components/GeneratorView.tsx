@@ -8,6 +8,8 @@ import { buildOfficialAnkiCsv, type FlashCard } from "../lib/flashcards";
 import { saveFile } from "../lib/save";
 import { getOdysseyProject } from "../data/odyssey";
 import { Icon } from "./Icons";
+import { ListeningDictationPanel } from "./ListeningDictationPanel";
+import { buildListeningSentences, isListeningEnabled } from "../lib/listening";
 import { wikiLabel } from "../lib/wiki";
 import { useToast } from "./Toasts";
 
@@ -233,6 +235,17 @@ export function GeneratorView({
               </li>
             ))}
           </ul>
+
+          {isListeningEnabled(lesson.lang, lesson.day) && (
+            <div className="mt-4">
+              <ListeningDictationPanel
+                key={`gen-listen-${lesson.lang}-${lesson.day}`}
+                lang={lesson.lang}
+                day={lesson.day}
+                sentences={buildListeningSentences(lesson.dialogue, getDayPairs(lesson.day))}
+              />
+            </div>
+          )}
 
           <h3 className="mt-4 font-mono text-[11px] font-bold uppercase">Conversação (5 turnos)</h3>
           <ol className="list-decimal pl-5 text-[13px]">

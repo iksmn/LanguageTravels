@@ -40,6 +40,8 @@ import { useToast } from "./Toasts";
 import { Avatar } from "./Avatar";
 import { CopyBook } from "./CopyBook";
 import { RealAtlasMap } from "./RealAtlasMap";
+import { ListeningDictationPanel } from "./ListeningDictationPanel";
+import { buildListeningSentences, isListeningEnabled } from "../lib/listening";
 import type { UseProgressReturn } from "../hooks/useProgress";
 
 const CONFETTI = ["#d7263d", "#e8930c", "#0e8f8b", "#2b6cb0", "#4a9c2f", "#8d4fa0", "#e4572e"];
@@ -135,7 +137,7 @@ function Certificate({ xp, examXp }: { xp: number; examXp: number }) {
         </div>
       </div>
       <p className="mt-4 font-mono text-[10px] tracking-[0.2em] text-ink/40 uppercase">
-        {new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" })} · RUMO Odisseia
+        {new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" })} · Odisséia de idiomas
       </p>
     </div>
   );
@@ -1255,6 +1257,21 @@ export function SessionModal({
               ) : info.type === "interaction" ? (
                 <DialogueScript week={week} />
               ) : null}
+
+              {/* Listening & Ditado ao Vivo (estilo Clozemaster) — novas aulas de DE, EN, IT e ES */}
+              {isListeningEnabled(activeLang(), day) && (
+                <ListeningDictationPanel
+                  key={`listen-${activeLang()}-${day}`}
+                  lang={activeLang()}
+                  day={day}
+                  sentences={buildListeningSentences(
+                    driveLesson
+                      ? driveLesson.dialogue
+                      : week.dialogue.map((d) => ({ speaker: d.who, target: d.fr, pt: d.pt })),
+                    pairs.map((p) => ({ id: p.id, target: p.target, pt: p.pt })),
+                  )}
+                />
+              )}
 
               {/* Conversação Diária (5 perguntas · até 10 min) */}
               <DailyConversationPanel day={day} prompts={conversationPrompts} prog={prog} />
