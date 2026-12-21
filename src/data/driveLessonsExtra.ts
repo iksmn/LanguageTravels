@@ -269,6 +269,156 @@ export const DRIVE_LESSONS_EXTRA: Record<string, DriveOfficialLesson> = {
   },
 
   /* =========================================================================
+     INGLÊS — Day 004 (English_Odyssey_004_Personal_Goals_Challenges_and_Future_Plans.pdf)
+     ========================================================================= */
+  "en:4": {
+    lang: "en",
+    day: 4,
+    island: 1,
+    title: "Personal Goals, Challenges and Future Plans",
+    titlePt: "Metas pessoais, desafios e planos futuros",
+    stageLabel: "4. Expansion",
+    cefr: "B1 (A1/A2 → B2)",
+    locationLabel: "Flamsteed House (Octagon Room & 0° Prime Meridian), Royal Observatory Greenwich, London SE10 8XJ",
+    wikiUrl: "https://en.wikipedia.org/wiki/Flamsteed_House",
+    pdfPath: "/pdfs/en/English_Odyssey_004_Personal_Goals_Challenges.pdf",
+    driveFolder: "English",
+    expressionOfDay: {
+      target: "Rather than waiting until I feel completely ready, I'd rather take small steps every day.",
+      pt: "Em vez de esperar até me sentir completamente pronto, prefiro dar pequenos passos todos os dias.",
+    },
+    objectives: [
+      "Expressar metas pessoais e profissionais, rotina e dificuldades com os 8 pares oficiais (EN-025–032).",
+      "Formular negações naturais (don't always) e diferenciar be going to (intenção) de Present Continuous (plano agendado).",
+      "Construir concessões com Although vs Despite e preferências estratégicas B2 com Rather than + -ing / I'd rather.",
+    ],
+    lexicalSource: "English_Odyssey_004_Personal_Goals_Challenges_and_Future_Plans.pdf — British English (en-GB) B1 Core",
+    lexicalAudit: [
+      { lemma: "set aside", pos: "phrasal v.", pt: "reservar (tempo ou recurso)", rank: "novo (Day 4)", note: "I set aside thirty minutes each morning for reading." },
+      { lemma: "face a challenge", pos: "colloc.", pt: "enfrentar um desafio", rank: "novo (Day 4)", note: "Every adult learner faces challenges with consistency." },
+      { lemma: "aim for / aim to", pos: "v. + prep.", pt: "almejar (+ subst.) / pretender (+ verbo)", rank: "novo (Day 4)", note: "We're not aiming for perfection; we aim to improve steadily." },
+      { lemma: "stick to (a routine)", pos: "phrasal v.", pt: "manter-se firme em uma rotina ou plano", rank: "novo (Day 4)", note: "A realistic schedule helps you stick to a study routine." },
+      { lemma: "setback", pos: "noun", pt: "contratempo, revés", rank: "novo (Day 4)", note: "One missed day is a minor setback, not a failure." },
+      { lemma: "pay off / in the long run", pos: "phrasal v. / phrase", pt: "compensar / no longo prazo", rank: "novo (Day 4)", note: "Small, steady habits work better in the long run." },
+      { lemma: "overcome", pos: "verb", pt: "superar (overcame / overcome)", rank: "novo (Day 4)", note: "Practising aloud helped him overcome his hesitation." },
+      { lemma: "practise / practice", pos: "v. / noun (en-GB)", pt: "praticar / prática", rank: "revisado (D1)", note: "You need regular practice to practise speaking smoothly." },
+    ],
+    grammarRules: [
+      {
+        title: "Negações naturais, formas de futuro e grafia britânica (A1/A2)",
+        summary: "Na negativa, o advérbio vem depois do auxiliar (I don't always...; nunca 'I always don't'). be going to = intenção já decidida; Present Continuous = compromisso agendado; will = decisão no momento/promessa. Em en-GB, practise (com s) é verbo e practice (com c) é substantivo.",
+        examples: [
+          "I don't always have much free time, so I plan my week carefully.",
+          "I'm going to set aside thirty minutes every day. / We're visiting James in Dublin next month.",
+          "Consistent practice helps you practise speaking smoothly.",
+        ],
+      },
+      {
+        title: "Although vs Despite (B1) • Rather than + -ing / I'd rather (B2)",
+        summary: "Although + sujeito + verbo (sem 'but' na mesma frase). Despite / In spite of + substantivo ou -ing (nunca 'despite of'). hope/plan/aim + to + verbo, mas look forward to + -ing. Rather than + -ing contrasta a opção rejeitada; I'd rather + infinitivo sem to.",
+        examples: [
+          "Although my weeks are busy, I keep studying. / Despite the occasional setback, practice pays off.",
+          "Eleanor is looking forward to visiting Oxford.",
+          "Rather than waiting until I feel completely ready, I'd rather take small steps every day.",
+        ],
+      },
+    ],
+    dialogueTitle: "Inside Flamsteed House: Time, Plans and Small Steps",
+    dialogueContext: "Continuação do Day 003: após cruzar o Meridiano Principal, o grupo visita a Flamsteed House (Octagon Room e cronômetros de Harrison), espera a queda da Time Ball às 13h e segue para o Pavilion Café em Greenwich Park — William (36), Eleanor (34), Charlotte (33) e Alistair (42).",
+    dialogue: [
+      { speaker: "Alistair (42)", target: "Look at Harrison's H4 watch in that display case. Nearly forty years of quiet, steady engineering — and it finally solved the longitude problem.", pt: "Olhem para o relógio H4 de Harrison naquela vitrine. Quase quarenta anos de engenharia silenciosa e constante — e ele finalmente resolveu o problema da longitude." },
+      { speaker: "Charlotte (33)", target: "And just upstairs in the Octagon Room, Flamsteed spent decades recording star positions night after night. It makes me think about our own plans. What is the biggest challenge you face when learning a new skill, William?", pt: "E logo lá em cima, na Sala Octogonal, Flamsteed passou décadas registrando posições estelares noite após noite. Isso me faz pensar nos nossos próprios planos. Qual é o maior desafio que você enfrenta ao aprender uma nova habilidade, William?" },
+      { speaker: "William (36)", target: "Consistency, without question. I don't always have much free time, so I plan my week carefully. It isn't easy to stick to a study routine during busy weeks at work.", pt: "Consistência, sem dúvida. Nem sempre tenho muito tempo livre, então planejo minha semana com cuidado. Não é fácil manter uma rotina de estudos durante semanas corridas no trabalho." },
+      { speaker: "Eleanor (34)", target: "Our friend in Brazil said something very similar. He's working on his British English, and he told me: \"I'm not aiming for perfection — I just want to communicate naturally.\"", pt: "Nosso amigo no Brasil disse algo muito parecido. Ele está trabalhando no inglês britânico dele e me disse: \"Não estou buscando a perfeição — só quero me comunicar naturalmente.\"" },
+      { speaker: "Charlotte (33)", target: "That's a sensible mindset. I'm going to set aside thirty minutes every day to practise my technical French before a conference in Lyon next spring. Over the next few months, I hope to become more fluent and independent.", pt: "Essa é uma mentalidade sensata. Vou reservar trinta minutos todos os dias para praticar meu francês técnico antes de uma conferência em Lyon na próxima primavera. Nos próximos meses, espero me tornar mais fluente e independente." },
+      { speaker: "Alistair (42)", target: "Good for you! In engineering, you learn very quickly that despite the occasional setback, consistent practice always pays off in the long run.", pt: "Muito bem! Na engenharia, você aprende bem rápido que, apesar de um ou outro contratempo, a prática constante sempre compensa no longo prazo." },
+      { speaker: "William (36)", target: "Exactly. Rather than waiting until I feel completely ready, I'd rather take small steps every day — whether it's a new software architecture or a foreign language.", pt: "Exatamente. Em vez de esperar até me sentir completamente pronto, prefiro dar pequenos passos todos os dias — seja numa nova arquitetura de software ou num idioma estrangeiro." },
+      { speaker: "Eleanor (34)", target: "Speaking of future plans, it's almost one o'clock — let's watch the red Time Ball drop on the roof! Afterwards, over tea at the Pavilion Café, I want to tell you about our upcoming trip to Oxford.", pt: "Falando em planos futuros, já é quase uma hora — vamos ver a Time Ball vermelha cair no telhado! Depois, tomando chá no Pavilion Café, quero contar a vocês sobre nossa próxima viagem a Oxford." },
+    ],
+    units: [
+      {
+        id: "en4_ex0_reading",
+        kind: "text",
+        title: "Reading · The Octagon Room, the Time Ball and Planning by Precision (3)",
+        subtitle: "Responda em inglês após ler o texto cultural do PDF oficial (Royal Museums Greenwich).",
+        items: [
+          { id: "EN4-R1", prompt: "Who designed Flamsteed House (1675–1676), and what is its most famous interior room called?", expectedText: "Sir Christopher Wren designed Flamsteed House, and its most famous interior room is the Octagon Room.", extraAccepted: ["Christopher Wren designed it, and its most famous room is the Octagon Room."], rule: "Wren (com Robert Hooke) • Octagon Room." },
+          { id: "EN4-R2", prompt: "When was the Greenwich Time Ball installed, and at what exact time does it drop every day?", expectedText: "It was installed in 1833, and it drops every day at exactly 1 p.m.", extraAccepted: ["It was installed in 1833 and it drops at 13:00 every day."], rule: "1833 • 13:00 (1 p.m.)." },
+          { id: "EN4-R3", prompt: "Why was the Shepherd Gate Clock (1852) important for ordinary Londoners?", expectedText: "It allowed ordinary Londoners to read Greenwich Mean Time directly on the street.", extraAccepted: ["Because ordinary Londoners could read Greenwich Mean Time on the street."], rule: "Relógio elétrico 24 h público → GMT na rua." },
+        ],
+      },
+      {
+        id: "en4_ex1_mcq",
+        kind: "mcq",
+        title: "Part A · Grammar, Negations, Plans & Contrast (8)",
+        subtitle: "Escolha a opção correta em inglês britânico (en-GB).",
+        items: [
+          { id: "EN4-A1", prompt: "I ___ have much time on weekdays, so I plan my sessions in advance.", options: ["always don't", "don't always", "am not always"], correctIndex: 1, rule: "Na negativa do Present Simple, always vem após don't." },
+          { id: "EN4-A2", prompt: "___ the occasional setback, consistent study pays off in the long run.", options: ["Although", "Despite of", "Despite"], correctIndex: 2, rule: "Despite + sintagma nominal (sem of)." },
+          { id: "EN4-A3", prompt: "This evening, I ___ thirty minutes to review my English flashcards.", options: ["am going to set aside", "going to set aside", "am set aside"], correctIndex: 0, rule: "Intenção decidida: be + going to + verbo." },
+          { id: "EN4-A4", prompt: "Consistent ___ matters more than rare bursts of intense study. (en-GB)", options: ["practise", "practice", "practising to"], correctIndex: 1, rule: "en-GB: substantivo = practice; verbo = practise." },
+          { id: "EN4-A5", prompt: "Eleanor is really looking forward to ___ the archives in Oxford next week.", options: ["visit", "visiting", "visited"], correctIndex: 1, rule: "look forward to (preposição) + -ing." },
+          { id: "EN4-A6", prompt: "Rather than ___ until everything is perfect, I'd rather start today.", options: ["wait", "to wait", "waiting"], correctIndex: 2, rule: "Rather than + -ing no início da frase." },
+          { id: "EN4-A7", prompt: "I'd rather ___ a short conversation every day than study only on Sundays.", options: ["have", "to have", "having"], correctIndex: 0, rule: "I'd rather + infinitivo sem to." },
+          { id: "EN4-A8", prompt: "We ___ James in Dublin next month — the flight tickets are already booked.", options: ["will visit", "are visiting", "visit"], correctIndex: 1, rule: "Plano confirmado → Present Continuous." },
+        ],
+      },
+      {
+        id: "en4_ex2_transform",
+        kind: "text",
+        title: "Part B · Sentence Transformation (4)",
+        subtitle: "Reescreva aplicando Despite, don't always, aiming for e Rather than / I'd rather.",
+        items: [
+          { id: "EN4-B1", prompt: "Substitua Although por Despite: \"Although my weeks are busy, I stick to my study routine.\"", expectedText: "Despite my busy weeks, I stick to my study routine.", extraAccepted: ["Despite having busy weeks, I stick to my study routine."], rule: "Despite + substantivo ou -ing." },
+          { id: "EN4-B2", prompt: "Reescreva na negativa natural com don't always: \"Sometimes I don't have much free time, so I plan my week carefully.\"", expectedText: "I don't always have much free time, so I plan my week carefully.", rule: "EN-025." },
+          { id: "EN4-B3", prompt: "Reescreva usando aiming for: \"My goal is not perfection — I just want to communicate naturally.\"", expectedText: "I'm not aiming for perfection — I just want to communicate naturally.", extraAccepted: ["I'm not aiming for perfection, I just want to communicate naturally."], rule: "EN-028." },
+          { id: "EN4-B4", prompt: "Padrão B2 com Rather than + -ing e I'd rather: \"Instead of waiting until I feel completely ready, I prefer to take small steps every day.\"", expectedText: "Rather than waiting until I feel completely ready, I'd rather take small steps every day.", rule: "EN-032." },
+        ],
+      },
+      {
+        id: "en4_ex3_trans",
+        kind: "text",
+        title: "Part C · Translation PT-BR → British English (5)",
+        subtitle: "Traduza sem consultar as cartas oficiais.",
+        items: [
+          { id: "EN4-C1", prompt: "Vou reservar trinta minutos todos os dias para praticar inglês.", expectedText: "I'm going to set aside thirty minutes every day to practise English.", extraAccepted: ["I'm going to set aside thirty minutes every day to practice English."], rule: "EN-026 (US alt.: practice)." },
+          { id: "EN4-C2", prompt: "Qual é o maior desafio que você enfrenta ao aprender uma nova habilidade?", expectedText: "What is the biggest challenge you face when learning a new skill?", extraAccepted: ["What's the biggest challenge you face when learning a new skill?"], rule: "EN-027." },
+          { id: "EN4-C3", prompt: "Não é fácil manter uma rotina de estudos durante semanas corridas.", expectedText: "It isn't easy to stick to a study routine during busy weeks.", extraAccepted: ["It's not easy to stick to a study routine during busy weeks."], rule: "EN-029." },
+          { id: "EN4-C4", prompt: "Apesar de um ou outro contratempo, a prática constante sempre compensa no longo prazo.", expectedText: "Despite the occasional setback, consistent practice always pays off in the long run.", extraAccepted: ["In spite of the occasional setback, consistent practice always pays off in the long run."], rule: "EN-031." },
+          { id: "EN4-C5", prompt: "Em vez de esperar até me sentir completamente pronto, prefiro dar pequenos passos todos os dias.", expectedText: "Rather than waiting until I feel completely ready, I'd rather take small steps every day.", rule: "EN-032." },
+        ],
+      },
+      {
+        id: "en4_ex4_essay",
+        kind: "essay",
+        title: "Part D · Written Production (100–150 words)",
+        subtitle: "My Goals, Obstacles and Plan for the Next 90 Days.",
+        items: [
+          {
+            id: "EN4-D1",
+            prompt: "Escreva 100–150 palavras em inglês britânico: (1) objetivo principal (hope to / aim to); (2) maior desafio (don't always / stick to a routine); (3) ação decidida (I'm going to set aside...); (4) concessão com Despite; (5) frase B2 com Rather than + -ing, I'd rather...",
+            minWords: 60,
+            rule: "Avaliação estrutural no navegador + revisão via Boletim YAML.",
+          },
+        ],
+      },
+    ],
+    conversation: [
+      { speaker: "William (36)", question: "What is the biggest challenge you face when balancing backend software development with studying foreign languages?", ptHint: "Qual é o maior desafio ao equilibrar desenvolvimento backend com o estudo de idiomas?", focus: "The biggest challenge I face is... / I don't always..." },
+      { speaker: "Charlotte (33)", question: "What concrete routine are you going to set aside time for over the next few months?", ptHint: "Que rotina concreta você vai reservar tempo para seguir nos próximos meses?", focus: "I'm going to set aside..." },
+      { speaker: "Alistair (42)", question: "What helps you overcome setbacks when your week gets busy?", ptHint: "O que ajuda você a superar contratempos quando a semana fica corrida?", focus: "Despite the occasional setback, ..." },
+      { speaker: "Eleanor (34)", question: "Would you rather study a little every day or a lot at the weekend? Why?", ptHint: "Você prefere estudar um pouco todo dia ou muito no fim de semana? Por quê?", focus: "Rather than + -ing, I'd rather..." },
+      { speaker: "Eleanor (34)", question: "Could you ask me or Alistair two questions about our plans for Oxford and Edinburgh?", ptHint: "Faça duas perguntas para Eleanor ou Alistair sobre os planos para Oxford e Edimburgo.", focus: "Are you visiting...? / What are you going to...?" },
+    ],
+    missionChecklist: [
+      "Importar en_island01_day004.csv (EN-025–032) no Anki.",
+      "Ler o texto cultural sobre a Flamsteed House, a Octagon Room e a Greenwich Time Ball.",
+      "Concluir Reading, Parts A, B, C e Written Production no Caderno Interativo (trava 100%).",
+      "Realizar a conversação diária (até 10 min) e exportar o Boletim YAML.",
+    ],
+  },
+
+  /* =========================================================================
      ESPANHOL — Día 001 (ES_Aula_001_Presentarse.pdf)
      ========================================================================= */
   "es:1": {

@@ -115,6 +115,15 @@ export const OFFICIAL_PAIRS: Partial<Record<LangCode, OfficialPair[]>> = {
     { idNum: 22, island: 1, day: 3, target: "Could you tell me what sparked your interest in astronomy?", pt: "Você poderia me dizer o que despertou seu interesse por astronomia?", cefr: "B1", note: "Pergunta indireta não inverte sujeito e verbo." },
     { idNum: 23, island: 1, day: 3, target: "In my spare time, I like keeping up with science, history and new technologies.", pt: "No meu tempo livre, gosto de me manter atualizado sobre ciência, história e novas tecnologias.", cefr: "B1" },
     { idNum: 24, island: 1, day: 3, target: "What I find most rewarding about my job is turning complex ideas into reliable solutions.", pt: "O que acho mais gratificante no meu trabalho é transformar ideias complexas em soluções confiáveis.", cefr: "B2" },
+    // Day 004 (EN-025..EN-032)
+    { idNum: 25, island: 1, day: 4, target: "I don't always have much free time, so I plan my week carefully.", pt: "Nem sempre tenho muito tempo livre, então planejo minha semana com cuidado.", cefr: "A1" },
+    { idNum: 26, island: 1, day: 4, target: "I'm going to set aside thirty minutes every day to practise English.", pt: "Vou reservar trinta minutos todos os dias para praticar inglês.", cefr: "A2" },
+    { idNum: 27, island: 1, day: 4, target: "What is the biggest challenge you face when learning a new skill?", pt: "Qual é o maior desafio que você enfrenta ao aprender uma nova habilidade?", cefr: "A2" },
+    { idNum: 28, island: 1, day: 4, target: "I'm not aiming for perfection — I just want to communicate naturally.", pt: "Não estou buscando a perfeição — só quero me comunicar naturalmente.", cefr: "B1" },
+    { idNum: 29, island: 1, day: 4, target: "It isn't easy to stick to a study routine during busy weeks.", pt: "Não é fácil manter uma rotina de estudos durante semanas corridas.", cefr: "B1" },
+    { idNum: 30, island: 1, day: 4, target: "Over the next few months, I hope to become more fluent and independent.", pt: "Nos próximos meses, espero me tornar mais fluente e independente.", cefr: "B1" },
+    { idNum: 31, island: 1, day: 4, target: "Despite the occasional setback, consistent practice always pays off in the long run.", pt: "Apesar de um ou outro contratempo, a prática constante sempre compensa no longo prazo.", cefr: "B1" },
+    { idNum: 32, island: 1, day: 4, target: "Rather than waiting until I feel completely ready, I'd rather take small steps every day.", pt: "Em vez de esperar até me sentir completamente pronto, prefiro dar pequenos passos todos os dias.", cefr: "B2" },
   ],
   es: [
     // Día 001 (ES-001..ES-008)

@@ -1008,6 +1008,7 @@ const OFFICIAL_PDF_BY_KEY: Record<string, { pdfPath: string; driveFolder: string
   "en:1": { pdfPath: "/pdfs/en/English_Odyssey_001_Introducing_Yourself.pdf", driveFolder: "English" },
   "en:2": { pdfPath: "/pdfs/en/English_Odyssey_002_Origins_Nationalities.pdf", driveFolder: "English" },
   "en:3": { pdfPath: "/pdfs/en/English_Odyssey_003_Professions_Academia.pdf", driveFolder: "English" },
+  "en:4": { pdfPath: "/pdfs/en/English_Odyssey_004_Personal_Goals_Challenges.pdf", driveFolder: "English" },
   "es:1": { pdfPath: "/pdfs/es/ES_Aula_001_Presentarse.pdf", driveFolder: "Español" },
   "es:2": { pdfPath: "/pdfs/es/ES_Aula_002_Mis_origenes.pdf", driveFolder: "Español" },
   "fr:1": { pdfPath: "/pdfs/fr/Archipel_Francophone_Jour_001.pdf", driveFolder: "Français" },
