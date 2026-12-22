@@ -242,24 +242,29 @@ function OfficialPairsDeck({
               aria-label={`Cartão ${p.id}: ${p.target}`}
             >
               <div
-                className={`preserve-3d relative h-full w-full rounded-xl border-2 border-ink/20 bg-card transition-transform duration-500 group-hover:border-ink/45 ${
+                className={`preserve-3d relative h-full w-full transition-transform duration-500 ${
                   isFlipped ? "[transform:rotateY(180deg)]" : ""
                 }`}
               >
-                <div className="backface-hidden absolute inset-0 flex flex-col justify-between rounded-xl p-3">
+                <div
+                  data-testid={`pair-card-front-${i}`}
+                  className={`backface-hidden absolute inset-0 flex flex-col justify-between rounded-xl border-2 border-ink/20 bg-card p-3 transition-opacity duration-150 [transform:rotateY(0deg)_translateZ(1px)] group-hover:border-bus/55 ${
+                    isFlipped ? "pointer-events-none opacity-0" : "opacity-100"
+                  }`}
+                >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <span className="font-mono text-[9px] font-bold tracking-wider text-navy uppercase">
+                      <span className="font-mono text-[9px] font-bold tracking-wider text-bus uppercase">
                         {p.id} · {p.cefr}
                       </span>
-                      <p className="mt-0.5 font-display text-[15px] leading-snug font-bold tracking-tight">
+                      <p className="mt-0.5 font-display text-[15px] leading-snug font-bold tracking-tight text-ink">
                         {reverseMode ? p.pt : p.target}
                       </p>
                     </div>
                     {!reverseMode && (
                       <span
                         role="button"
-                        tabIndex={0}
+                        tabIndex={isFlipped ? -1 : 0}
                         onClick={(e) => {
                           e.stopPropagation();
                           speak(p.target, speechLang());
@@ -270,7 +275,7 @@ function OfficialPairsDeck({
                             speak(p.target, speechLang());
                           }
                         }}
-                        className="grid h-7 w-7 shrink-0 place-items-center rounded-md border-2 border-ink/15 text-ink-soft hover:border-ink hover:text-bus"
+                        className="grid h-7 w-7 shrink-0 place-items-center rounded-md border-2 border-ink/20 bg-paper text-ink-soft hover:border-bus hover:text-bus"
                         title="Ouvir pronúncia"
                       >
                         <Icon name="volume" size={14} strokeWidth={2} />
@@ -283,17 +288,20 @@ function OfficialPairsDeck({
                 </div>
 
                 <div
-                  className="backface-hidden absolute inset-0 flex flex-col justify-center rounded-xl border-2 border-ink/15 p-3 [transform:rotateY(180deg)]"
-                  style={{ background: `${color}14` }}
+                  data-testid={`pair-card-back-${i}`}
+                  className={`backface-hidden absolute inset-0 flex flex-col justify-center rounded-xl border-2 bg-navy p-3 text-ink transition-opacity duration-150 [transform:rotateY(180deg)_translateZ(1px)] ${
+                    isFlipped ? "opacity-100" : "pointer-events-none opacity-0"
+                  }`}
+                  style={{ borderColor: color, backgroundImage: "none" }}
                 >
                   <p className="font-mono text-[9px] font-bold tracking-[0.16em] uppercase" style={{ color }}>
                     {reverseMode ? project.name : "PT-BR"} · {p.id}
                   </p>
-                  <p className="mt-0.5 font-display text-[14.5px] leading-snug font-bold">
+                  <p className="mt-0.5 font-display text-[14.5px] leading-snug font-bold text-ink">
                     {reverseMode ? p.target : p.pt}
                   </p>
                   {p.reading && (
-                    <p className="mt-0.5 truncate font-mono text-[10px] text-cobalt">{p.reading}</p>
+                    <p className="mt-0.5 truncate font-mono text-[10px] text-mustard">{p.reading}</p>
                   )}
                   {p.note && (
                     <p className="mt-1 line-clamp-2 text-[10.5px] leading-tight text-ink-soft">

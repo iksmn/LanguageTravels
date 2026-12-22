@@ -299,12 +299,16 @@ export function FlashcardsView({ prog }: { prog: UseProgressReturn }) {
                   }`}
                 >
                   {/* frente */}
-                  <div className="backface-hidden absolute inset-0 flex flex-col items-center justify-center rounded-xl border-2 border-ink bg-paper px-6 text-center shadow-print-sm">
-                    <span className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full border border-ink/15 bg-card px-2 py-0.5 font-mono text-[9px] font-bold tracking-[0.14em] text-ink-soft uppercase">
+                  <div
+                    className={`backface-hidden absolute inset-0 flex flex-col items-center justify-center rounded-xl border-2 border-ink/25 bg-card px-6 text-center shadow-print-sm transition-opacity duration-150 [transform:rotateY(0deg)_translateZ(1px)] ${
+                      flipped ? "pointer-events-none opacity-0" : "opacity-100"
+                    }`}
+                  >
+                    <span className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full border border-ink/20 bg-paper px-2 py-0.5 font-mono text-[9px] font-bold tracking-[0.14em] text-ink-soft uppercase">
                       <Flag code={currentMeta.flag} size={13} />
                       {current.officialId ?? `I${String(current.island).padStart(2, "0")}`}
                     </span>
-                    <span className="absolute top-3 right-3 rounded-full border border-ink/15 bg-card px-2 py-0.5 font-mono text-[9px] font-bold tracking-[0.14em] text-ink-soft uppercase">
+                    <span className="absolute top-3 right-3 rounded-full border border-ink/20 bg-paper px-2 py-0.5 font-mono text-[9px] font-bold tracking-[0.14em] text-ink-soft uppercase">
                       {current.cefr} · {frontIsTarget ? currentMeta.code.toUpperCase() : "PT-BR"}
                     </span>
                     <p className="font-display text-[26px] leading-snug font-extrabold tracking-tight sm:text-[30px]">
@@ -321,19 +325,24 @@ export function FlashcardsView({ prog }: { prog: UseProgressReturn }) {
                           e.stopPropagation();
                           speak(current.word, currentMeta.speech);
                         }}
-                        className="mt-4 grid h-10 w-10 place-items-center rounded-full border-2 border-ink bg-card text-ink-soft transition-all hover:scale-110 hover:text-plum"
+                        className="mt-4 grid h-10 w-10 place-items-center rounded-full border-2 border-ink/25 bg-paper text-ink-soft transition-all hover:scale-110 hover:text-plum"
                         title="Ouvir pronúncia"
                       >
                         <Icon name="volume" size={18} strokeWidth={2} />
                       </button>
                     )}
-                    <p className="absolute bottom-3 font-mono text-[9px] font-semibold tracking-[0.2em] text-ink/40 uppercase">
+                    <p className="absolute bottom-3 font-mono text-[9px] font-semibold tracking-[0.2em] text-ink-soft uppercase">
                       toque para virar / revelar
                     </p>
                   </div>
 
                   {/* verso */}
-                  <div className="backface-hidden absolute inset-0 flex flex-col items-center justify-center rounded-xl border-2 border-bus/60 bg-navy px-6 text-center text-ink [transform:rotateY(180deg)]">
+                  <div
+                    className={`backface-hidden absolute inset-0 flex flex-col items-center justify-center rounded-xl border-2 border-bus/60 bg-navy px-6 text-center text-ink transition-opacity duration-150 [transform:rotateY(180deg)_translateZ(1px)] ${
+                      flipped ? "opacity-100" : "pointer-events-none opacity-0"
+                    }`}
+                    style={{ backgroundImage: "none" }}
+                  >
                     <p className="font-mono text-[9.5px] font-bold tracking-[0.2em] text-mustard uppercase">
                       {frontIsTarget ? "Tradução PT-BR" : `Forma em ${currentMeta.name}`}
                     </p>
@@ -349,7 +358,7 @@ export function FlashcardsView({ prog }: { prog: UseProgressReturn }) {
                       </p>
                     )}
                     {current.note && (
-                      <p className="mt-2 max-w-sm rounded-md border border-bus/30 bg-card/90 px-2.5 py-1 text-[11px] leading-snug text-ink-soft">
+                      <p className="mt-2 max-w-sm rounded-md border border-bus/30 bg-card px-2.5 py-1 text-[11px] leading-snug text-ink-soft">
                         {current.note}
                       </p>
                     )}
@@ -519,7 +528,7 @@ export function FlashcardsView({ prog }: { prog: UseProgressReturn }) {
                 >
                   <div className="flex items-center gap-1.5">
                     <Flag code={m.flag} size={13} />
-                    <span className="font-mono text-[9px] font-bold tracking-[0.12em] text-navy uppercase">
+                    <span className="font-mono text-[9px] font-bold tracking-[0.12em] text-bus uppercase">
                       {c.officialId ?? `I${String(c.island).padStart(2, "0")}`}
                     </span>
                     <span className="rounded bg-ink/8 px-1.5 py-0.5 font-mono text-[8.5px] font-bold text-ink-soft">
