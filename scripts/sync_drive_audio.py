@@ -32,6 +32,9 @@ VOICE_BY_LANG = {
     "it": "it-IT-ElsaNeural",
     "zh": "zh-CN-XiaoxiaoNeural",
     "ru": "ru-RU-SvetlanaNeural",
+    "ja": "ja-JP-NanamiNeural",
+    "fa": "fa-IR-DilaraNeural",
+    "ar": "ar-SA-ZariyahNeural",
 }
 
 
@@ -57,31 +60,32 @@ def collect_phrases() -> list[tuple[str, str]]:
     js = r"""
 import { OFFICIAL_PAIRS } from "./src/data/officialPairs";
 import { listDriveLessonsForLang } from "./src/data/driveLessons";
-import { WEEKS as FR } from "./src/data/curriculum";
-import { WEEKS_DE as DE } from "./src/data/curriculum-de";
-import { WEEKS_EN as EN } from "./src/data/curriculum-en";
-import { WEEKS_ES as ES } from "./src/data/curriculum-es";
-import { WEEKS_IT as IT } from "./src/data/curriculum-it";
+import { setLang } from "./src/data/content";
+import { getLesson } from "./src/lib/lessonGenerator";
+import {
+  ALL_LISTENING_LANGS,
+  getCopybookLinesForDay,
+  getLessonListeningSentences,
+} from "./src/lib/listening";
 
 const out = [];
 for (const [lang, list] of Object.entries(OFFICIAL_PAIRS)) {
   if (!list) continue;
   for (const p of list) out.push([lang, p.target]);
 }
-for (const lang of ["de", "en", "es", "fr", "it", "zh", "ru"]) {
+for (const lang of ALL_LISTENING_LANGS) {
+  setLang(lang);
   for (const l of listDriveLessonsForLang(lang)) {
     if (l.expressionOfDay?.target) out.push([lang, l.expressionOfDay.target]);
     for (const d of l.dialogue) out.push([lang, d.target]);
+    for (const c of l.conversation) out.push([lang, c.question]);
   }
-}
-// Incluir diálogos da Ilha 1 (novas aulas de listening) para DE, EN, ES, IT, FR
-for (const [lang, cur] of [["de", DE], ["en", EN], ["es", ES], ["it", IT], ["fr", FR]]) {
-  const w0 = cur[0];
-  if (w0?.dialogue) {
-    for (const d of w0.dialogue) out.push([lang, d.fr]);
-  }
-  if (w0?.vocab) {
-    for (const v of w0.vocab.slice(0, 8)) out.push([lang, v.fr]);
+  // Ilha 1 completa (Dias 1..6) em todos os 10 idiomas: Listening, Conversação e Copybook
+  for (let day = 1; day <= 6; day++) {
+    for (const s of getLessonListeningSentences(lang, day)) out.push([lang, s.target]);
+    for (const cp of getCopybookLinesForDay(lang, day)) out.push([lang, cp.target]);
+    const lesson = getLesson(lang, day);
+    for (const c of lesson.conversation) out.push([lang, c.question]);
   }
 }
 console.log(JSON.stringify(out));

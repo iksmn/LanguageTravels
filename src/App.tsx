@@ -5,7 +5,7 @@ import { Header, type AppView } from "./components/Header";
 import { LangGate } from "./components/LangGate";
 import { PlanView } from "./components/PlanView";
 import { RealAtlasMap } from "./components/RealAtlasMap";
-import { WorkbookView } from "./components/WorkbookView";
+import { WorkbookView, type UnitKind } from "./components/WorkbookView";
 import { OfflineView } from "./components/OfflineView";
 import { PassportView } from "./components/PassportView";
 import { CastView } from "./components/CastView";
@@ -41,6 +41,7 @@ function Shell() {
   const [view, setView] = useState<AppView>("plan");
   const [sessionDay, setSessionDay] = useState<number | null>(null);
   const [workbookDay, setWorkbookDay] = useState<number | undefined>(undefined);
+  const [workbookUnitKind, setWorkbookUnitKind] = useState<UnitKind | undefined>(undefined);
   const [mapIsland, setMapIsland] = useState<number | undefined>(undefined);
   const firstLoad = useRef(true);
 
@@ -52,6 +53,7 @@ function Shell() {
     if (prog.lang) {
       setView("plan");
       setWorkbookDay(undefined);
+      setWorkbookUnitKind(undefined);
       setMapIsland(undefined);
     }
   }, [prog.lang]);
@@ -113,6 +115,7 @@ function Shell() {
               onOpenDay={openDay}
               onOpenWorkbook={(day) => {
                 setWorkbookDay(day);
+                setWorkbookUnitKind(undefined);
                 setView("workbook");
               }}
               onPassport={() => setView("passport")}
@@ -125,6 +128,7 @@ function Shell() {
               onOpenDay={openDay}
               onOpenWorkbook={(day) => {
                 setWorkbookDay(day);
+                setWorkbookUnitKind(undefined);
                 setView("workbook");
               }}
             />
@@ -134,14 +138,19 @@ function Shell() {
               key={`listening-tab-${prog.lang}`}
               prog={prog}
               onOpenDay={openDay}
-              onLanguages={() => prog.backToGate()}
+              onOpenWorkbook={(day, kind) => {
+                setWorkbookDay(day);
+                setWorkbookUnitKind(kind);
+                setView("workbook");
+              }}
             />
           )}
           {view === "workbook" && (
             <WorkbookView
-              key={`${prog.lang}-${workbookDay ?? prog.currentDay}`}
+              key={`${prog.lang}-${workbookDay ?? prog.currentDay}-${workbookUnitKind ?? "default"}`}
               prog={prog}
               initialDay={workbookDay}
+              initialUnitKind={workbookUnitKind}
             />
           )}
           {view === "map" && (
@@ -211,6 +220,7 @@ function Shell() {
           onOpenWorkbook={(d) => {
             setSessionDay(null);
             setWorkbookDay(d);
+            setWorkbookUnitKind(undefined);
             setView("workbook");
           }}
           onExamFail={() =>
