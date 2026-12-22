@@ -8,8 +8,6 @@ import { buildOfficialAnkiCsv, type FlashCard } from "../lib/flashcards";
 import { saveFile } from "../lib/save";
 import { getOdysseyProject } from "../data/odyssey";
 import { Icon } from "./Icons";
-import { ListeningDictationPanel } from "./ListeningDictationPanel";
-import { buildListeningSentences, isListeningEnabled } from "../lib/listening";
 import { wikiLabel } from "../lib/wiki";
 import { useToast } from "./Toasts";
 
@@ -236,18 +234,7 @@ export function GeneratorView({
             ))}
           </ul>
 
-          {isListeningEnabled(lesson.lang, lesson.day) && (
-            <div className="mt-4">
-              <ListeningDictationPanel
-                key={`gen-listen-${lesson.lang}-${lesson.day}`}
-                lang={lesson.lang}
-                day={lesson.day}
-                sentences={buildListeningSentences(lesson.dialogue, getDayPairs(lesson.day))}
-              />
-            </div>
-          )}
-
-          <h3 className="mt-4 font-mono text-[11px] font-bold uppercase">Conversação (5 turnos)</h3>
+          <h3 className="mt-4 font-mono text-[11px] font-bold uppercase">Conversação (5 turnos · no Caderno)</h3>
           <ol className="list-decimal pl-5 text-[13px]">
             {lesson.conversation.map((c, i) => (
               <li key={i}>
@@ -279,9 +266,9 @@ export function GeneratorView({
             </button>
             <button
               onClick={() => onOpenWorkbook(lesson.day)}
-              className="btn-press rounded-lg border-2 border-ink/30 bg-paper px-3.5 py-2 font-mono text-[11px] font-bold uppercase shadow-print-sm"
+              className="btn-press rounded-lg border-2 border-teal/60 bg-paper px-3.5 py-2 font-mono text-[11px] font-bold text-teal uppercase shadow-print-sm"
             >
-              Abrir Caderno (Ex. 1–5)
+              Abrir Caderno (Ex., Listening, Conversação & Copybook)
             </button>
             <button
               onClick={downloadCsv}

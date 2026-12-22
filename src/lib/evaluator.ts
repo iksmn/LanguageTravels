@@ -9,20 +9,27 @@ export interface EvalOutcome {
   interferenceWarning?: string;
 }
 
-/** Normaliza espaços, aspas tipográficas, sinais didáticos e pontuação final. */
+/** Normaliza espaços, aspas tipográficas, sinais didáticos (harakat/acento tônico) e pontuação final. */
 export function normalizeAnswer(raw: string, lang: LangCode): string {
   let s = raw
     .trim()
     .replace(/[‘’`´]/g, "'")
-    .replace(/[“”«»]/g, '"')
-    .replace(/\u0301/g, "") // remove acento tônico didático do russo
+    .replace(/[“”«»„「」]/g, '"')
+    .replace(/[\u0301\u064B-\u065F\u0670\u0640]/g, "") // acento tônico didático (RU) e harakat vocálicos opcionais (AR/FA)
+    .replace(/\u200c/g, " ") // ZWNJ persa tratado como espaço opcional
+    .replace(/[，、،]/g, ",")
+    .replace(/[；؛]/g, ";")
+    .replace(/：/g, ":")
     .replace(/\s+/g, " ")
     .replace(/\s+([?!.,;:])/g, "$1");
 
-  // Remove pontuação final simples para comparação justa
-  s = s.replace(/[.!?。！？]+$/g, "").replace(/^[¿¡]+/g, "").trim();
+  // Remove pontuação final simples (latina, CJK e árabe) para comparação justa
+  s = s.replace(/[.!?。！？؟]+$/g, "").replace(/^[¿¡]+/g, "").trim();
 
   if (lang === "zh" || lang === "ja") {
+    return s.replace(/\s+/g, "").toLowerCase();
+  }
+  if (lang === "fa") {
     return s.replace(/\s+/g, "").toLowerCase();
   }
   return s.toLowerCase();
@@ -237,6 +244,33 @@ export function evaluateEssayAnswer(
     points: 0,
     expected: `Mínimo de ${minWords} palavras.`,
     explanation: `Extensão insuficiente (${count}/${minWords}). Amplie sua produção escrita.`,
+    interferenceWarning: interference,
+  };
+}
+
+/** Avalia um turno aberto da Conversação Diária (5 turnos · até 10 min) no Caderno Interativo. */
+export function evaluateConversationTurn(
+  text: string,
+  lang: LangCode,
+  ruleExplanation: string,
+): EvalOutcome {
+  const trimmed = text.trim();
+  const interference = detectPtBrInterference(trimmed, lang);
+  const minLen = lang === "zh" || lang === "ja" ? 1 : 2;
+  if (trimmed.length >= minLen) {
+    return {
+      status: "open_ok",
+      points: 1,
+      expected: "Resposta pessoal coerente no idioma-alvo (+1).",
+      explanation: `Turno registrado no Caderno (+1). ${ruleExplanation}`,
+      interferenceWarning: interference,
+    };
+  }
+  return {
+    status: "wrong",
+    points: 0,
+    expected: "Resposta escrita no idioma estudado.",
+    explanation: "Turno em branco ou curto demais. Escreva sua resposta completa.",
     interferenceWarning: interference,
   };
 }

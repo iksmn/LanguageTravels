@@ -382,8 +382,8 @@ const DICTEES_BY_LANG: Record<string, Record<string, DicteeLine[]>> = {
   ar: DICTEES_AR,
 };
 
-export function dicteeLines(weekId: string, dayInWeek: number): DicteeLine[] {
-  const source = DICTEES_BY_LANG[_lang] ?? null;
+export function dicteeLines(weekId: string, dayInWeek: number, lang: LangCode = _lang): DicteeLine[] {
+  const source = DICTEES_BY_LANG[lang] ?? null;
   const all = source ? source[weekId] ?? [] : [];
   if (!all.length) return [];
   const count = dayInWeek <= 2 ? 1 : dayInWeek <= 4 ? 2 : all.length;
@@ -391,8 +391,8 @@ export function dicteeLines(weekId: string, dayInWeek: number): DicteeLine[] {
 }
 
 /** Escrita da direita para a esquerda? (árabe e farsi) */
-export function isRtl(): boolean {
-  return _lang === "ar" || _lang === "fa";
+export function isRtl(lang: LangCode = _lang): boolean {
+  return lang === "ar" || lang === "fa";
 }
 
 const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

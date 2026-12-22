@@ -38,10 +38,8 @@ import { wikiLabel } from "../lib/wiki";
 import { Icon, type IconName } from "./Icons";
 import { useToast } from "./Toasts";
 import { Avatar } from "./Avatar";
-import { CopyBook } from "./CopyBook";
 import { RealAtlasMap } from "./RealAtlasMap";
-import { ListeningDictationPanel } from "./ListeningDictationPanel";
-import { buildListeningSentences, isListeningEnabled } from "../lib/listening";
+import { buildUnitsForDay } from "./WorkbookView";
 import type { UseProgressReturn } from "../hooks/useProgress";
 
 const CONFETTI = ["#d7263d", "#e8930c", "#0e8f8b", "#2b6cb0", "#4a9c2f", "#8d4fa0", "#e4572e"];
@@ -1258,87 +1256,9 @@ export function SessionModal({
                 <DialogueScript week={week} />
               ) : null}
 
-              {/* Listening & Ditado ao Vivo (estilo Clozemaster) — novas aulas de DE, EN, IT e ES */}
-              {isListeningEnabled(activeLang(), day) && (
-                <ListeningDictationPanel
-                  key={`listen-${activeLang()}-${day}`}
-                  lang={activeLang()}
-                  day={day}
-                  sentences={buildListeningSentences(
-                    driveLesson
-                      ? driveLesson.dialogue
-                      : week.dialogue.map((d) => ({ speaker: d.who, target: d.fr, pt: d.pt })),
-                    pairs.map((p) => ({ id: p.id, target: p.target, pt: p.pt })),
-                  )}
-                />
-              )}
-
-              {/* Conversação Diária (5 perguntas · até 10 min) */}
-              <DailyConversationPanel day={day} prompts={conversationPrompts} prog={prog} />
-
-              {/* Chamada direta para Exercícios Oficiais no Caderno Interativo */}
-              {driveLesson && (
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-ink bg-navy p-4 text-paper shadow-print-sm">
-                  <div>
-                    <p className="font-mono text-[10px] font-bold tracking-[0.2em] text-mustard uppercase">
-                      Caderno de Exercícios Oficial ({driveLesson.units.length} blocos)
-                    </p>
-                    <p className="mt-1 text-[13px] text-paper/80">
-                      {driveLesson.units.map((u) => u.title).join(" · ")}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => onOpenWorkbook(day)}
-                    className="btn-press flex items-center gap-1.5 rounded-lg border-2 border-mustard bg-mustard px-4 py-2 font-mono text-[11px] font-bold text-ink uppercase shadow-print-sm"
-                  >
-                    <Icon name="pen" size={14} strokeWidth={2.2} />
-                    Resolver Ex. 1–{driveLesson.units.length}
-                  </button>
-                </div>
-              )}
-
-              {/* Quiz da etapa (Expansion, Connexion, Immersion) */}
-              {info.type === "expansion" && (
-                <GenQuiz
-                  key={`ex-${attempt}`}
-                  questions={genQs}
-                  kindLabel={`Expansion · Escuta (${speechLang()})`}
-                  color={bodyColor}
-                  listen
-                  onDone={(s) => handleDone(s, genQs.length)}
-                />
-              )}
-
-              {info.type === "connexion" && (
-                <GenQuiz
-                  key={`cn-${attempt}`}
-                  questions={genQs}
-                  kindLabel="Connexion · Desafio acumulado entre ilhas"
-                  color={bodyColor}
-                  listen={false}
-                  onDone={(s) => handleDone(s, genQs.length)}
-                />
-              )}
-
-              {info.type === "immersion" && (
-                <GenQuiz
-                  key={`im-${attempt}`}
-                  questions={genQs}
-                  kindLabel={
-                    info.isFinalExam
-                      ? `Avaliação Final do Ciclo · mínimo ${XP.examPassScore}/10`
-                      : `Immersion · Avaliação Temática da ${islandTag(info.island)}`
-                  }
-                  color={bodyColor}
-                  listen={false}
-                  onDone={(s) => handleDone(s, genQs.length)}
-                />
-              )}
-
               {/* Ficha cultural verificável */}
               {(info.type === "exploration" || info.type === "construction") && (
-                <div className="rounded-xl border-2 border-ink bg-navy p-4 text-paper shadow-print-sm">
+                <div className="rounded-xl border-2 border-bus/35 bg-navy p-4 text-ink shadow-print-sm">
                   <p className="flex items-center gap-2 font-mono text-[10px] font-bold tracking-[0.2em] text-mustard uppercase">
                     <Icon name="sparkle" size={13} strokeWidth={2.2} />
                     {uiStrings().didYouKnow} · {geo.city}
@@ -1349,32 +1269,77 @@ export function SessionModal({
                 </div>
               )}
 
-              {/* Caderno de transcrição manual */}
-              <CopyBook week={week} day={day} prog={prog} />
-
-              {/* Missão do Dia — Checklist interativo desmarcado por padrão */}
-              <MissionChecklistPanel day={day} items={missionItems} prog={prog} />
-
-              {/* Botão concluir para etapas sem quiz (Exploration, Construction, Interaction) */}
-              {!hasInteractiveQuiz && (
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-ink/10 pt-3">
-                  <button
-                    onClick={() => onOpenWorkbook(day)}
-                    className="btn-press flex items-center gap-1.5 rounded-lg border-2 border-ink bg-mustard/25 px-4 py-2.5 font-mono text-[11px] font-bold tracking-wide text-ink uppercase shadow-print-sm"
+              {/* Chamada unificada para o Caderno de Atividades (Ex. 1..N + Listening da Aula + Conversação Diária + Copybook) */}
+              {(() => {
+                const wbUnits = buildUnitsForDay(day, prog, lang);
+                const closedCnt = wbUnits.filter((u) =>
+                  Boolean(prog.progress.workbook.closedUnits[u.id]),
+                ).length;
+                return (
+                  <section
+                    data-testid="session-workbook-cta"
+                    className="rounded-xl border-2 border-mustard/60 bg-navy p-4 text-ink shadow-print-sm"
                   >
-                    <Icon name="pen" size={14} strokeWidth={2.2} />
-                    Resolver exercícios no Caderno Interativo
-                  </button>
-                  <button
-                    onClick={finishPlain}
-                    className="btn-press flex items-center gap-2 rounded-lg border-2 border-ink px-5 py-2.5 font-mono text-[11.5px] font-bold tracking-wide text-card uppercase shadow-print-sm"
-                    style={{ background: bodyColor }}
-                  >
-                    <Icon name="check" size={15} strokeWidth={2.6} />
-                    Concluir {meta.label} ({meta.xpHint.split(" · ")[0]})
-                  </button>
-                </div>
-              )}
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="min-w-0 flex-1">
+                        <p className="font-mono text-[10px] font-bold tracking-[0.2em] text-mustard uppercase">
+                          Caderno de Atividades da Aula ({closedCnt}/{wbUnits.length} concluídas)
+                        </p>
+                        <p className="mt-1 text-[13px] leading-relaxed text-ink-soft">
+                          Todas as práticas interativas desta aula estão reunidas no Caderno:{" "}
+                          <strong className="text-ink">
+                            {wbUnits.map((u) => u.title).join(" · ")}
+                          </strong>
+                          .
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => onOpenWorkbook(day)}
+                        className="btn-press flex shrink-0 items-center gap-1.5 rounded-lg border-2 border-mustard bg-mustard px-4 py-2 font-mono text-[11px] font-bold text-paper uppercase shadow-print-sm"
+                      >
+                        <Icon name="pen" size={14} strokeWidth={2.2} />
+                        Abrir Caderno ({wbUnits.length} atividades)
+                      </button>
+                    </div>
+                  </section>
+                );
+              })()}
+
+              {/* Roteiro da Missão do Dia (somente leitura — todas as entradas ficam no Caderno) */}
+              <section className="rounded-xl border-2 border-ink/20 bg-card p-4">
+                <p className="font-mono text-[10px] font-bold tracking-[0.2em] text-leaf uppercase">
+                  Roteiro de Estudo desta Aula
+                </p>
+                <ol className="mt-2.5 list-decimal space-y-1.5 pl-5 text-[13px] text-ink-soft">
+                  {missionItems.map((text, idx) => (
+                    <li key={idx} className="leading-snug text-ink">
+                      {text}
+                    </li>
+                  ))}
+                </ol>
+              </section>
+
+              {/* Rodapé da aula: abrir atividades no Caderno ou concluir leitura/estudo */}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-ink/10 pt-3">
+                <button
+                  type="button"
+                  onClick={() => onOpenWorkbook(day)}
+                  className="btn-press flex items-center gap-1.5 rounded-lg border-2 border-mustard/60 bg-mustard/20 px-4 py-2.5 font-mono text-[11px] font-bold tracking-wide text-mustard uppercase shadow-print-sm"
+                >
+                  <Icon name="pen" size={14} strokeWidth={2.2} />
+                  Resolver atividades no Caderno
+                </button>
+                <button
+                  type="button"
+                  onClick={finishPlain}
+                  className="btn-press flex items-center gap-2 rounded-lg border-2 border-ink px-5 py-2.5 font-mono text-[11.5px] font-bold tracking-wide text-paper uppercase shadow-print-sm"
+                  style={{ background: bodyColor }}
+                >
+                  <Icon name="check" size={15} strokeWidth={2.6} />
+                  Concluir estudo da aula ({meta.xpHint.split(" · ")[0]})
+                </button>
+              </div>
             </div>
           ) : (
             result && (

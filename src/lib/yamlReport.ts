@@ -9,7 +9,8 @@ function yamlEsc(value: string): string {
 /**
  * Gera o Boletim YAML oficial (`sync_caderno_interativo`) conforme a Seção 5 de
  * Language_Odyssey_Interactive_UI_Spec_LLM.md para sincronização transparente
- * entre o navegador (localStorage) e qualquer sessão/tutor LLM.
+ * entre o navegador (localStorage) e qualquer sessão/tutor LLM, incluindo
+ * unidades objetivas, Listening, Copybook, Produções Escritas e Conversação Diária.
  */
 export function buildSyncYamlReport(
   lang: LangCode,
@@ -23,6 +24,7 @@ export function buildSyncYamlReport(
   );
   const activeErrors = progress.workbook.errorQueue.filter((e) => !e.practicedInDay);
   const essays = Object.values(progress.workbook.essays);
+  const closedConversations = closedList.filter((u) => u.unitId.endsWith("_conversation"));
 
   const lines: string[] = [
     "sync_caderno_interativo:",
@@ -74,6 +76,18 @@ export function buildSyncYamlReport(
       lines.push(`    ${es.itemId}: |`);
       for (const l of es.text.split("\n")) {
         lines.push(`      ${l}`);
+      }
+    }
+  }
+
+  if (closedConversations.length === 0) {
+    lines.push("  conversacao_diaria: {}");
+  } else {
+    lines.push("  conversacao_diaria:");
+    for (const conv of closedConversations) {
+      lines.push(`    ${conv.unitId}:`);
+      for (const [itemId, ans] of Object.entries(conv.answers)) {
+        lines.push(`      ${itemId}: ${yamlEsc(ans)}`);
       }
     }
   }
