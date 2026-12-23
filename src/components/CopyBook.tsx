@@ -9,7 +9,7 @@ import { useToast } from "./Toasts";
 const XP_COPIE = 15;
 
 /** Idiomas em que exibimos uma linha de leitura (pinyin / romaji / transliteração). */
-const READING_LANGS = new Set(["zh", "ja", "fa", "ar"]);
+const READING_LANGS = new Set(["zh", "ja", "fa", "ar", "el"]);
 
 /** Faixa de acerto caractere a caractere: verde (certo), vermelho (errado), cinza (ainda vazio). */
 function DiffStrip({ target, value }: { target: string; value: string }) {

@@ -76,7 +76,7 @@ export interface WorkbookUnit {
   items: WorkbookItem[];
 }
 
-const NON_LATIN_LANGS = new Set<LangCode>(["zh", "ja", "ru", "fa", "ar"]);
+const NON_LATIN_LANGS = new Set<LangCode>(["zh", "ja", "ru", "fa", "ar", "el"]);
 
 function CopyDiffStrip({ target, value }: { target: string; value: string }) {
   const cleanTarget = stripDictationDiacritics(target);

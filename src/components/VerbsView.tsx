@@ -475,7 +475,7 @@ export function VerbsView({ prog }: { prog: UseProgressReturn }) {
           <div className="min-w-0">
             <p className="flex items-center gap-2 font-mono text-[10px] font-bold tracking-[0.24em] text-mustard uppercase">
               <Icon name="book" size={14} strokeWidth={2.2} />
-              {lang === "it" ? "Il Coniugatore" : lang === "de" ? "Der Konjugator" : lang === "es" ? "El Conjugador" : lang === "en" ? "The Conjugator" : "Le Conjugueur"}
+              {lang === "it" ? "Il Coniugatore" : lang === "de" ? "Der Konjugator" : lang === "es" ? "El Conjugador" : lang === "en" ? "The Conjugator" : lang === "el" ? "Ο Κλιτικός Πίνακας" : "Le Conjugueur"}
             </p>
             <h1 className="mt-2 font-display text-[26px] leading-[1.08] font-extrabold tracking-tight sm:text-3xl">
               {lang === "it" ? (
@@ -486,6 +486,8 @@ export function VerbsView({ prog }: { prog: UseProgressReturn }) {
                 <>Los {allVerbs.length} verbos <span className="text-mustard">esenciales</span></>
               ) : lang === "en" ? (
                 <>The {allVerbs.length} <span className="text-mustard">essential</span> verbs</>
+              ) : lang === "el" ? (
+                <>Τα {allVerbs.length} <span className="text-mustard">βασικά</span> ρήματα</>
               ) : (
                 <>Les {allVerbs.length} verbes <span className="text-mustard">essentiels</span></>
               )}

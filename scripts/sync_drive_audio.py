@@ -35,6 +35,7 @@ VOICE_BY_LANG = {
     "ja": "ja-JP-NanamiNeural",
     "fa": "fa-IR-DilaraNeural",
     "ar": "ar-SA-ZariyahNeural",
+    "el": "el-GR-AthinaNeural",
 }
 
 

@@ -129,6 +129,7 @@ const TEST_PHRASES: Record<string, string> = {
   ru: "Привет! Сегодня звёзды яркие.",
   fa: "سلام! امشب ستاره‌ها می‌درخشند.",
   ar: "مرحبًا! النجوم ساطعة الليلة.",
+  el: "Καλημέρα! Τα αστέρια λάμπουν απόψε.",
 };
 
 export function OfflineView({ prog }: { prog: UseProgressReturn }) {
@@ -174,6 +175,7 @@ export function OfflineView({ prog }: { prog: UseProgressReturn }) {
         ru: getPinnedVoice("ru-RU"),
         fa: getPinnedVoice("fa-IR"),
         ar: getPinnedVoice("ar-SA"),
+        el: getPinnedVoice("el-GR"),
       });
     });
     const t = window.setTimeout(() => {

@@ -18,6 +18,7 @@ import { WEEKS_JA, WEEK_VERBS_JA } from "../data/curriculum-ja";
 import { WEEKS_RU, WEEK_VERBS_RU } from "../data/curriculum-ru";
 import { WEEKS_FA, WEEK_VERBS_FA } from "../data/curriculum-fa";
 import { WEEKS_AR, WEEK_VERBS_AR } from "../data/curriculum-ar";
+import { WEEKS_EL, WEEK_VERBS_EL } from "../data/curriculum-el";
 import { VERB_LIST } from "../data/verbs";
 import { VERB_LIST_IT } from "../data/verbs-it";
 import { VERBS_DE } from "../data/verbs-de";
@@ -28,6 +29,7 @@ import { VERBS_JA } from "../data/verbs-ja";
 import { VERBS_RU } from "../data/verbs-ru";
 import { VERBS_FA } from "../data/verbs-fa";
 import { VERBS_AR } from "../data/verbs-ar";
+import { VERBS_EL } from "../data/verbs-el";
 import {
   DAYS_PER_ISLAND,
   ISLAND_BLUEPRINTS,
@@ -46,7 +48,7 @@ export interface LangMeta {
 }
 
 export const FC_LANGS: LangMeta[] = (
-  ["fr", "de", "en", "es", "it", "zh", "ru", "ja", "fa", "ar"] as LangCode[]
+  ["fr", "de", "en", "es", "it", "zh", "ru", "ja", "fa", "ar", "el"] as LangCode[]
 ).map((code) => {
   const p = ODYSSEY_PROJECTS[code];
   return {
@@ -74,6 +76,7 @@ const WEEKS_MAP: Record<string, Week[]> = {
   ru: WEEKS_RU,
   fa: WEEKS_FA,
   ar: WEEKS_AR,
+  el: WEEKS_EL,
 };
 const WEEKVERBS_MAP: Record<string, Record<string, string[]>> = {
   fr: WEEK_VERBS,
@@ -86,6 +89,7 @@ const WEEKVERBS_MAP: Record<string, Record<string, string[]>> = {
   ru: WEEK_VERBS_RU,
   fa: WEEK_VERBS_FA,
   ar: WEEK_VERBS_AR,
+  el: WEEK_VERBS_EL,
 };
 const VERBS_MAP: Record<string, { inf: string; pt: string; py?: string }[]> = {
   fr: VERB_LIST,
@@ -98,6 +102,7 @@ const VERBS_MAP: Record<string, { inf: string; pt: string; py?: string }[]> = {
   ru: VERBS_RU,
   fa: VERBS_FA,
   ar: VERBS_AR,
+  el: VERBS_EL,
 };
 
 export interface FlashCard {
@@ -288,7 +293,7 @@ export function buildOfficialAnkiCsv(cards: FlashCard[], filterLang: string): st
 export function buildAnkiExport(cards: FlashCard[]): string {
   const rows = cards.map((c) => {
     const meta = langMetaMap[c.lang];
-    const hasReading = Boolean(c.reading && ["zh", "ja", "fa", "ar"].includes(c.lang));
+    const hasReading = Boolean(c.reading && ["zh", "ja", "fa", "ar", "el"].includes(c.lang));
     const front = hasReading
       ? `${c.word}<br><span style="font-size:14px">${c.reading}</span>`
       : c.word;

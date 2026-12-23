@@ -73,6 +73,9 @@ import { CAST_FA, GROUP_QUOTE_FA } from "./cast-fa";
 import { WEEKS_AR, WEEK_VERBS_AR } from "./curriculum-ar";
 import { VERBS_AR, conjugateAR, withPronounAR, AR_PRONOUNS, AR_GROUP_LABEL, AR_GROUP_COLOR } from "./verbs-ar";
 import { CAST_AR, GROUP_QUOTE_AR } from "./cast-ar";
+import { WEEKS_EL, WEEK_VERBS_EL } from "./curriculum-el";
+import { VERBS_EL, conjugateEL, withPronounEL, EL_PRONOUNS, EL_GROUP_LABEL, EL_GROUP_COLOR } from "./verbs-el";
+import { CAST_EL, GROUP_QUOTE_EL } from "./cast-el";
 import { DICTEES_FR, type DicteeLine } from "./dictees-fr";
 import { DICTEES_IT } from "./dictees-it";
 import { DICTEES_DE } from "./dictees-de";
@@ -83,6 +86,7 @@ import { DICTEES_ZH } from "./dictees-zh";
 import { DICTEES_JA } from "./dictees-ja";
 import { DICTEES_FA } from "./dictees-fa";
 import { DICTEES_AR } from "./dictees-ar";
+import { DICTEES_EL } from "./dictees-el";
 
 export interface VerbShape {
   inf: string;
@@ -116,6 +120,7 @@ export function weeks(): Week[] {
     case "ru": return WEEKS_RU;
     case "fa": return WEEKS_FA;
     case "ar": return WEEKS_AR;
+    case "el": return WEEKS_EL;
     default: return WEEKS;
   }
 }
@@ -130,6 +135,7 @@ export function weekVerbs(): Record<string, string[]> {
     case "ru": return WEEK_VERBS_RU;
     case "fa": return WEEK_VERBS_FA;
     case "ar": return WEEK_VERBS_AR;
+    case "el": return WEEK_VERBS_EL;
     default: return WEEK_VERBS;
   }
 }
@@ -147,6 +153,7 @@ export function verbList(): VerbShape[] {
     case "ru": return VERBS_RU as VerbShape[];
     case "fa": return VERBS_FA as VerbShape[];
     case "ar": return VERBS_AR as VerbShape[];
+    case "el": return VERBS_EL as VerbShape[];
     default: return VERB_LIST as VerbShape[];
   }
 }
@@ -161,6 +168,7 @@ export function conjugateLang(inf: string): string[] | null {
     case "ru": return conjugateRU(inf);
     case "fa": return conjugateFA(inf);
     case "ar": return conjugateAR(inf);
+    case "el": return conjugateEL(inf);
     default: return conjugateFR(inf);
   }
 }
@@ -175,6 +183,7 @@ export function withPronounLang(person: number, form: string): string {
     case "ru": return withPronounRU(person, form);
     case "fa": return withPronounFA(person, form);
     case "ar": return withPronounAR(person, form);
+    case "el": return withPronounEL(person, form);
     default: return withPronounFR(person, form);
   }
 }
@@ -189,6 +198,7 @@ export function pronouns(): string[] {
     case "ru": return RU_PRONOUNS;
     case "fa": return FA_PRONOUNS;
     case "ar": return AR_PRONOUNS;
+    case "el": return EL_PRONOUNS;
     default: return PRONOUNS;
   }
 }
@@ -203,6 +213,7 @@ export function groupLabel(g: 1 | 2 | 3): string {
     case "ru": return RU_GROUP_LABEL[g];
     case "fa": return FA_GROUP_LABEL[g];
     case "ar": return AR_GROUP_LABEL[g];
+    case "el": return EL_GROUP_LABEL[g];
     default: return GROUP_LABEL[g];
   }
 }
@@ -217,6 +228,7 @@ export function groupColor(g: 1 | 2 | 3): string {
     case "ru": return RU_GROUP_COLOR[g];
     case "fa": return FA_GROUP_COLOR[g];
     case "ar": return AR_GROUP_COLOR[g];
+    case "el": return EL_GROUP_COLOR[g];
     default: return GROUP_COLOR[g];
   }
 }
@@ -244,6 +256,7 @@ export function conjugatorUrl(inf: string): string {
       const v = VERBS_FA.find((x) => x.inf === inf);
       return `https://en.wiktionary.org/wiki/${encodeURIComponent(v?.py ?? inf)}`;
     }
+    case "el": return `https://en.wiktionary.org/wiki/${encodeURIComponent(inf)}`;
     default: return reversoUrlFR(inf);
   }
 }
@@ -258,6 +271,7 @@ export function conjugatorSourceUrl(): string {
     case "ru": return "https://conjugator.reverso.net/index-russian-1-250.html";
     case "ar": return "https://conjugator.reverso.net/index-arabic-1-250.html";
     case "fa": return "https://en.wiktionary.org/wiki/Category:Persian_verbs";
+    case "el": return "https://en.wiktionary.org/wiki/Category:Greek_verbs";
     default: return VERB_SOURCE_URL;
   }
 }
@@ -275,6 +289,7 @@ export function speechLang(): string {
     case "ru": return "ru-RU";
     case "fa": return "fa-IR";
     case "ar": return "ar-SA";
+    case "el": return "el-GR";
     default: return "fr-FR";
   }
 }
@@ -293,6 +308,7 @@ export function langMeta(): { name: string; native: string; flag: string; greeti
     ru: { name: "Russo", native: "Русский", flag: "ru", greeting: "Привет!" },
     fa: { name: "Farsi", native: "فارسی", flag: "ir", greeting: "سلام!" },
     ar: { name: "Árabe", native: "العربية", flag: "sa", greeting: "مرحبًا!" },
+    el: { name: "Grego", native: "Ελληνικά", flag: "gr", greeting: "Γεια σας!" },
   };
   return map[_lang] ?? map.fr;
 }
@@ -320,6 +336,7 @@ export function castList(): Character[] {
     case "ru": return CAST_RU;
     case "fa": return CAST_FA;
     case "ar": return CAST_AR;
+    case "el": return CAST_EL;
     default: return CHARACTERS;
   }
 }
@@ -339,6 +356,7 @@ export function groupQuote(): { fr: string; pt: string } {
     case "ru": return GROUP_QUOTE_RU;
     case "fa": return GROUP_QUOTE_FA;
     case "ar": return GROUP_QUOTE_AR;
+    case "el": return GROUP_QUOTE_EL;
     default: return GROUP_QUOTE;
   }
 }
@@ -380,6 +398,7 @@ const DICTEES_BY_LANG: Record<string, Record<string, DicteeLine[]>> = {
   ja: DICTEES_JA,
   fa: DICTEES_FA,
   ar: DICTEES_AR,
+  el: DICTEES_EL,
 };
 
 export function dicteeLines(weekId: string, dayInWeek: number, lang: LangCode = _lang): DicteeLine[] {
@@ -450,6 +469,7 @@ const UI: Record<string, UiStrings> = {
   ru: { weekPrefix: "Неделя ", weekSuffix: "", grandeRevision: "Большое повторение", grandeRevisionShort: "Повторение", companions: "Попутчики", companionsTitle: "Попутчики", recit: "История", didYouKnow: "Знаете ли вы?", dayLabel: "День", daySuffix: "", cahierTitle: "Тетрадь для письма", cahierHint: "Перепишите каждое предложение от руки", linesWord: "строк(и)", accuracy: "точность", validate: "Проверить", copied: "Готово", placeholder: "Пишите здесь…", donePlaceholder: "Готово ✓", translation: "Перевод", hideTranslation: "Скрыть перевод", difficulty: "Сложность", toastPerfect: "Отличное письмо !" },
   fa: { weekPrefix: "هفته ", weekSuffix: "", grandeRevision: "مرور بزرگ", grandeRevisionShort: "مرور", companions: "همسفران", companionsTitle: "همسفران", recit: "روایت", didYouKnow: "آیا می‌دانستید؟", dayLabel: "روز", daySuffix: "", cahierTitle: "دفتر رونویسی", cahierHint: "هر جمله را با دست رونویسی کنید", linesWord: "خط", accuracy: "دقت", validate: "بررسی رونویسی", copied: "انجام شد", placeholder: "اینجا بنویسید…", donePlaceholder: "رونویسی تمام شد ✓", translation: "ترجمه", hideTranslation: "پنهان کردن ترجمه", difficulty: "سختی", toastPerfect: "رونویسی عالی !" },
   ar: { weekPrefix: "الأسبوع ", weekSuffix: "", grandeRevision: "المراجعة الكبرى", grandeRevisionShort: "المراجعة", companions: "الرفاق", companionsTitle: "رفاق الرحلة", recit: "الحكاية", didYouKnow: "هل تعلم؟", dayLabel: "اليوم", daySuffix: "", cahierTitle: "كراسة النسخ", cahierHint: "انسخ كل جملة بخط اليد", linesWord: "أسطر", accuracy: "الدقة", validate: "تحقق من النسخ", copied: "تم", placeholder: "اكتب هنا…", donePlaceholder: "اكتمل النسخ ✓", translation: "الترجمة", hideTranslation: "إخفاء الترجمة", difficulty: "الصعوبة", toastPerfect: "نسخ مثالي !" },
+  el: { weekPrefix: "Εβδομάδα ", weekSuffix: "", grandeRevision: "Η Μεγάλη Επανάληψη", grandeRevisionShort: "Μεγάλη επανάληψη", companions: "Συνταξιδιώτες", companionsTitle: "Οι συνταξιδιώτες", recit: "Η ιστορία", didYouKnow: "Το ήξερες;", dayLabel: "Ημέρα", daySuffix: "", cahierTitle: "Τετράδιο αντιγραφής", cahierHint: "Αντέγραψε κάθε πρόταση με το χέρι", linesWord: "γραμμή(ές)", accuracy: "ακρίβεια", validate: "Έλεγχος αντιγραφής", copied: "Αντιγράφηκε", placeholder: "Γράψε εδώ…", donePlaceholder: "Αντιγραφή ολοκληρώθηκε ✓", translation: "Μετάφραση", hideTranslation: "Απόκρυψη μετάφρασης", difficulty: "Δυσκολία", toastPerfect: "Τέλεια αντιγραφή!" },
 };
 
 export function uiStrings(): UiStrings {
@@ -470,6 +490,7 @@ export function islandTag(n: number): string {
     case "ja": return `第${num}島`;
     case "fa": return `جزیره ${num}`;
     case "ar": return `الجزيرة ${num}`;
+    case "el": return `Νησί ${num}`;
     default: return `Ilha ${num}`;
   }
 }

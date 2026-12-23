@@ -1,0 +1,181 @@
+import type { Character } from "./cast";
+
+/**
+ * Elenco canônico 31+ de Ελληνική Οδύσσεια — A Odisseia Grega.
+ * Todos os personagens têm estritamente mais de 30 anos.
+ */
+export const GROUP_QUOTE_EL = {
+  fr: "Η γλώσσα είναι ένα ταξίδι στο Αιγαίο και οι φίλοι φωτίζουν τον δρόμο.",
+  pt: "O idioma é uma viagem pelo Egeu, e os amigos iluminam o caminho.",
+};
+
+export const CAST_EL: Character[] = [
+  {
+    id: "thomas",
+    name: "Νίκος Παπαδόπουλος",
+    age: 42,
+    profFr: "Μηχανολόγος μηχανικός · Mikhanológos mikhanikós",
+    profPt: "Engenheiro mecânico",
+    city: "Θεσσαλονίκη · Tessalônica",
+    lat: 40.6401,
+    lon: 22.9444,
+    traits: [
+      { fr: "Αξιόπιστος", pt: "Confiável" },
+      { fr: "Μεθοδικός", pt: "Metódico" },
+      { fr: "Περίεργος", pt: "Curioso" },
+    ],
+    interests: [
+      { fr: "Ναυπηγική μηχανική", pt: "Engenharia naval" },
+      { fr: "Θερμαϊκός κόλπος", pt: "Golfo Termaico" },
+      { fr: "Ιστορία της επιστήμης", pt: "História da ciência" },
+    ],
+    complices: ["Γιώργος", "Κώστας"],
+    weeks: [3, 4, 10, 12],
+    color: "#2b6cb0",
+    quote: {
+      fr: "Με υπομονή και μέθοδο μαθαίνεις κάθε γλώσσα.",
+      pt: "Com paciência e método você aprende qualquer idioma.",
+    },
+    avatar: { skin: "#f0c9a8", hair: "#3d2f24", hairStyle: "short", shirt: "#2b6cb0", accessory: "glasses" },
+  },
+  {
+    id: "julien",
+    name: "Γιώργος Κωνσταντίνου",
+    age: 36,
+    profFr: "Μηχανικός λογισμικού · Mikhanikós logismikoú",
+    profPt: "Engenheiro de software",
+    city: "Αθήνα · Atenas",
+    lat: 37.9715,
+    lon: 23.7267,
+    traits: [
+      { fr: "Πρακτικός", pt: "Prático" },
+      { fr: "Φιλικός", pt: "Amigável" },
+      { fr: "Προσεκτικός", pt: "Atento" },
+    ],
+    interests: [
+      { fr: "Κατανεμημένα συστήματα", pt: "Sistemas distribuídos" },
+      { fr: "Πλάκα και Ακρόπολη", pt: "Plaka e Acrópole" },
+      { fr: "Ποδόσφαιρο", pt: "Futebol" },
+    ],
+    complices: ["Σοφία", "Κώστας"],
+    weeks: [1, 2, 5, 11, 12],
+    color: "#e4572e",
+    quote: {
+      fr: "Στην Πλάκα πάντα υπάρχει χρόνος για έναν καλό καφέ και συζήτηση.",
+      pt: "Em Plaka sempre há tempo para um bom café e uma conversa.",
+    },
+    avatar: { skin: "#ecc09b", hair: "#261c16", hairStyle: "short", shirt: "#e4572e", accessory: "beanie" },
+  },
+  {
+    id: "marc",
+    name: "Κώστας Δημητρίου",
+    age: 39,
+    profFr: "Οικονομολόγος · Oikonomológos",
+    profPt: "Economista",
+    city: "Λευκωσία · Nicósia, Chipre",
+    lat: 35.1856,
+    lon: 33.3823,
+    traits: [
+      { fr: "Ανοιχτός", pt: "Aberto" },
+      { fr: "Γενναιόδωρος", pt: "Generoso" },
+      { fr: "Αφηγητής", pt: "Contador de histórias" },
+    ],
+    interests: [
+      { fr: "Οικονομία της Μεσογείου", pt: "Economia do Mediterrâneo" },
+      { fr: "Πολιτισμός της Κύπρου", pt: "Cultura do Chipre" },
+      { fr: "Σκάκι και ποδόσφαιρο", pt: "Xadrez e futebol" },
+    ],
+    complices: ["Γιώργος", "Μαρία"],
+    weeks: [1, 2, 6, 7, 9, 15],
+    color: "#e8930c",
+    quote: {
+      fr: "Από τη Λευκωσία ως την Αθήνα, η γλώσσα μας ενώνει.",
+      pt: "De Nicósia a Atenas, a língua nos une.",
+    },
+    avatar: { skin: "#e6b892", hair: "#362519", hairStyle: "short", shirt: "#e8930c", accessory: "mustache" },
+  },
+  {
+    id: "lea",
+    name: "Ελένη Γεωργίου",
+    age: 33,
+    profFr: "Αστροφυσικός · Astrofysikós",
+    profPt: "Astrofísica",
+    city: "Ηράκλειο · Heraclião, Creta",
+    lat: 35.3387,
+    lon: 25.1442,
+    traits: [
+      { fr: "Ευφυής", pt: "Brilhante" },
+      { fr: "Αποφασιστική", pt: "Determinada" },
+      { fr: "Εξερευνήτρια", pt: "Exploradora" },
+    ],
+    interests: [
+      { fr: "Αστεροσκοπείο Σκίνακα", pt: "Observatório de Skinakas" },
+      { fr: "Αστρονομία του Αιγαίου", pt: "Astronomia no Egeu" },
+      { fr: "Επιστημονική εκλαΐκευση", pt: "Divulgação científica" },
+    ],
+    complices: ["Νίκος", "Σοφία"],
+    weeks: [3, 4, 10, 13],
+    color: "#8d4fa0",
+    quote: {
+      fr: "Κάτω από τον ουρανό της Κρήτης τα αστέρια φαίνονται πιο κοντά.",
+      pt: "Sob o céu de Creta, as estrelas parecem mais próximas.",
+    },
+    avatar: { skin: "#f2cfb4", hair: "#241914", hairStyle: "bun", shirt: "#8d4fa0" },
+  },
+  {
+    id: "camille",
+    name: "Σοφία Βασιλείου",
+    age: 34,
+    profFr: "Ιστορικός · Istorikós",
+    profPt: "Historiadora",
+    city: "Αθήνα · Atenas",
+    lat: 37.9838,
+    lon: 23.7275,
+    traits: [
+      { fr: "Μορφωμένη", pt: "Erudita" },
+      { fr: "Ανεξάρτητη", pt: "Independente" },
+      { fr: "Παρατηρητική", pt: "Observadora" },
+    ],
+    interests: [
+      { fr: "Αρχαία και σύγχρονη Ελλάδα", pt: "Grécia antiga e moderna" },
+      { fr: "Δελφοί και αρχιτεκτονική", pt: "Delfos e arquitetura" },
+      { fr: "Ελληνική λογοτεχνία", pt: "Literatura grega" },
+    ],
+    complices: ["Γιώργος", "Ελένη"],
+    weeks: [1, 2, 5, 8, 14],
+    color: "#0e8f8b",
+    quote: {
+      fr: "Κάθε πέτρα στην Αθήνα διηγείται ένα κεφάλαιο της ιστορίας.",
+      pt: "Cada pedra em Atenas conta um capítulo da história.",
+    },
+    avatar: { skin: "#f0c9ad", hair: "#5c331c", hairStyle: "long", shirt: "#0e8f8b", accessory: "beret" },
+  },
+  {
+    id: "sophie",
+    name: "Μαρία Αντωνίου",
+    age: 35,
+    profFr: "Συγγραφέας και δημοσιογράφος · Syngraféas",
+    profPt: "Escritora e jornalista",
+    city: "Ρόδος · Rodes",
+    lat: 36.4349,
+    lon: 28.2176,
+    traits: [
+      { fr: "Επικοινωνιακή", pt: "Comunicativa" },
+      { fr: "Θαρραλέα", pt: "Corajosa" },
+      { fr: "Περίεργη", pt: "Curiosa" },
+    ],
+    interests: [
+      { fr: "Νησιά του Αιγαίου", pt: "Ilhas do Egeu" },
+      { fr: "Ταξιδιωτικά χρονικά", pt: "Crônicas de viagem" },
+      { fr: "Μεσόγειος και πολιτισμός", pt: "Mediterrâneo e cultura" },
+    ],
+    complices: ["Κώστας", "Ελένη"],
+    weeks: [6, 8, 14, 15],
+    color: "#4a9c2f",
+    quote: {
+      fr: "Κάθε νησί έχει τη δική του φωνή και τη δική του ιστορία.",
+      pt: "Cada ilha tem a sua própria voz e a sua própria história.",
+    },
+    avatar: { skin: "#e8bc96", hair: "#1e1612", hairStyle: "bob", shirt: "#4a9c2f" },
+  },
+];

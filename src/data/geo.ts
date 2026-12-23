@@ -38,6 +38,7 @@ export const LINGUISTIC_SPACE_VIEW: Record<LangCode, LinguisticSpaceView> = {
   ja: { centerLat: 36.2, centerLon: 137.5, zoom: 5, label: "Arquipélago Japonês" },
   fa: { centerLat: 34.0, centerLon: 56.5, zoom: 5, label: "Irã & Espaço Persófono" },
   ar: { centerLat: 31.8, centerLon: 15.0, zoom: 4, label: "Mundo Árabe (Mediterrâneo–Oriente)" },
+  el: { centerLat: 38.2, centerLon: 24.8, zoom: 5, label: "Grécia, Egeu & Chipre" },
 };
 
 type RawSpot = [
@@ -245,6 +246,23 @@ export const GEO_BY_LANG: Record<LangCode, IslandGeoSpot[]> = {
     ["البتراء الطريق السياحي", "71810", "وادي موسى", "البتراء · Petra", "محافظة معان", "Jordânia", 30.3285, 35.4444, "Siq & Al-Khazneh", "Petra"],
     ["كورنيش النيل", "85951", "الأقصر", "الأقصر · Luxor", "محافظة الأقصر", "Egito", 25.6995, 32.639, "Templo de Luxor & Karnak", "Luxor"],
     ["شارع الكورنيش", "10000", "الرباط", "الرباط · Rabat", "الرباط-سلا-القنيطرة", "Marrocos", 34.0209, -6.8416, "Kasbah dos Oudaias", "Rabat"],
+  ]),
+  el: hydrate("el", [
+    ["Οδός Αδριανού, 42", "105 56", "Πλάκα · Plaka", "Αθήνα · Atenas", "Αττική", "Grécia", 37.9749, 23.7279, "Acrópole & Plaka", "Acropolis_of_Athens"],
+    ["Λόφος Νυμφών", "118 10", "Θησείο · Thissio", "Αθήνα · Atenas", "Αττική", "Grécia", 37.9733, 23.7183, "Observatório Nacional de Atenas", "National_Observatory_of_Athens"],
+    ["Οδός Βασιλέων Παύλου & Φρειδερίκης", "330 54", "Δελφοί", "Δελφοί · Delfos", "Στερεά Ελλάδα", "Grécia", 38.4824, 22.501, "Santuário de Apolo em Delfos", "Delphi"],
+    ["Λεωφόρος Νίκης", "546 21", "Παραλία · Orla", "Θεσσαλονίκη · Tessalônica", "Κεντρική Μακεδονία", "Grécia", 40.6264, 22.9484, "Torre Branca & Golfo Termaico", "White_Tower_of_Thessaloniki"],
+    ["Οδός Τρικάλων", "422 00", "Καλαμπάκα", "Μετέωρα · Meteora", "Θεσσαλία", "Grécia", 39.7217, 21.6306, "Mosteiros de Meteora", "Meteora"],
+    ["Πλατεία Γεωργίου Α'", "262 21", "Κέντρο", "Πάτρα · Patras", "Δυτική Ελλάδα", "Grécia", 38.2466, 21.7346, "Praça Georgiou & Ponte Rio–Antirrio", "Patras"],
+    ["Πλατεία Συντάγματος", "211 00", "Παλιά Πόλη", "Ναύπλιο · Nafplio", "Πελοπόννησος", "Grécia", 37.566, 22.7964, "Fortaleza de Palamidi & Centro Histórico", "Nafplio"],
+    ["Οδός Πραξιτέλη Κονδύλη", "270 65", "Αρχαία Ολυμπία", "Ολυμπία · Olímpia", "Δυτική Ελλάδα", "Grécia", 37.6384, 21.63, "Sítio Arqueológico de Olímpia", "Olympia,_Greece"],
+    ["Οδός 25ης Αυγούστου", "712 02", "Παλιό Λιμάνι", "Ηράκλειο · Heraclião", "Κρήτη · Creta", "Grécia", 35.3404, 25.1342, "Porto Veneziano & Cnossos", "Heraklion"],
+    ["Ακτή Τομπάζη", "731 32", "Παλιό Λιμάνι", "Χανιά · Chania", "Κρήτη · Creta", "Grécia", 35.5178, 24.0182, "Farol Veneziano de Chania", "Chania"],
+    ["Οδός Νικολάου Νομικού", "847 00", "Φηρά · Fira", "Σαντορίνη · Santorini", "Νότιο Αιγαίο", "Grécia", 36.4166, 25.4324, "Caldeira de Santorini & Oia", "Santorini"],
+    ["Οδός Ιπποτών", "851 00", "Μεσαιωνική Πόλη", "Ρόδος · Rodes", "Νότιο Αιγαίο", "Grécia", 36.445, 28.2255, "Rua dos Cavaleiros & Cidade Medieval", "Rhodes_(city)"],
+    ["Λιστόν · Σπιανάδα", "491 00", "Παλιά Πόλη", "Κέρκυρα · Corfu", "Ιόνια Νησιά", "Grécia", 39.6238, 19.9232, "Liston & Praça Spianada", "Corfu_(city)"],
+    ["Οδός Αβέρωφ", "452 21", "Κάστρο", "Ιωάννινα · Ioannina", "Ήπειρος · Épiro", "Grécia", 39.6716, 20.8615, "Castelo de Ioannina & Lago Pamvotida", "Ioannina"],
+    ["Οδός Λήδρας · Ledra St", "1011", "Παλιά Λευκωσία", "Λευκωσία · Nicósia", "Επαρχία Λευκωσίας", "Chipre", 35.1725, 33.3612, "Rua Ledra & Muralhas Venezianas", "Nicosia"],
   ]),
 };
 

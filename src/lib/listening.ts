@@ -17,6 +17,7 @@ export const ALL_LISTENING_LANGS: readonly LangCode[] = [
   "ja",
   "fa",
   "ar",
+  "el",
 ];
 
 export function isListeningEnabled(_lang: LangCode, day: number): boolean {
@@ -81,11 +82,12 @@ export function normalizeDictationChar(ch: string): string {
   if (lower === "：") return ":";
   if (lower === "；" || lower === "؛") return ";";
   if (lower === "ё") return "е";
+  if (lower === "ς") return "σ";
   if (lower === "\u00a0" || lower === "\t" || lower === "\u200c" || lower === "\u3000") return " ";
   return lower;
 }
 
-const TRAILING_PUNCT_RE = /^[.!?…"''。！？؟»」)”]+$/;
+const TRAILING_PUNCT_RE = /^[.!?…;"''。！？؟»」)”]+$/;
 const MASK_PRESERVE_RE = /[^\s.,!?;:'"’\-—()¿¡。！？、，،؟«»„“”「」]/g;
 
 /**

@@ -3,6 +3,18 @@
 import type { LangCode } from "./curriculum";
 
 export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> = {
+  "Acropolis_of_Athens": {
+    "ar": "https://ar.wikipedia.org/wiki/%D8%A3%D9%83%D8%B1%D9%88%D8%A8%D9%88%D9%84%D9%8A%D8%B3_%D8%A3%D8%AB%D9%8A%D9%86%D8%A7",
+    "de": "https://de.wikipedia.org/wiki/Akropolis_(Athen)",
+    "el": "https://el.wikipedia.org/wiki/%CE%91%CE%BA%CF%81%CF%8C%CF%80%CE%BF%CE%BB%CE%B7_%CE%91%CE%B8%CE%B7%CE%BD%CF%8E%CE%BD",
+    "es": "https://es.wikipedia.org/wiki/Acr%C3%B3polis_de_Atenas",
+    "fa": "https://fa.wikipedia.org/wiki/%D8%A2%DA%A9%D8%B1%D9%88%D9%BE%D9%88%D9%84%DB%8C%D8%B3",
+    "fr": "https://fr.wikipedia.org/wiki/Acropole_d'Ath%C3%A8nes",
+    "it": "https://it.wikipedia.org/wiki/Acropoli_di_Atene",
+    "ja": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%86%E3%83%8A%E3%82%A4%E3%81%AE%E3%82%A2%E3%82%AF%E3%83%AD%E3%83%9D%E3%83%AA%E3%82%B9",
+    "ru": "https://ru.wikipedia.org/wiki/%D0%90%D1%84%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%90%D0%BA%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C",
+    "zh": "https://zh.wikipedia.org/wiki/%E9%9B%85%E5%85%B8%E8%A1%9B%E5%9F%8E"
+  },
   "Al-Mu%27izz_Street": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%B4%D8%A7%D8%B1%D8%B9_%D8%A7%D9%84%D9%85%D8%B9%D8%B2_%D9%84%D8%AF%D9%8A%D9%86_%D8%A7%D9%84%D9%84%D9%87_%D8%A7%D9%84%D9%81%D8%A7%D8%B7%D9%85%D9%8A",
     "de": "https://de.wikipedia.org/wiki/Al-Muizz-Stra%C3%9Fe",
@@ -13,6 +25,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Albaic%C3%ADn": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D8%B2%D9%8A%D9%86",
     "de": "https://de.wikipedia.org/wiki/Albaic%C3%ADn",
+    "el": "https://el.wikipedia.org/wiki/%CE%91%CE%BB%CE%BC%CF%80%CE%B1%CF%8A%CF%83%CE%AF%CE%BD",
     "es": "https://es.wikipedia.org/wiki/Albaic%C3%ADn",
     "fa": "https://fa.wikipedia.org/wiki/%D8%A7%D9%84%D8%A8%D8%A7%DB%8C%D8%AB%DB%8C%D9%86",
     "fr": "https://fr.wikipedia.org/wiki/Albaic%C3%ADn_de_Grenade",
@@ -24,6 +37,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Alexandria": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9",
     "de": "https://de.wikipedia.org/wiki/Alexandria",
+    "el": "https://el.wikipedia.org/wiki/%CE%91%CE%BB%CE%B5%CE%BE%CE%AC%CE%BD%CE%B4%CF%81%CE%B5%CE%B9%CE%B1",
     "es": "https://es.wikipedia.org/wiki/Alejandr%C3%ADa",
     "fa": "https://fa.wikipedia.org/wiki/%D8%A7%D8%B3%DA%A9%D9%86%D8%AF%D8%B1%DB%8C%D9%87",
     "fr": "https://fr.wikipedia.org/wiki/Alexandrie",
@@ -35,6 +49,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Almaty": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A3%D9%84%D9%85%D8%A7%D8%AA%D9%8A",
     "de": "https://de.wikipedia.org/wiki/Almaty",
+    "el": "https://el.wikipedia.org/wiki/%CE%91%CE%BB%CE%BC%CE%AC%CF%84%CE%B9",
     "es": "https://es.wikipedia.org/wiki/Almaty",
     "fa": "https://fa.wikipedia.org/wiki/%D8%A2%D9%84%D9%85%D8%A7%D8%AA%DB%8C",
     "fr": "https://fr.wikipedia.org/wiki/Almaty",
@@ -46,6 +61,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Amman": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%B9%D9%85%D8%A7%D9%86_(%D9%85%D8%AF%D9%8A%D9%86%D8%A9)",
     "de": "https://de.wikipedia.org/wiki/Amman",
+    "el": "https://el.wikipedia.org/wiki/%CE%91%CE%BC%CE%BC%CE%AC%CE%BD",
     "es": "https://es.wikipedia.org/wiki/Am%C3%A1n",
     "fa": "https://fa.wikipedia.org/wiki/%D8%A7%D9%85%D8%A7%D9%86",
     "fr": "https://fr.wikipedia.org/wiki/Amman",
@@ -68,6 +84,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Astana": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A2%D8%B3%D8%AA%D8%A7%D9%86%D8%A7",
     "de": "https://de.wikipedia.org/wiki/Astana",
+    "el": "https://el.wikipedia.org/wiki/%CE%91%CF%83%CF%84%CE%B1%CE%BD%CE%AC",
     "es": "https://es.wikipedia.org/wiki/Astan%C3%A1",
     "fa": "https://fa.wikipedia.org/wiki/%D8%A2%D8%B3%D8%AA%D8%A7%D9%86%D9%87_(%D9%82%D8%B2%D8%A7%D9%82%D8%B3%D8%AA%D8%A7%D9%86)",
     "fr": "https://fr.wikipedia.org/wiki/Astana",
@@ -79,6 +96,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Azadi_Tower": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A8%D8%B1%D8%AC_%D8%A2%D8%B2%D8%A7%D8%AF%D9%8A",
     "de": "https://de.wikipedia.org/wiki/Freiheitsturm_(Teheran)",
+    "el": "https://el.wikipedia.org/wiki/%CE%A0%CF%8D%CF%81%CE%B3%CE%BF%CF%82_%CE%91%CE%B6%CE%B1%CE%BD%CF%84%CE%AF",
     "es": "https://es.wikipedia.org/wiki/Torre_Azadi",
     "fa": "https://fa.wikipedia.org/wiki/%D8%A8%D8%B1%D8%AC_%D8%A2%D8%B2%D8%A7%D8%AF%DB%8C",
     "fr": "https://fr.wikipedia.org/wiki/Tour_Azadi",
@@ -90,6 +108,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Bari": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B1%D9%8A",
     "de": "https://de.wikipedia.org/wiki/Bari",
+    "el": "https://el.wikipedia.org/wiki/%CE%9C%CF%80%CE%AC%CF%81%CE%B9",
     "es": "https://es.wikipedia.org/wiki/Bari",
     "fa": "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B1%DB%8C_(%D8%A7%DB%8C%D8%AA%D8%A7%D9%84%DB%8C%D8%A7)",
     "fr": "https://fr.wikipedia.org/wiki/Bari",
@@ -102,6 +121,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Basel": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B2%D9%84",
     "de": "https://de.wikipedia.org/wiki/Basel",
+    "el": "https://el.wikipedia.org/wiki/%CE%92%CE%B1%CF%83%CE%B9%CE%BB%CE%B5%CE%AF%CE%B1_(%CE%95%CE%BB%CE%B2%CE%B5%CF%84%CE%AF%CE%B1)",
     "es": "https://es.wikipedia.org/wiki/Basilea",
     "fa": "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B2%D9%84",
     "fr": "https://fr.wikipedia.org/wiki/B%C3%A2le",
@@ -119,6 +139,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Beirut": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A8%D9%8A%D8%B1%D9%88%D8%AA",
     "de": "https://de.wikipedia.org/wiki/Beirut",
+    "el": "https://el.wikipedia.org/wiki/%CE%92%CE%B7%CF%81%CF%85%CF%84%CF%8C%CF%82",
     "es": "https://es.wikipedia.org/wiki/Beirut",
     "fa": "https://fa.wikipedia.org/wiki/%D8%A8%DB%8C%D8%B1%D9%88%D8%AA",
     "fr": "https://fr.wikipedia.org/wiki/Beyrouth",
@@ -130,6 +151,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Belfast": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A8%D9%84%D9%81%D8%A7%D8%B3%D8%AA",
     "de": "https://de.wikipedia.org/wiki/Belfast",
+    "el": "https://el.wikipedia.org/wiki/%CE%9C%CF%80%CE%AD%CE%BB%CF%86%CE%B1%CF%83%CF%84",
     "es": "https://es.wikipedia.org/wiki/Belfast",
     "fa": "https://fa.wikipedia.org/wiki/%D8%A8%D9%84%D9%81%D8%A7%D8%B3%D8%AA",
     "fr": "https://fr.wikipedia.org/wiki/Belfast",
@@ -141,6 +163,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Berlin": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A8%D8%B1%D9%84%D9%8A%D9%86",
     "de": "https://de.wikipedia.org/wiki/Berlin",
+    "el": "https://el.wikipedia.org/wiki/%CE%92%CE%B5%CF%81%CE%BF%CE%BB%CE%AF%CE%BD%CE%BF",
     "es": "https://es.wikipedia.org/wiki/Berl%C3%ADn",
     "fa": "https://fa.wikipedia.org/wiki/%D8%A8%D8%B1%D9%84%DB%8C%D9%86",
     "fr": "https://fr.wikipedia.org/wiki/Berlin",
@@ -152,6 +175,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Berlin_State_Library": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%85%D9%83%D8%AA%D8%A8%D8%A9_%D8%A8%D8%B1%D9%84%D9%8A%D9%86_%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D9%8A%D8%A9",
     "de": "https://de.wikipedia.org/wiki/Staatsbibliothek_zu_Berlin",
+    "el": "https://el.wikipedia.org/wiki/%CE%9A%CF%81%CE%B1%CF%84%CE%B9%CE%BA%CE%AE_%CE%92%CE%B9%CE%B2%CE%BB%CE%B9%CE%BF%CE%B8%CE%AE%CE%BA%CE%B7_%CF%84%CE%BF%CF%85_%CE%92%CE%B5%CF%81%CE%BF%CE%BB%CE%AF%CE%BD%CE%BF%CF%85",
     "es": "https://es.wikipedia.org/wiki/Biblioteca_Estatal_de_Berl%C3%ADn",
     "fa": "https://fa.wikipedia.org/wiki/%DA%A9%D8%AA%D8%A7%D8%A8%D8%AE%D8%A7%D9%86%D9%87_%D8%AF%D9%88%D9%84%D8%AA%DB%8C_%D8%A8%D8%B1%D9%84%DB%8C%D9%86",
     "fr": "https://fr.wikipedia.org/wiki/Biblioth%C3%A8que_d'%C3%89tat_de_Berlin",
@@ -163,6 +187,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Bern": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A8%D8%B1%D9%86",
     "de": "https://de.wikipedia.org/wiki/Bern",
+    "el": "https://el.wikipedia.org/wiki/%CE%92%CE%AD%CF%81%CE%BD%CE%B7",
     "es": "https://es.wikipedia.org/wiki/Berna",
     "fa": "https://fa.wikipedia.org/wiki/%D8%A8%D8%B1%D9%86_(%D8%B3%D9%88%D8%A6%DB%8C%D8%B3)",
     "fr": "https://fr.wikipedia.org/wiki/Berne",
@@ -174,6 +199,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Biblioth%C3%A8que_Sainte-Genevi%C3%A8ve": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%85%D9%83%D8%AA%D8%A8%D8%A9_%D8%B3%D8%A7%D9%86%D8%AA_%D8%AC%D8%A7%D9%86%D9%81%D9%8A%D9%81",
     "de": "https://de.wikipedia.org/wiki/Bibliothek_Sainte-Genevi%C3%A8ve",
+    "el": "https://el.wikipedia.org/wiki/%CE%92%CE%B9%CE%B2%CE%BB%CE%B9%CE%BF%CE%B8%CE%AE%CE%BA%CE%B7_%CE%A3%CE%B1%CE%B9%CE%BD%CF%84-%CE%96%CE%B5%CE%BD%CE%B5%CE%B2%CE%B9%CE%AD%CE%B2",
     "es": "https://es.wikipedia.org/wiki/Biblioteca_de_Santa_Genoveva",
     "fr": "https://fr.wikipedia.org/wiki/Biblioth%C3%A8que_Sainte-Genevi%C3%A8ve",
     "it": "https://it.wikipedia.org/wiki/Biblioteca_Sainte-Genevi%C3%A8ve",
@@ -183,6 +209,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Bishkek": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A8%D9%8A%D8%B4%D9%83%D9%83",
     "de": "https://de.wikipedia.org/wiki/Bischkek",
+    "el": "https://el.wikipedia.org/wiki/%CE%9C%CF%80%CE%B9%CF%83%CE%BA%CE%AD%CE%BA",
     "es": "https://es.wikipedia.org/wiki/Biskek",
     "fa": "https://fa.wikipedia.org/wiki/%D8%A8%DB%8C%D8%B4%DA%A9%DA%A9",
     "fr": "https://fr.wikipedia.org/wiki/Bichkek",
@@ -205,6 +232,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Bologna": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A8%D9%88%D9%84%D9%88%D9%86%D9%8A%D8%A7_(%D8%A5%D9%8A%D8%B7%D8%A7%D9%84%D9%8A%D8%A7)",
     "de": "https://de.wikipedia.org/wiki/Bologna",
+    "el": "https://el.wikipedia.org/wiki/%CE%9C%CF%80%CE%BF%CE%BB%CF%8C%CE%BD%CE%B9%CE%B1",
     "es": "https://es.wikipedia.org/wiki/Bolonia",
     "fa": "https://fa.wikipedia.org/wiki/%D8%A8%D9%88%D9%84%D9%88%D9%86%DB%8C%D8%A7",
     "fr": "https://fr.wikipedia.org/wiki/Bologne",
@@ -222,6 +250,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Brest,_Belarus": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A8%D8%B1%D8%B3%D8%AA_(%D8%A8%D9%8A%D9%84%D8%A7%D8%B1%D9%88%D8%B3)",
     "de": "https://de.wikipedia.org/wiki/Brest_(Belarus)",
+    "el": "https://el.wikipedia.org/wiki/%CE%9C%CF%80%CF%81%CE%B5%CF%83%CF%84_(%CE%9B%CE%B5%CF%85%CE%BA%CE%BF%CF%81%CF%89%CF%83%CE%AF%CE%B1)",
     "es": "https://es.wikipedia.org/wiki/Brest_(Bielorrusia)",
     "fa": "https://fa.wikipedia.org/wiki/%D8%A8%D8%B1%D8%B3%D8%AA_(%D8%A8%D9%84%D8%A7%D8%B1%D9%88%D8%B3)",
     "fr": "https://fr.wikipedia.org/wiki/Brest_(Bi%C3%A9lorussie)",
@@ -233,6 +262,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Bristol": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A8%D8%B1%D8%B3%D8%AA%D9%84",
     "de": "https://de.wikipedia.org/wiki/Bristol",
+    "el": "https://el.wikipedia.org/wiki/%CE%9C%CF%80%CF%81%CE%AF%CF%83%CF%84%CE%BF%CE%BB",
     "es": "https://es.wikipedia.org/wiki/Bristol",
     "fa": "https://fa.wikipedia.org/wiki/%D8%A8%D8%B1%DB%8C%D8%B3%D8%AA%D9%88%D9%84",
     "fr": "https://fr.wikipedia.org/wiki/Bristol_(Royaume-Uni)",
@@ -244,6 +274,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Bukhara": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A8%D8%AE%D8%A7%D8%B1%D9%89",
     "de": "https://de.wikipedia.org/wiki/Buxoro",
+    "el": "https://el.wikipedia.org/wiki/%CE%9C%CF%80%CE%BF%CF%85%CF%87%CE%AC%CF%81%CE%B1",
     "es": "https://es.wikipedia.org/wiki/Bujar%C3%A1",
     "fa": "https://fa.wikipedia.org/wiki/%D8%A8%D8%AE%D8%A7%D8%B1%D8%A7",
     "fr": "https://fr.wikipedia.org/wiki/Boukhara",
@@ -255,6 +286,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "C%C3%B3rdoba,_Argentina": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%82%D8%B1%D8%B7%D8%A8%D8%A9_(%D8%A7%D9%84%D8%A3%D8%B1%D8%AC%D9%86%D8%AA%D9%8A%D9%86)",
     "de": "https://de.wikipedia.org/wiki/C%C3%B3rdoba_(Argentinien)",
+    "el": "https://el.wikipedia.org/wiki/%CE%9A%CF%8C%CF%81%CE%B4%CE%BF%CE%B2%CE%B1_(%CE%91%CF%81%CE%B3%CE%B5%CE%BD%CF%84%CE%B9%CE%BD%CE%AE)",
     "es": "https://es.wikipedia.org/wiki/C%C3%B3rdoba_(Argentina)",
     "fa": "https://fa.wikipedia.org/wiki/%DA%A9%D9%88%D8%B1%D8%AF%D9%88%D8%A8%D8%A7%D8%8C_%D8%A2%D8%B1%DA%98%D8%A7%D9%86%D8%AA%DB%8C%D9%86",
     "fr": "https://fr.wikipedia.org/wiki/C%C3%B3rdoba_(Argentine)",
@@ -265,6 +297,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   },
   "Caf%C3%A9_de_Flore": {
     "de": "https://de.wikipedia.org/wiki/Caf%C3%A9_de_Flore",
+    "el": "https://el.wikipedia.org/wiki/Caf%C3%A9_de_Flore",
     "es": "https://es.wikipedia.org/wiki/Caf%C3%A9_de_Flore",
     "fa": "https://fa.wikipedia.org/wiki/%DA%A9%D8%A7%D9%81%D9%87_%D8%AF%D9%88_%D9%81%D9%84%D9%88%D8%B1",
     "fr": "https://fr.wikipedia.org/wiki/Caf%C3%A9_de_Flore",
@@ -276,6 +309,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Cambridge": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%83%D8%A7%D9%85%D8%A8%D8%B1%D9%8A%D8%AF%D8%AC",
     "de": "https://de.wikipedia.org/wiki/Cambridge",
+    "el": "https://el.wikipedia.org/wiki/%CE%9A%CE%AD%CE%B9%CE%BC%CF%80%CF%81%CE%B9%CF%84%CE%B6",
     "es": "https://es.wikipedia.org/wiki/Cambridge",
     "fa": "https://fa.wikipedia.org/wiki/%DA%A9%D9%85%D8%A8%D8%B1%DB%8C%D8%AC",
     "fr": "https://fr.wikipedia.org/wiki/Cambridge",
@@ -297,6 +331,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Cardiff": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%83%D8%A7%D8%B1%D8%AF%D9%8A%D9%81",
     "de": "https://de.wikipedia.org/wiki/Cardiff",
+    "el": "https://el.wikipedia.org/wiki/%CE%9A%CE%AC%CF%81%CE%BD%CF%84%CE%B9%CF%86",
     "es": "https://es.wikipedia.org/wiki/Cardiff",
     "fa": "https://fa.wikipedia.org/wiki/%DA%A9%D8%A7%D8%B1%D8%AF%DB%8C%D9%81",
     "fr": "https://fr.wikipedia.org/wiki/Cardiff",
@@ -308,6 +343,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Casablanca": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%AF%D8%A7%D8%B1_%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1",
     "de": "https://de.wikipedia.org/wiki/Casablanca",
+    "el": "https://el.wikipedia.org/wiki/%CE%9A%CE%B1%CE%B6%CE%B1%CE%BC%CF%80%CE%BB%CE%AC%CE%BD%CE%BA%CE%B1",
     "es": "https://es.wikipedia.org/wiki/Casablanca",
     "fa": "https://fa.wikipedia.org/wiki/%DA%A9%D8%A7%D8%B2%D8%A7%D8%A8%D9%84%D8%A7%D9%86%DA%A9%D8%A7",
     "fr": "https://fr.wikipedia.org/wiki/Casablanca",
@@ -325,9 +361,22 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
     "ru": "https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D0%BB_(%D0%93%D0%BE%D0%BD%D0%BA%D0%BE%D0%BD%D0%B3)",
     "zh": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E7%92%B0"
   },
+  "Chania": {
+    "ar": "https://ar.wikipedia.org/wiki/%D8%AE%D8%A7%D9%86%D9%8A%D8%A9_(%D9%85%D8%AF%D9%8A%D9%86%D8%A9)",
+    "de": "https://de.wikipedia.org/wiki/Chania",
+    "el": "https://el.wikipedia.org/wiki/%CE%A7%CE%B1%CE%BD%CE%B9%CE%AC",
+    "es": "https://es.wikipedia.org/wiki/La_Canea",
+    "fa": "https://fa.wikipedia.org/wiki/%D8%AE%D8%A7%D9%86%DB%8C%D8%A7",
+    "fr": "https://fr.wikipedia.org/wiki/La_Can%C3%A9e",
+    "it": "https://it.wikipedia.org/wiki/La_Canea",
+    "ja": "https://ja.wikipedia.org/wiki/%E3%83%8F%E3%83%8B%E3%82%A2",
+    "ru": "https://ru.wikipedia.org/wiki/%D0%A5%D0%B0%D0%BD%D1%8C%D1%8F",
+    "zh": "https://zh.wikipedia.org/wiki/%E5%93%88%E5%B0%BC%E4%BA%9A"
+  },
   "Chengdu": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%AA%D8%B4%D9%86%D8%BA%D8%AF%D9%88",
     "de": "https://de.wikipedia.org/wiki/Chengdu",
+    "el": "https://el.wikipedia.org/wiki/%CE%A4%CF%83%CE%B5%CE%BD%CE%B3%CE%BA%CF%84%CE%BF%CF%8D",
     "es": "https://es.wikipedia.org/wiki/Chengdu",
     "fa": "https://fa.wikipedia.org/wiki/%DA%86%D9%86%DA%AF%D8%AF%D9%88",
     "fr": "https://fr.wikipedia.org/wiki/Chengdu",
@@ -346,6 +395,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Chongqing": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%AA%D8%B4%D9%88%D9%86%D8%BA%D8%AA%D8%B4%D9%8A%D9%86%D8%BA",
     "de": "https://de.wikipedia.org/wiki/Chongqing",
+    "el": "https://el.wikipedia.org/wiki/%CE%A4%CF%83%CE%BF%CE%BD%CE%B3%CE%BA%CF%84%CF%83%CE%AF%CE%BD%CE%B3%CE%BA",
     "es": "https://es.wikipedia.org/wiki/Chongqing",
     "fa": "https://fa.wikipedia.org/wiki/%DA%86%D9%88%D9%86%DA%AF%E2%80%8C%DA%86%DB%8C%D9%86%DA%AF",
     "fr": "https://fr.wikipedia.org/wiki/Chongqing",
@@ -357,6 +407,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "City_of_San_Marino": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%85%D8%AF%D9%8A%D9%86%D8%A9_%D8%B3%D8%A7%D9%86_%D9%85%D8%A7%D8%B1%D9%8A%D9%86%D9%88",
     "de": "https://de.wikipedia.org/wiki/Stadt_San_Marino",
+    "el": "https://el.wikipedia.org/wiki/%CE%86%CE%B3%CE%B9%CE%BF%CF%82_%CE%9C%CE%B1%CF%81%CE%AF%CE%BD%CE%BF%CF%82_(%CF%80%CF%8C%CE%BB%CE%B7)",
     "es": "https://es.wikipedia.org/wiki/Ciudad_de_San_Marino",
     "fa": "https://fa.wikipedia.org/wiki/%D8%B3%D8%A7%D9%86_%D9%85%D8%A7%D8%B1%DB%8C%D9%86%D9%88_(%D8%B4%D9%87%D8%B1)",
     "fr": "https://fr.wikipedia.org/wiki/Ville_de_Saint-Marin",
@@ -375,6 +426,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Colonia_del_Sacramento": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%83%D9%88%D9%84%D9%88%D9%86%D9%8A%D8%A7_%D8%AF%D9%8A%D9%84_%D8%B3%D8%A7%D9%83%D8%B1%D8%A7%D9%85%D9%86%D8%AA%D9%88",
     "de": "https://de.wikipedia.org/wiki/Colonia_del_Sacramento",
+    "el": "https://el.wikipedia.org/wiki/%CE%9A%CE%BF%CE%BB%CF%8C%CE%BD%CE%B9%CE%B1_%CE%BD%CF%84%CE%B5%CE%BB_%CE%A3%CE%B1%CE%BA%CF%81%CE%B1%CE%BC%CE%AD%CE%BD%CF%84%CE%BF",
     "es": "https://es.wikipedia.org/wiki/Colonia_del_Sacramento",
     "fa": "https://fa.wikipedia.org/wiki/%DA%A9%D9%88%D9%84%D9%88%D9%86%DB%8C%D8%A7_%D8%AF%D9%84_%D8%B3%D8%A7%DA%A9%D8%B1%D8%A7%D9%85%D9%86%D8%AA%D9%88",
     "fr": "https://fr.wikipedia.org/wiki/Colonia_del_Sacramento",
@@ -383,13 +435,38 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
     "ru": "https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BB%D0%BE%D0%BD%D0%B8%D1%8F-%D0%B4%D0%B5%D0%BB%D1%8C-%D0%A1%D0%B0%D0%BA%D1%80%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%D0%BE",
     "zh": "https://zh.wikipedia.org/wiki/%E7%A7%91%E6%B4%9B%E5%B0%BC%E4%BA%9A-%E5%BE%B7%E5%B0%94%E8%90%A8%E5%85%8B%E6%8B%89%E9%97%A8%E6%89%98"
   },
+  "Corfu_(city)": {
+    "ar": "https://ar.wikipedia.org/wiki/%D9%82%D8%B1%D9%81%D8%B3_(%D9%85%D8%AF%D9%8A%D9%86%D8%A9)",
+    "de": "https://de.wikipedia.org/wiki/Korfu_(Stadt)",
+    "el": "https://el.wikipedia.org/wiki/%CE%9A%CE%AD%CF%81%CE%BA%CF%85%CF%81%CE%B1_(%CF%80%CF%8C%CE%BB%CE%B7)",
+    "es": "https://es.wikipedia.org/wiki/Corf%C3%BA_(ciudad)",
+    "fa": "https://fa.wikipedia.org/wiki/%D8%B4%D9%87%D8%B1_%DA%A9%D9%88%D8%B1%D9%81%D9%88",
+    "fr": "https://fr.wikipedia.org/wiki/Corfou_(ville)",
+    "it": "https://it.wikipedia.org/wiki/Corf%C3%B9_(citt%C3%A0)",
+    "ja": "https://ja.wikipedia.org/wiki/%E3%82%B1%E3%83%AB%E3%82%AD%E3%83%A9",
+    "ru": "https://ru.wikipedia.org/wiki/%D0%9A%D0%B5%D1%80%D0%BA%D0%B8%D1%80%D0%B0_(%D0%B3%D0%BE%D1%80%D0%BE%D0%B4)",
+    "zh": "https://zh.wikipedia.org/wiki/%E5%85%8B%E5%9F%BA%E6%8B%89"
+  },
   "D%C5%8Dtonbori": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%AF%D9%88%D8%AA%D9%88%D9%86%D8%A8%D9%88%D8%B1%D9%8A",
+    "el": "https://el.wikipedia.org/wiki/%CE%9D%CF%84%CF%8C%CF%84%CE%BF%CE%BD%CE%BC%CF%80%CE%BF%CF%81%CE%B9",
     "es": "https://es.wikipedia.org/wiki/D%C5%8Dtonbori",
     "fr": "https://fr.wikipedia.org/wiki/D%C5%8Dtonbori",
     "it": "https://it.wikipedia.org/wiki/D%C5%8Dtonbori",
     "ja": "https://ja.wikipedia.org/wiki/%E9%81%93%E9%A0%93%E5%A0%80",
     "zh": "https://zh.wikipedia.org/wiki/%E9%81%93%E9%A0%93%E5%A0%80"
+  },
+  "Delphi": {
+    "ar": "https://ar.wikipedia.org/wiki/%D8%AF%D9%84%D9%81%D9%8A",
+    "de": "https://de.wikipedia.org/wiki/Delphi",
+    "el": "https://el.wikipedia.org/wiki/%CE%94%CE%B5%CE%BB%CF%86%CE%BF%CE%AF",
+    "es": "https://es.wikipedia.org/wiki/Delfos",
+    "fa": "https://fa.wikipedia.org/wiki/%D8%AF%D9%84%D9%81%DB%8C_(%D8%B4%D9%87%D8%B1)",
+    "fr": "https://fr.wikipedia.org/wiki/Delphes",
+    "it": "https://it.wikipedia.org/wiki/Delfi",
+    "ja": "https://ja.wikipedia.org/wiki/%E3%83%87%E3%83%AB%E3%83%9D%E3%82%A4",
+    "ru": "https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D0%BB%D1%8C%D1%84%D1%8B",
+    "zh": "https://zh.wikipedia.org/wiki/%E5%BE%B7%E5%B0%94%E6%96%90"
   },
   "Downtown_Dubai": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%88%D8%B3%D8%B7_%D9%85%D8%AF%D9%8A%D9%86%D8%A9_%D8%AF%D8%A8%D9%8A",
@@ -402,6 +479,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Dresden_Frauenkirche": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%83%D8%A7%D8%AA%D8%AF%D8%B1%D8%A7%D8%A6%D9%8A%D8%A9_%D8%A7%D9%84%D8%B3%D9%8A%D8%AF%D8%A9_%D8%A7%D9%84%D8%B9%D8%B0%D8%B1%D8%A7%D8%A1_(%D8%AF%D8%B1%D8%B3%D8%AF%D9%86)",
     "de": "https://de.wikipedia.org/wiki/Frauenkirche_(Dresden)",
+    "el": "https://el.wikipedia.org/wiki/%CE%A6%CF%81%CE%AC%CE%BF%CF%85%CE%B5%CE%BD%CE%BA%CE%B9%CF%81%CF%87%CE%B5_(%CE%94%CF%81%CE%AD%CF%83%CE%B4%CE%B7)",
     "es": "https://es.wikipedia.org/wiki/Iglesia_de_Nuestra_Se%C3%B1ora_(Dresde)",
     "fa": "https://fa.wikipedia.org/wiki/%DA%A9%D9%84%DB%8C%D8%B3%D8%A7%DB%8C_%D8%A8%D8%A7%D9%86%D9%88%DB%8C_%D9%85%D8%A7%D8%8C_%D8%AF%D8%B1%D8%B3%D8%AF%D9%86",
     "fr": "https://fr.wikipedia.org/wiki/%C3%89glise_Notre-Dame_de_Dresde",
@@ -413,6 +491,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Dushanbe": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%AF%D9%88%D8%B4%D9%86%D8%A8%D8%A9",
     "de": "https://de.wikipedia.org/wiki/Duschanbe",
+    "el": "https://el.wikipedia.org/wiki/%CE%9D%CF%84%CE%BF%CF%85%CF%83%CE%B1%CE%BC%CF%80%CE%AD",
     "es": "https://es.wikipedia.org/wiki/Dusamb%C3%A9",
     "fa": "https://fa.wikipedia.org/wiki/%D8%AF%D9%88%D8%B4%D9%86%D8%A8%D9%87_(%D8%AA%D8%A7%D8%AC%DB%8C%DA%A9%D8%B3%D8%AA%D8%A7%D9%86)",
     "fr": "https://fr.wikipedia.org/wiki/Douchanb%C3%A9",
@@ -433,6 +512,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Florence": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%81%D9%84%D9%88%D8%B1%D9%86%D8%B3%D8%A7",
     "de": "https://de.wikipedia.org/wiki/Florenz",
+    "el": "https://el.wikipedia.org/wiki/%CE%A6%CE%BB%CF%89%CF%81%CE%B5%CE%BD%CF%84%CE%AF%CE%B1",
     "es": "https://es.wikipedia.org/wiki/Florencia",
     "fa": "https://fa.wikipedia.org/wiki/%D9%81%D9%84%D9%88%D8%B1%D8%A7%D9%86%D8%B3",
     "fr": "https://fr.wikipedia.org/wiki/Florence",
@@ -444,6 +524,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Fukuoka": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%81%D9%88%D9%83%D9%88%D9%83%D8%A7",
     "de": "https://de.wikipedia.org/wiki/Fukuoka",
+    "el": "https://el.wikipedia.org/wiki/%CE%A6%CE%BF%CF%85%CE%BA%CE%BF%CF%85%CF%8C%CE%BA%CE%B1",
     "es": "https://es.wikipedia.org/wiki/Fukuoka",
     "fa": "https://fa.wikipedia.org/wiki/%D9%81%D9%88%DA%A9%D9%88%D8%A6%D9%88%DA%A9%D8%A7",
     "fr": "https://fr.wikipedia.org/wiki/Fukuoka",
@@ -455,6 +536,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Galway": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%BA%D8%A7%D9%84%D9%88%D8%A7%D9%8A",
     "de": "https://de.wikipedia.org/wiki/Galway",
+    "el": "https://el.wikipedia.org/wiki/%CE%93%CE%BA%CF%8C%CE%BB%CE%B3%CE%BF%CF%85%CE%B5%CF%8A",
     "es": "https://es.wikipedia.org/wiki/Galway",
     "fa": "https://fa.wikipedia.org/wiki/%DA%AF%D8%A7%D9%84%D9%88%DB%8C",
     "fr": "https://fr.wikipedia.org/wiki/Galway",
@@ -466,6 +548,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Geneva": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%AC%D9%86%D9%8A%D9%81",
     "de": "https://de.wikipedia.org/wiki/Genf",
+    "el": "https://el.wikipedia.org/wiki/%CE%93%CE%B5%CE%BD%CE%B5%CF%8D%CE%B7",
     "es": "https://es.wikipedia.org/wiki/Ginebra",
     "fa": "https://fa.wikipedia.org/wiki/%DA%98%D9%86%D9%88",
     "fr": "https://fr.wikipedia.org/wiki/Gen%C3%A8ve",
@@ -477,6 +560,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Genoa": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%AC%D9%86%D9%88%D8%A9",
     "de": "https://de.wikipedia.org/wiki/Genua",
+    "el": "https://el.wikipedia.org/wiki/%CE%93%CE%AD%CE%BD%CE%BF%CE%B2%CE%B1",
     "es": "https://es.wikipedia.org/wiki/G%C3%A9nova",
     "fa": "https://fa.wikipedia.org/wiki/%D8%AC%D9%86%D9%88%D8%A7",
     "fr": "https://fr.wikipedia.org/wiki/G%C3%AAnes",
@@ -499,6 +583,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Glasgow": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%BA%D9%84%D8%A7%D8%B3%D9%83%D9%88",
     "de": "https://de.wikipedia.org/wiki/Glasgow",
+    "el": "https://el.wikipedia.org/wiki/%CE%93%CE%BB%CE%B1%CF%83%CE%BA%CF%8E%CE%B2%CE%B7",
     "es": "https://es.wikipedia.org/wiki/Glasgow",
     "fa": "https://fa.wikipedia.org/wiki/%DA%AF%D9%84%D8%A7%D8%B3%DA%AF%D9%88",
     "fr": "https://fr.wikipedia.org/wiki/Glasgow",
@@ -510,6 +595,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Grand-Place": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%85%D9%8A%D8%AF%D8%A7%D9%86_%D8%A7%D9%84%D9%83%D8%A8%D9%8A%D8%B1_(%D8%A8%D8%B1%D9%88%D9%83%D8%B3%D9%84)",
     "de": "https://de.wikipedia.org/wiki/Grand-Place%2FGrote_Markt",
+    "el": "https://el.wikipedia.org/wiki/%CE%93%CE%BA%CF%81%CE%B1%CE%BD-%CE%A0%CE%BB%CE%B1%CF%82_(%CE%92%CF%81%CF%85%CE%BE%CE%AD%CE%BB%CE%BB%CE%B5%CF%82)",
     "es": "https://es.wikipedia.org/wiki/Grand-Place_(Bruselas)",
     "fa": "https://fa.wikipedia.org/wiki/%DA%AF%D8%B1%D8%A7%D9%86%D8%AF_%D9%BE%D9%84%D8%A7%D8%B3",
     "fr": "https://fr.wikipedia.org/wiki/Grand-Place_de_Bruxelles",
@@ -521,6 +607,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Graz": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%BA%D8%B1%D8%A7%D8%AA%D8%B3",
     "de": "https://de.wikipedia.org/wiki/Graz",
+    "el": "https://el.wikipedia.org/wiki/%CE%93%CE%BA%CF%81%CE%B1%CF%84%CF%82",
     "es": "https://es.wikipedia.org/wiki/Graz",
     "fa": "https://fa.wikipedia.org/wiki/%DA%AF%D8%B1%D8%A7%D8%AA%D8%B3",
     "fr": "https://fr.wikipedia.org/wiki/Graz",
@@ -543,6 +630,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Guangzhou": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%BA%D9%88%D8%A7%D9%86%D8%BA%D8%AC%D9%88",
     "de": "https://de.wikipedia.org/wiki/Guangzhou",
+    "el": "https://el.wikipedia.org/wiki/%CE%93%CE%BA%CE%BF%CF%85%CE%B1%CE%BD%CE%B3%CE%BA%CF%84%CE%B6%CF%8C%CE%BF%CF%85",
     "es": "https://es.wikipedia.org/wiki/Cant%C3%B3n_(China)",
     "fa": "https://fa.wikipedia.org/wiki/%DA%AF%D9%88%D8%A7%D9%86%DA%AF%E2%80%8C%DA%98%D9%88",
     "fr": "https://fr.wikipedia.org/wiki/Canton_(Chine)",
@@ -554,6 +642,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Hamadan": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%87%D9%85%D8%AF%D8%A7%D9%86_(%D8%A5%D9%8A%D8%B1%D8%A7%D9%86)",
     "de": "https://de.wikipedia.org/wiki/Hamadan",
+    "el": "https://el.wikipedia.org/wiki/%CE%A7%CE%B1%CE%BC%CE%B1%CE%BD%CF%84%CE%AC%CE%BD",
     "es": "https://es.wikipedia.org/wiki/Hamad%C3%A1n",
     "fa": "https://fa.wikipedia.org/wiki/%D9%87%D9%85%D8%AF%D8%A7%D9%86",
     "fr": "https://fr.wikipedia.org/wiki/Hamadan",
@@ -565,6 +654,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Heidelberg": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%87%D8%A7%D9%8A%D8%AF%D9%84%D8%A8%D8%B1%D8%BA",
     "de": "https://de.wikipedia.org/wiki/Heidelberg",
+    "el": "https://el.wikipedia.org/wiki/%CE%A7%CE%B1%CF%8A%CE%B4%CE%B5%CE%BB%CE%B2%CE%AD%CF%81%CE%B3%CE%B7",
     "es": "https://es.wikipedia.org/wiki/Heidelberg",
     "fa": "https://fa.wikipedia.org/wiki/%D9%87%D8%A7%DB%8C%D8%AF%D9%84%D8%A8%D8%B1%DA%AF",
     "fr": "https://fr.wikipedia.org/wiki/Heidelberg",
@@ -573,9 +663,22 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
     "ru": "https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%B9%D0%B4%D0%B5%D0%BB%D1%8C%D0%B1%D0%B5%D1%80%D0%B3",
     "zh": "https://zh.wikipedia.org/wiki/%E6%B5%B7%E5%BE%B7%E5%A0%A1"
   },
+  "Heraklion": {
+    "ar": "https://ar.wikipedia.org/wiki/%D9%83%D8%A7%D9%86%D8%AF%D9%8A%D8%A9",
+    "de": "https://de.wikipedia.org/wiki/Iraklio",
+    "el": "https://el.wikipedia.org/wiki/%CE%97%CF%81%CE%AC%CE%BA%CE%BB%CE%B5%CE%B9%CE%BF",
+    "es": "https://es.wikipedia.org/wiki/Heracli%C3%B3n",
+    "fa": "https://fa.wikipedia.org/wiki/%D9%87%D8%B1%D8%A7%DA%A9%D9%84%DB%8C%D9%88%D9%86",
+    "fr": "https://fr.wikipedia.org/wiki/H%C3%A9raklion",
+    "it": "https://it.wikipedia.org/wiki/Candia",
+    "ja": "https://ja.wikipedia.org/wiki/%E3%82%A4%E3%83%A9%E3%82%AF%E3%83%AA%E3%82%AA%E3%83%B3",
+    "ru": "https://ru.wikipedia.org/wiki/%D0%98%D1%80%D0%B0%D0%BA%D0%BB%D0%B8%D0%BE%D0%BD",
+    "zh": "https://zh.wikipedia.org/wiki/%E4%BC%8A%E6%8B%89%E5%85%8B%E5%88%A9%E7%BF%81"
+  },
   "Hiroshima": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%87%D9%8A%D8%B1%D9%88%D8%B4%D9%8A%D9%85%D8%A7",
     "de": "https://de.wikipedia.org/wiki/Hiroshima",
+    "el": "https://el.wikipedia.org/wiki/%CE%A7%CE%B9%CF%81%CE%BF%CF%83%CE%AF%CE%BC%CE%B1",
     "es": "https://es.wikipedia.org/wiki/Hiroshima",
     "fa": "https://fa.wikipedia.org/wiki/%D9%87%DB%8C%D8%B1%D9%88%D8%B4%DB%8C%D9%85%D8%A7",
     "fr": "https://fr.wikipedia.org/wiki/Hiroshima",
@@ -604,6 +707,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Innsbruck": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A5%D9%86%D8%B3%D8%A8%D8%B1%D9%88%D9%83",
     "de": "https://de.wikipedia.org/wiki/Innsbruck",
+    "el": "https://el.wikipedia.org/wiki/%CE%8A%CE%BD%CF%83%CE%BC%CF%80%CF%81%CE%BF%CF%85%CE%BA",
     "es": "https://es.wikipedia.org/wiki/Innsbruck",
     "fa": "https://fa.wikipedia.org/wiki/%D8%A7%DB%8C%D9%86%D8%B3%D8%A8%D8%B1%D9%88%DA%A9",
     "fr": "https://fr.wikipedia.org/wiki/Innsbruck",
@@ -612,9 +716,22 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
     "ru": "https://ru.wikipedia.org/wiki/%D0%98%D0%BD%D1%81%D0%B1%D1%80%D1%83%D0%BA",
     "zh": "https://zh.wikipedia.org/wiki/%E5%9B%A0%E6%96%AF%E5%B8%83%E9%B2%81%E5%85%8B"
   },
+  "Ioannina": {
+    "ar": "https://ar.wikipedia.org/wiki/%D9%8A%D9%88%D8%A7%D9%86%D9%8A%D9%86%D8%A7",
+    "de": "https://de.wikipedia.org/wiki/Ioannina",
+    "el": "https://el.wikipedia.org/wiki/%CE%99%CF%89%CE%AC%CE%BD%CE%BD%CE%B9%CE%BD%CE%B1",
+    "es": "https://es.wikipedia.org/wiki/Io%C3%A1nina",
+    "fa": "https://fa.wikipedia.org/wiki/%DB%8C%D9%88%D8%A2%D9%86%DB%8C%D9%86%D8%A7",
+    "fr": "https://fr.wikipedia.org/wiki/Io%C3%A1nnina",
+    "it": "https://it.wikipedia.org/wiki/Giannina",
+    "ja": "https://ja.wikipedia.org/wiki/%E3%83%A8%E3%82%A2%E3%83%8B%E3%83%8A",
+    "ru": "https://ru.wikipedia.org/wiki/%D0%AF%D0%BD%D0%B8%D0%BD%D0%B0_(%D0%B3%D0%BE%D1%80%D0%BE%D0%B4)",
+    "zh": "https://zh.wikipedia.org/wiki/%E7%BA%A6%E9%98%BF%E5%B0%BC%E7%BA%B3_(%E5%9F%8E%E5%B8%82)"
+  },
   "Irkutsk": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A5%D9%8A%D8%B1%D9%83%D9%88%D8%AA%D8%B3%D9%83",
     "de": "https://de.wikipedia.org/wiki/Irkutsk",
+    "el": "https://el.wikipedia.org/wiki/%CE%99%CF%81%CE%BA%CE%BF%CF%8D%CF%84%CF%83%CE%BA",
     "es": "https://es.wikipedia.org/wiki/Irkutsk",
     "fa": "https://fa.wikipedia.org/wiki/%D8%A7%DB%8C%D8%B1%DA%A9%D9%88%D8%AA%D8%B3%DA%A9",
     "fr": "https://fr.wikipedia.org/wiki/Irkoutsk",
@@ -637,6 +754,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Kaliningrad": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%83%D8%A7%D9%84%D9%8A%D9%86%D9%8A%D9%86%D8%BA%D8%B1%D8%A7%D8%AF",
     "de": "https://de.wikipedia.org/wiki/Kaliningrad",
+    "el": "https://el.wikipedia.org/wiki/%CE%9A%CE%B1%CE%BB%CE%AF%CE%BD%CE%B9%CE%BD%CE%B3%CE%BA%CF%81%CE%B1%CE%BD%CF%84",
     "es": "https://es.wikipedia.org/wiki/Kaliningrado",
     "fa": "https://fa.wikipedia.org/wiki/%DA%A9%D8%A7%D9%84%DB%8C%D9%86%DB%8C%D9%86%DA%AF%D8%B1%D8%A7%D8%AF",
     "fr": "https://fr.wikipedia.org/wiki/Kaliningrad",
@@ -648,6 +766,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Kanazawa": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%83%D8%A7%D9%86%D8%A7%D8%B2%D8%A7%D9%88%D8%A7_(%D8%A5%D9%8A%D8%B4%D9%8A%D9%83%D8%A7%D9%88%D8%A7)",
     "de": "https://de.wikipedia.org/wiki/Kanazawa",
+    "el": "https://el.wikipedia.org/wiki/%CE%9A%CE%B1%CE%BD%CE%B1%CE%B6%CE%AC%CE%B2%CE%B1",
     "es": "https://es.wikipedia.org/wiki/Kanazawa",
     "fa": "https://fa.wikipedia.org/wiki/%DA%A9%D8%A7%D9%86%D8%A7%D8%B2%D8%A7%D9%88%D8%A7_(%D8%A7%DB%8C%D8%B4%DB%8C%DA%A9%D8%A7%D9%88%D8%A7)",
     "fr": "https://fr.wikipedia.org/wiki/Kanazawa",
@@ -659,6 +778,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Kashan": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%83%D8%A7%D8%B4%D8%A7%D9%86",
     "de": "https://de.wikipedia.org/wiki/Kaschan_(Stadt)",
+    "el": "https://el.wikipedia.org/wiki/%CE%9A%CE%B1%CF%83%CE%AC%CE%BD_(%CE%99%CF%81%CE%AC%CE%BD)",
     "es": "https://es.wikipedia.org/wiki/Kashan",
     "fa": "https://fa.wikipedia.org/wiki/%DA%A9%D8%A7%D8%B4%D8%A7%D9%86",
     "fr": "https://fr.wikipedia.org/wiki/Kachan",
@@ -670,6 +790,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Kazan": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%B2%D8%A7%D9%86",
     "de": "https://de.wikipedia.org/wiki/Kasan",
+    "el": "https://el.wikipedia.org/wiki/%CE%9A%CE%B1%CE%B6%CE%AC%CE%BD",
     "es": "https://es.wikipedia.org/wiki/Kaz%C3%A1n",
     "fa": "https://fa.wikipedia.org/wiki/%DA%A9%D8%A7%D8%B2%D8%A7%D9%86",
     "fr": "https://fr.wikipedia.org/wiki/Kazan",
@@ -681,6 +802,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Kerman": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%83%D8%B1%D9%85%D8%A7%D9%86_(%D8%A5%D9%8A%D8%B1%D8%A7%D9%86)",
     "de": "https://de.wikipedia.org/wiki/Kerman_(Iran)",
+    "el": "https://el.wikipedia.org/wiki/%CE%9A%CE%B5%CF%81%CE%BC%CE%AC%CE%BD",
     "es": "https://es.wikipedia.org/wiki/Kerm%C3%A1n",
     "fa": "https://fa.wikipedia.org/wiki/%DA%A9%D8%B1%D9%85%D8%A7%D9%86",
     "fr": "https://fr.wikipedia.org/wiki/Kerman",
@@ -692,6 +814,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Kobe": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%83%D9%88%D8%A8%D9%87",
     "de": "https://de.wikipedia.org/wiki/K%C5%8Dbe",
+    "el": "https://el.wikipedia.org/wiki/%CE%9A%CF%8C%CE%BC%CF%80%CE%B5",
     "es": "https://es.wikipedia.org/wiki/K%C5%8Dbe",
     "fa": "https://fa.wikipedia.org/wiki/%DA%A9%D9%88%D8%A8%D9%87_(%D8%B4%D9%87%D8%B1)",
     "fr": "https://fr.wikipedia.org/wiki/Kobe",
@@ -703,6 +826,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Kuala_Lumpur": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%83%D9%88%D8%A7%D9%84%D8%A7%D9%84%D9%85%D8%A8%D9%88%D8%B1",
     "de": "https://de.wikipedia.org/wiki/Kuala_Lumpur",
+    "el": "https://el.wikipedia.org/wiki/%CE%9A%CE%BF%CF%85%CE%AC%CE%BB%CE%B1_%CE%9B%CE%BF%CF%85%CE%BC%CF%80%CE%BF%CF%8D%CF%81",
     "es": "https://es.wikipedia.org/wiki/Kuala_Lumpur",
     "fa": "https://fa.wikipedia.org/wiki/%DA%A9%D9%88%D8%A7%D9%84%D8%A7_%D9%84%D8%A7%D9%85%D9%BE%D9%88%D8%B1",
     "fr": "https://fr.wikipedia.org/wiki/Kuala_Lumpur",
@@ -714,6 +838,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Kunming": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%83%D9%88%D9%86%D9%85%D9%8A%D9%86%D8%BA",
     "de": "https://de.wikipedia.org/wiki/Kunming",
+    "el": "https://el.wikipedia.org/wiki/%CE%9A%CE%BF%CF%85%CE%BD%CE%BC%CE%AF%CE%B3%CE%BA",
     "es": "https://es.wikipedia.org/wiki/Kunming",
     "fa": "https://fa.wikipedia.org/wiki/%DA%A9%D9%88%D9%86%E2%80%8C%D9%85%DB%8C%D9%86%DA%AF",
     "fr": "https://fr.wikipedia.org/wiki/Kunming",
@@ -731,6 +856,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Latin_Quarter,_Paris": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%AD%D9%8A_%D8%A7%D9%84%D9%84%D8%A7%D8%AA%D9%8A%D9%86%D9%8A",
     "de": "https://de.wikipedia.org/wiki/Quartier_Latin",
+    "el": "https://el.wikipedia.org/wiki/%CE%9A%CE%B1%CF%81%CF%84%CE%B9%CE%AD_%CE%9B%CE%B1%CF%84%CE%AD%CE%BD",
     "es": "https://es.wikipedia.org/wiki/Barrio_Latino_(Par%C3%ADs)",
     "fa": "https://fa.wikipedia.org/wiki/%D9%85%D8%AD%D9%84%D9%87_%D9%84%D8%A7%D8%AA%D9%86",
     "fr": "https://fr.wikipedia.org/wiki/Quartier_latin_(Paris)",
@@ -742,6 +868,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Leipzig": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%84%D8%A7%D9%8A%D8%A8%D8%B2%D9%8A%D8%BA",
     "de": "https://de.wikipedia.org/wiki/Leipzig",
+    "el": "https://el.wikipedia.org/wiki/%CE%9B%CE%B5%CE%B9%CF%88%CE%AF%CE%B1",
     "es": "https://es.wikipedia.org/wiki/Leipzig",
     "fa": "https://fa.wikipedia.org/wiki/%D9%84%D8%A7%DB%8C%D9%BE%D8%B2%DB%8C%DA%AF",
     "fr": "https://fr.wikipedia.org/wiki/Leipzig",
@@ -753,6 +880,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Lugano": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%84%D9%88%D8%BA%D8%A7%D9%86%D9%88",
     "de": "https://de.wikipedia.org/wiki/Lugano",
+    "el": "https://el.wikipedia.org/wiki/%CE%9B%CE%BF%CF%85%CE%B3%CE%BA%CE%AC%CE%BD%CE%BF",
     "es": "https://es.wikipedia.org/wiki/Lugano",
     "fa": "https://fa.wikipedia.org/wiki/%D9%84%D9%88%DA%AF%D8%A7%D9%86%D9%88",
     "fr": "https://fr.wikipedia.org/wiki/Lugano",
@@ -764,6 +892,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Luxembourg_City": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%84%D9%88%D9%83%D8%B3%D9%85%D8%A8%D9%88%D8%B1%D8%BA_(%D9%85%D8%AF%D9%8A%D9%86%D8%A9)",
     "de": "https://de.wikipedia.org/wiki/Luxemburg_(Stadt)",
+    "el": "https://el.wikipedia.org/wiki/%CE%9B%CE%BF%CF%85%CE%BE%CE%B5%CE%BC%CE%B2%CE%BF%CF%8D%CF%81%CE%B3%CE%BF_(%CF%80%CF%8C%CE%BB%CE%B7)",
     "es": "https://es.wikipedia.org/wiki/Luxemburgo_(ciudad)",
     "fa": "https://fa.wikipedia.org/wiki/%D9%84%D9%88%DA%A9%D8%B2%D8%A7%D9%85%D8%A8%D9%88%D8%B1%DA%AF_(%D8%B4%D9%87%D8%B1)",
     "fr": "https://fr.wikipedia.org/wiki/Luxembourg_(ville)",
@@ -775,6 +904,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Luxor": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A3%D9%82%D8%B5%D8%B1",
     "de": "https://de.wikipedia.org/wiki/Luxor",
+    "el": "https://el.wikipedia.org/wiki/%CE%9B%CE%BF%CF%8D%CE%BE%CE%BF%CF%81",
     "es": "https://es.wikipedia.org/wiki/Luxor",
     "fa": "https://fa.wikipedia.org/wiki/%D8%A7%D9%82%D8%B5%D8%B1",
     "fr": "https://fr.wikipedia.org/wiki/Louxor",
@@ -786,6 +916,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Lyon": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%84%D9%8A%D9%88%D9%86",
     "de": "https://de.wikipedia.org/wiki/Lyon",
+    "el": "https://el.wikipedia.org/wiki/%CE%9B%CF%85%CF%8E%CE%BD",
     "es": "https://es.wikipedia.org/wiki/Lyon",
     "fa": "https://fa.wikipedia.org/wiki/%D9%84%DB%8C%D9%88%D9%86",
     "fr": "https://fr.wikipedia.org/wiki/Lyon",
@@ -797,6 +928,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Manchester": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1",
     "de": "https://de.wikipedia.org/wiki/Manchester",
+    "el": "https://el.wikipedia.org/wiki/%CE%9C%CE%AC%CE%BD%CF%84%CF%83%CE%B5%CF%83%CF%84%CE%B5%CF%81",
     "es": "https://es.wikipedia.org/wiki/M%C3%A1nchester",
     "fa": "https://fa.wikipedia.org/wiki/%D9%85%D9%86%DA%86%D8%B3%D8%AA%D8%B1",
     "fr": "https://fr.wikipedia.org/wiki/Manchester",
@@ -808,6 +940,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Marienplatz": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%85%D8%A7%D8%B1%D9%8A%D9%86_%D8%A8%D9%84%D8%A7%D8%AA%D8%B2",
     "de": "https://de.wikipedia.org/wiki/Marienplatz_(M%C3%BCnchen)",
+    "el": "https://el.wikipedia.org/wiki/%CE%9C%CE%B1%CF%81%CE%AF%CE%B5%CE%BD%CF%80%CE%BB%CE%B1%CF%84%CF%82",
     "es": "https://es.wikipedia.org/wiki/Marienplatz",
     "fa": "https://fa.wikipedia.org/wiki/%D9%85%DB%8C%D8%AF%D8%A7%D9%86_%D9%85%D8%A7%D8%B1%DB%8C%D9%86",
     "fr": "https://fr.wikipedia.org/wiki/Marienplatz",
@@ -829,6 +962,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Mashhad": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%85%D8%B4%D9%87%D8%AF",
     "de": "https://de.wikipedia.org/wiki/Maschhad",
+    "el": "https://el.wikipedia.org/wiki/%CE%9C%CE%B1%CF%83%CF%87%CE%AC%CE%BD%CF%84",
     "es": "https://es.wikipedia.org/wiki/Mashhad",
     "fa": "https://fa.wikipedia.org/wiki/%D9%85%D8%B4%D9%87%D8%AF",
     "fr": "https://fr.wikipedia.org/wiki/Machhad",
@@ -840,6 +974,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Mendoza,_Argentina": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%85%D9%86%D8%AF%D9%88%D8%B2%D8%A7_(%D8%A7%D9%84%D8%A3%D8%B1%D8%AC%D9%86%D8%AA%D9%8A%D9%86)",
     "de": "https://de.wikipedia.org/wiki/Mendoza_(Argentinien)",
+    "el": "https://el.wikipedia.org/wiki/%CE%9C%CE%B5%CE%BD%CF%84%CF%8C%CF%83%CE%B1",
     "es": "https://es.wikipedia.org/wiki/Mendoza_(Argentina)",
     "fa": "https://fa.wikipedia.org/wiki/%D9%85%D9%86%D8%AF%D9%88%D8%B3%D8%A7%D8%8C_%D8%A2%D8%B1%DA%98%D8%A7%D9%86%D8%AA%DB%8C%D9%86",
     "fr": "https://fr.wikipedia.org/wiki/Mendoza_(Argentine)",
@@ -847,6 +982,18 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
     "ja": "https://ja.wikipedia.org/wiki/%E3%83%A1%E3%83%B3%E3%83%89%E3%83%BC%E3%82%B5",
     "ru": "https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B4%D0%BE%D1%81%D0%B0_(%D0%B3%D0%BE%D1%80%D0%BE%D0%B4)",
     "zh": "https://zh.wikipedia.org/wiki/%E9%97%A8%E5%A4%9A%E8%90%A8"
+  },
+  "Meteora": {
+    "ar": "https://ar.wikipedia.org/wiki/%D9%85%D9%8A%D8%AA%D9%8A%D9%88%D8%B1%D8%A7",
+    "de": "https://de.wikipedia.org/wiki/Meteora",
+    "el": "https://el.wikipedia.org/wiki/%CE%9C%CE%B5%CF%84%CE%AD%CF%89%CF%81%CE%B1",
+    "es": "https://es.wikipedia.org/wiki/Meteora",
+    "fa": "https://fa.wikipedia.org/wiki/%D9%85%D8%AA%D8%A6%D9%88%D8%B1%D8%A7",
+    "fr": "https://fr.wikipedia.org/wiki/M%C3%A9t%C3%A9ores",
+    "it": "https://it.wikipedia.org/wiki/Meteora_(Grecia)",
+    "ja": "https://ja.wikipedia.org/wiki/%E3%83%A1%E3%83%86%E3%82%AA%E3%83%A9",
+    "ru": "https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B5%D0%BE%D1%80%D0%B0",
+    "zh": "https://zh.wikipedia.org/wiki/%E8%BF%88%E6%B3%B0%E5%A5%A5%E6%8B%89"
   },
   "Minato_Mirai_21": {
     "de": "https://de.wikipedia.org/wiki/Minato_Mirai_21",
@@ -859,6 +1006,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Minsk": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%85%D9%8A%D9%86%D8%B3%D9%83",
     "de": "https://de.wikipedia.org/wiki/Minsk",
+    "el": "https://el.wikipedia.org/wiki/%CE%9C%CE%B9%CE%BD%CF%83%CE%BA",
     "es": "https://es.wikipedia.org/wiki/Minsk",
     "fa": "https://fa.wikipedia.org/wiki/%D9%85%DB%8C%D9%86%D8%B3%DA%A9",
     "fr": "https://fr.wikipedia.org/wiki/Minsk",
@@ -870,6 +1018,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Monte_Carlo": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%85%D9%88%D9%86%D8%AA_%D9%83%D8%A7%D8%B1%D9%84%D9%88",
     "de": "https://de.wikipedia.org/wiki/Monte-Carlo",
+    "el": "https://el.wikipedia.org/wiki/%CE%9C%CF%8C%CE%BD%CF%84%CE%B5_%CE%9A%CE%AC%CF%81%CE%BB%CE%BF",
     "es": "https://es.wikipedia.org/wiki/Montecarlo",
     "fa": "https://fa.wikipedia.org/wiki/%D9%85%D9%88%D9%86%D8%AA%E2%80%8C%DA%A9%D8%A7%D8%B1%D9%84%D9%88",
     "fr": "https://fr.wikipedia.org/wiki/Monte-Carlo",
@@ -881,6 +1030,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Moscow": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%85%D9%88%D8%B3%D9%83%D9%88",
     "de": "https://de.wikipedia.org/wiki/Moskau",
+    "el": "https://el.wikipedia.org/wiki/%CE%9C%CF%8C%CF%83%CF%87%CE%B1",
     "es": "https://es.wikipedia.org/wiki/Mosc%C3%BA",
     "fa": "https://fa.wikipedia.org/wiki/%D9%85%D8%B3%DA%A9%D9%88",
     "fr": "https://fr.wikipedia.org/wiki/Moscou",
@@ -892,6 +1042,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Muscat": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%85%D8%B3%D9%82%D8%B7",
     "de": "https://de.wikipedia.org/wiki/Maskat",
+    "el": "https://el.wikipedia.org/wiki/%CE%9C%CE%BF%CF%85%CF%83%CE%BA%CE%AC%CF%84",
     "es": "https://es.wikipedia.org/wiki/Mascate",
     "fa": "https://fa.wikipedia.org/wiki/%D9%85%D8%B3%D9%82%D8%B7",
     "fr": "https://fr.wikipedia.org/wiki/Mascate",
@@ -903,6 +1054,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Museum_Island": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9_%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D9%81",
     "de": "https://de.wikipedia.org/wiki/Museumsinsel_(Berlin)",
+    "el": "https://el.wikipedia.org/wiki/%CE%9D%CE%B7%CF%83%CE%AF_%CF%84%CF%89%CE%BD_%CE%9C%CE%BF%CF%85%CF%83%CE%B5%CE%AF%CF%89%CE%BD",
     "es": "https://es.wikipedia.org/wiki/Isla_de_los_Museos",
     "fa": "https://fa.wikipedia.org/wiki/%D8%AC%D8%B2%DB%8C%D8%B1%D9%87_%D9%85%D9%88%D8%B2%D9%87",
     "fr": "https://fr.wikipedia.org/wiki/%C3%8Ele_aux_Mus%C3%A9es_(Berlin)",
@@ -911,9 +1063,22 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
     "ru": "https://ru.wikipedia.org/wiki/%D0%9C%D1%83%D0%B7%D0%B5%D0%B9%D0%BD%D1%8B%D0%B9_%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B2",
     "zh": "https://zh.wikipedia.org/wiki/%E5%8D%9A%E7%89%A9%E9%A4%A8%E5%B3%B6"
   },
+  "Nafplio": {
+    "ar": "https://ar.wikipedia.org/wiki/%D9%86%D8%A7%D9%81%D8%A8%D9%84%D9%8A%D9%88",
+    "de": "https://de.wikipedia.org/wiki/Nafplio",
+    "el": "https://el.wikipedia.org/wiki/%CE%9D%CE%B1%CF%8D%CF%80%CE%BB%CE%B9%CE%BF",
+    "es": "https://es.wikipedia.org/wiki/Nauplia",
+    "fa": "https://fa.wikipedia.org/wiki/%D9%86%D8%A7%D9%81%D9%BE%D9%84%DB%8C%D9%88",
+    "fr": "https://fr.wikipedia.org/wiki/Nauplie",
+    "it": "https://it.wikipedia.org/wiki/Nauplia",
+    "ja": "https://ja.wikipedia.org/wiki/%E3%83%8A%E3%83%95%E3%83%97%E3%83%AA%E3%82%AA",
+    "ru": "https://ru.wikipedia.org/wiki/%D0%9D%D0%B0%D1%84%D0%BF%D0%BB%D0%B8%D0%BE%D0%BD",
+    "zh": "https://zh.wikipedia.org/wiki/%E7%BA%B3%E5%A4%AB%E6%99%AE%E5%88%A9%E7%BF%81"
+  },
   "Nagasaki": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%86%D8%A7%D8%BA%D8%A7%D8%B3%D8%A7%D9%83%D9%8A_(%D9%85%D8%AF%D9%8A%D9%86%D8%A9)",
     "de": "https://de.wikipedia.org/wiki/Nagasaki",
+    "el": "https://el.wikipedia.org/wiki/%CE%9D%CE%B1%CE%B3%CE%BA%CE%B1%CF%83%CE%AC%CE%BA%CE%B9",
     "es": "https://es.wikipedia.org/wiki/Nagasaki",
     "fa": "https://fa.wikipedia.org/wiki/%D9%86%D8%A7%DA%AF%D8%A7%D8%B3%D8%A7%DA%A9%DB%8C",
     "fr": "https://fr.wikipedia.org/wiki/Nagasaki",
@@ -925,6 +1090,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Nagoya": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%86%D8%A7%D8%BA%D9%88%D9%8A%D8%A7",
     "de": "https://de.wikipedia.org/wiki/Nagoya",
+    "el": "https://el.wikipedia.org/wiki/%CE%9D%CE%B1%CE%B3%CE%BA%CF%8C%CE%B3%CE%B9%CE%B1",
     "es": "https://es.wikipedia.org/wiki/Nagoya",
     "fa": "https://fa.wikipedia.org/wiki/%D9%86%D8%A7%DA%AF%D9%88%DB%8C%D8%A7",
     "fr": "https://fr.wikipedia.org/wiki/Nagoya",
@@ -936,6 +1102,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Naha": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%86%D8%A7%D9%87%D8%A7_(%D8%A3%D9%88%D9%83%D9%8A%D9%86%D8%A7%D9%88%D8%A7)",
     "de": "https://de.wikipedia.org/wiki/Naha",
+    "el": "https://el.wikipedia.org/wiki/%CE%9D%CE%AC%CF%87%CE%B1",
     "es": "https://es.wikipedia.org/wiki/Naha",
     "fa": "https://fa.wikipedia.org/wiki/%D9%86%D8%A7%D9%87%D8%A7_(%D8%A7%D9%88%DA%A9%DB%8C%D9%86%D8%A7%D9%88%D8%A7)",
     "fr": "https://fr.wikipedia.org/wiki/Naha",
@@ -947,6 +1114,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Nanjing": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%86%D8%A7%D9%86%D8%AC%D9%8A%D9%86%D8%BA",
     "de": "https://de.wikipedia.org/wiki/Nanjing",
+    "el": "https://el.wikipedia.org/wiki/%CE%9D%CE%B1%CE%BD%CF%84%CF%83%CE%AF%CE%BD%CE%B3%CE%BA",
     "es": "https://es.wikipedia.org/wiki/Nank%C3%ADn",
     "fa": "https://fa.wikipedia.org/wiki/%D9%86%D8%A7%D9%86%D8%AC%DB%8C%D9%86%DA%AF",
     "fr": "https://fr.wikipedia.org/wiki/Nankin",
@@ -962,6 +1130,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Naqsh-e_Jahan_Square": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%85%D9%8A%D8%AF%D8%A7%D9%86_%D9%86%D9%82%D8%B4_%D8%AC%D9%87%D8%A7%D9%86",
     "de": "https://de.wikipedia.org/wiki/Naqsch-e_Dschahan",
+    "el": "https://el.wikipedia.org/wiki/%CE%A0%CE%BB%CE%B1%CF%84%CE%B5%CE%AF%CE%B1_%CE%9D%CE%B1%CE%BA%CF%83-%CE%B5_%CE%A4%CE%B6%CE%B1%CF%87%CE%AC%CE%BD",
     "es": "https://es.wikipedia.org/wiki/Plaza_de_Naqsh-e_Yah%C3%A1n",
     "fa": "https://fa.wikipedia.org/wiki/%D9%85%DB%8C%D8%AF%D8%A7%D9%86_%D9%86%D9%82%D8%B4_%D8%AC%D9%87%D8%A7%D9%86",
     "fr": "https://fr.wikipedia.org/wiki/Place_Naghch-e_Djahan",
@@ -973,6 +1142,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Nara,_Nara": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%86%D8%A7%D8%B1%D8%A7_(%D9%85%D8%AF%D9%8A%D9%86%D8%A9)",
     "de": "https://de.wikipedia.org/wiki/Nara",
+    "el": "https://el.wikipedia.org/wiki/%CE%9D%CE%AC%CF%81%CE%B1",
     "es": "https://es.wikipedia.org/wiki/Nara_(Nara)",
     "fa": "https://fa.wikipedia.org/wiki/%D9%86%D8%A7%D8%B1%D8%A7_(%D8%B4%D9%87%D8%B1)",
     "fr": "https://fr.wikipedia.org/wiki/Nara",
@@ -980,6 +1150,15 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
     "ja": "https://ja.wikipedia.org/wiki/%E5%A5%88%E8%89%AF%E5%B8%82",
     "ru": "https://ru.wikipedia.org/wiki/%D0%9D%D0%B0%D1%80%D0%B0_(%D0%B3%D0%BE%D1%80%D0%BE%D0%B4)",
     "zh": "https://zh.wikipedia.org/wiki/%E5%A5%88%E8%89%AF%E5%B8%82"
+  },
+  "National_Observatory_of_Athens": {
+    "de": "https://de.wikipedia.org/wiki/Nationales_Observatorium_Athen",
+    "el": "https://el.wikipedia.org/wiki/%CE%95%CE%B8%CE%BD%CE%B9%CE%BA%CF%8C_%CE%91%CF%83%CF%84%CE%B5%CF%81%CE%BF%CF%83%CE%BA%CE%BF%CF%80%CE%B5%CE%AF%CE%BF_%CE%91%CE%B8%CE%B7%CE%BD%CF%8E%CE%BD",
+    "es": "https://es.wikipedia.org/wiki/Observatorio_Nacional_de_Atenas",
+    "fr": "https://fr.wikipedia.org/wiki/Observatoire_national_d'Ath%C3%A8nes",
+    "it": "https://it.wikipedia.org/wiki/Osservatorio_Nazionale_di_Atene",
+    "ru": "https://ru.wikipedia.org/wiki/%D0%90%D1%84%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BD%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%BE%D0%B1%D1%81%D0%B5%D1%80%D0%B2%D0%B0%D1%82%D0%BE%D1%80%D0%B8%D1%8F",
+    "zh": "https://zh.wikipedia.org/wiki/%E9%9B%85%E5%85%B8%E5%9B%BD%E5%AE%B6%E5%A4%A9%E6%96%87%E5%8F%B0"
   },
   "Nevsky_Prospect": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%86%D9%8A%D9%81%D8%B3%D9%83%D9%8A_%D8%A8%D8%B1%D9%88%D8%B3%D8%A8%D9%83%D8%AA",
@@ -991,9 +1170,22 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
     "ru": "https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82",
     "zh": "https://zh.wikipedia.org/wiki/%E6%B6%85%E7%93%A6%E5%A4%A7%E8%A1%97"
   },
+  "Nicosia": {
+    "ar": "https://ar.wikipedia.org/wiki/%D9%86%D9%8A%D9%82%D9%88%D8%B3%D9%8A%D8%A7",
+    "de": "https://de.wikipedia.org/wiki/Nikosia",
+    "el": "https://el.wikipedia.org/wiki/%CE%9B%CE%B5%CF%85%CE%BA%CF%89%CF%83%CE%AF%CE%B1",
+    "es": "https://es.wikipedia.org/wiki/Nicosia",
+    "fa": "https://fa.wikipedia.org/wiki/%D9%86%DB%8C%DA%A9%D9%88%D8%B2%DB%8C%D8%A7",
+    "fr": "https://fr.wikipedia.org/wiki/Nicosie",
+    "it": "https://it.wikipedia.org/wiki/Nicosia",
+    "ja": "https://ja.wikipedia.org/wiki/%E3%83%8B%E3%82%B3%E3%82%B7%E3%82%A2",
+    "ru": "https://ru.wikipedia.org/wiki/%D0%9D%D0%B8%D0%BA%D0%BE%D1%81%D0%B8%D1%8F",
+    "zh": "https://zh.wikipedia.org/wiki/%E5%B0%BC%E7%A7%91%E8%A5%BF%E4%BA%9A"
+  },
   "Nizhny_Novgorod": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%86%D9%8A%D8%AC%D9%86%D9%8A_%D9%86%D9%88%D9%81%D8%BA%D9%88%D8%B1%D9%88%D8%AF",
     "de": "https://de.wikipedia.org/wiki/Nischni_Nowgorod",
+    "el": "https://el.wikipedia.org/wiki/%CE%9D%CE%AF%CE%B6%CE%BD%CE%B9_%CE%9D%CF%8C%CE%B2%CE%B3%CE%BA%CE%BF%CF%81%CE%BF%CE%BD%CF%84",
     "es": "https://es.wikipedia.org/wiki/Nizhni_N%C3%B3vgorod",
     "fa": "https://fa.wikipedia.org/wiki/%D9%86%DB%8C%DA%98%D9%86%DB%8C_%D9%86%D9%88%D9%88%DA%AF%D9%88%D8%B1%D9%88%D8%AF",
     "fr": "https://fr.wikipedia.org/wiki/Nijni_Novgorod",
@@ -1005,6 +1197,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Novosibirsk": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%86%D9%88%D9%81%D9%88%D8%B3%D9%8A%D8%A8%D9%8A%D8%B1%D8%B3%D9%83",
     "de": "https://de.wikipedia.org/wiki/Nowosibirsk",
+    "el": "https://el.wikipedia.org/wiki/%CE%9D%CE%BF%CE%B2%CE%BF%CF%83%CE%B9%CE%BC%CF%80%CE%AF%CF%81%CF%83%CE%BA",
     "es": "https://es.wikipedia.org/wiki/Novosibirsk",
     "fa": "https://fa.wikipedia.org/wiki/%D9%86%D9%88%D9%88%D8%B3%DB%8C%D8%A8%DB%8C%D8%B1%D8%B3%DA%A9",
     "fr": "https://fr.wikipedia.org/wiki/Novossibirsk",
@@ -1016,6 +1209,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Nuremberg": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%86%D9%88%D8%B1%D9%86%D8%A8%D8%B1%D8%BA",
     "de": "https://de.wikipedia.org/wiki/N%C3%BCrnberg",
+    "el": "https://el.wikipedia.org/wiki/%CE%9D%CF%85%CF%81%CE%B5%CE%BC%CE%B2%CE%AD%CF%81%CE%B3%CE%B7",
     "es": "https://es.wikipedia.org/wiki/N%C3%BAremberg",
     "fa": "https://fa.wikipedia.org/wiki/%D9%86%D9%88%D8%B1%D9%86%D8%A8%D8%B1%DA%AF",
     "fr": "https://fr.wikipedia.org/wiki/Nuremberg",
@@ -1042,9 +1236,22 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
     "it": "https://it.wikipedia.org/wiki/Porto_vecchio_di_Marsiglia",
     "zh": "https://zh.wikipedia.org/wiki/%E9%A9%AC%E8%B5%9B%E8%80%81%E6%B8%AF"
   },
+  "Olympia,_Greece": {
+    "ar": "https://ar.wikipedia.org/wiki/%D8%A3%D9%88%D9%84%D9%8A%D9%85%D8%A8%D9%8A%D8%A7_(%D9%85%D8%AF%D9%8A%D9%86%D8%A9)",
+    "de": "https://de.wikipedia.org/wiki/Olympia_(Griechenland)",
+    "el": "https://el.wikipedia.org/wiki/%CE%9F%CE%BB%CF%85%CE%BC%CF%80%CE%AF%CE%B1",
+    "es": "https://es.wikipedia.org/wiki/Olimpia",
+    "fa": "https://fa.wikipedia.org/wiki/%D8%A7%D9%84%D9%85%D9%BE%DB%8C%D8%A7",
+    "fr": "https://fr.wikipedia.org/wiki/Olympie",
+    "it": "https://it.wikipedia.org/wiki/Olimpia",
+    "ja": "https://ja.wikipedia.org/wiki/%E3%82%AA%E3%83%AA%E3%83%B3%E3%83%94%E3%82%A2_(%E3%82%AE%E3%83%AA%E3%82%B7%E3%83%A3)",
+    "ru": "https://ru.wikipedia.org/wiki/%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D1%8F",
+    "zh": "https://zh.wikipedia.org/wiki/%E5%A5%A5%E6%9E%97%E5%8C%B9%E4%BA%9A%E8%80%83%E5%8F%A4%E9%81%97%E5%9D%80"
+  },
   "Oxford": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A3%D9%83%D8%B3%D9%81%D9%88%D8%B1%D8%AF",
     "de": "https://de.wikipedia.org/wiki/Oxford",
+    "el": "https://el.wikipedia.org/wiki/%CE%9F%CE%BE%CF%86%CF%8C%CF%81%CE%B4%CE%B7",
     "es": "https://es.wikipedia.org/wiki/Oxford",
     "fa": "https://fa.wikipedia.org/wiki/%D8%A2%DA%A9%D8%B3%D9%81%D9%88%D8%B1%D8%AF",
     "fr": "https://fr.wikipedia.org/wiki/Oxford",
@@ -1056,6 +1263,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Palace_of_Versailles": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%82%D8%B5%D8%B1_%D9%81%D8%B1%D8%B3%D8%A7%D9%8A",
     "de": "https://de.wikipedia.org/wiki/Schloss_Versailles",
+    "el": "https://el.wikipedia.org/wiki/%CE%91%CE%BD%CE%AC%CE%BA%CF%84%CE%BF%CF%81%CE%BF_%CF%84%CF%89%CE%BD_%CE%92%CE%B5%CF%81%CF%83%CE%B1%CE%BB%CE%BB%CE%B9%CF%8E%CE%BD",
     "es": "https://es.wikipedia.org/wiki/Palacio_de_Versalles",
     "fa": "https://fa.wikipedia.org/wiki/%DA%A9%D8%A7%D8%AE_%D9%88%D8%B1%D8%B3%D8%A7%DB%8C",
     "fr": "https://fr.wikipedia.org/wiki/Ch%C3%A2teau_de_Versailles",
@@ -1067,6 +1275,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Palermo": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A8%D8%A7%D9%84%D9%8A%D8%B1%D9%85%D9%88",
     "de": "https://de.wikipedia.org/wiki/Palermo",
+    "el": "https://el.wikipedia.org/wiki/%CE%A0%CE%B1%CE%BB%CE%AD%CF%81%CE%BC%CE%BF",
     "es": "https://es.wikipedia.org/wiki/Palermo",
     "fa": "https://fa.wikipedia.org/wiki/%D9%BE%D8%A7%D9%84%D8%B1%D9%85%D9%88",
     "fr": "https://fr.wikipedia.org/wiki/Palerme",
@@ -1078,6 +1287,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Panth%C3%A9on,_Paris": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%85%D9%82%D8%A8%D8%B1%D8%A9_%D8%A7%D9%84%D8%B9%D8%B8%D9%85%D8%A7%D8%A1_(%D8%A8%D8%A7%D8%B1%D9%8A%D8%B3)",
     "de": "https://de.wikipedia.org/wiki/Panth%C3%A9on_(Paris)",
+    "el": "https://el.wikipedia.org/wiki/%CE%A0%CE%AC%CE%BD%CE%B8%CE%B5%CE%BF%CE%BD_(%CE%A0%CE%B1%CF%81%CE%AF%CF%83%CE%B9)",
     "es": "https://es.wikipedia.org/wiki/Pante%C3%B3n_de_Par%C3%ADs",
     "fa": "https://fa.wikipedia.org/wiki/%D9%BE%D8%A7%D9%86%D8%AA%D8%A6%D9%88%D9%86_(%D9%BE%D8%A7%D8%B1%DB%8C%D8%B3)",
     "fr": "https://fr.wikipedia.org/wiki/Panth%C3%A9on_(Paris)",
@@ -1089,6 +1299,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Paris": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B1%D9%8A%D8%B3",
     "de": "https://de.wikipedia.org/wiki/Paris",
+    "el": "https://el.wikipedia.org/wiki/%CE%A0%CE%B1%CF%81%CE%AF%CF%83%CE%B9",
     "es": "https://es.wikipedia.org/wiki/Par%C3%ADs",
     "fa": "https://fa.wikipedia.org/wiki/%D9%BE%D8%A7%D8%B1%DB%8C%D8%B3",
     "fr": "https://fr.wikipedia.org/wiki/Paris",
@@ -1100,6 +1311,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Paris_Observatory": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%85%D8%B1%D8%B5%D8%AF_%D8%A8%D8%A7%D8%B1%D9%8A%D8%B3",
     "de": "https://de.wikipedia.org/wiki/Pariser_Observatorium",
+    "el": "https://el.wikipedia.org/wiki/%CE%91%CF%83%CF%84%CE%B5%CF%81%CE%BF%CF%83%CE%BA%CE%BF%CF%80%CE%B5%CE%AF%CE%BF_%CF%84%CF%89%CE%BD_%CE%A0%CE%B1%CF%81%CE%B9%CF%83%CE%AF%CF%89%CE%BD",
     "es": "https://es.wikipedia.org/wiki/Observatorio_de_Par%C3%ADs",
     "fa": "https://fa.wikipedia.org/wiki/%D8%B1%D8%B5%D8%AF%D8%AE%D8%A7%D9%86%D9%87_%D9%BE%D8%A7%D8%B1%DB%8C%D8%B3",
     "fr": "https://fr.wikipedia.org/wiki/Observatoire_de_Paris_-_PSL",
@@ -1118,9 +1330,22 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
     "ru": "https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%81%D0%B5%D0%BE-%D0%B4%D0%B5-%D0%93%D1%80%D0%B0%D1%81%D0%B8%D1%8F",
     "zh": "https://zh.wikipedia.org/wiki/%E6%A0%BC%E6%8B%89%E8%A5%BF%E4%BA%9A%E5%A4%A7%E9%81%93"
   },
+  "Patras": {
+    "ar": "https://ar.wikipedia.org/wiki/%D8%A8%D8%AA%D8%B1%D8%A7%D8%B3",
+    "de": "https://de.wikipedia.org/wiki/Patras",
+    "el": "https://el.wikipedia.org/wiki/%CE%A0%CE%AC%CF%84%CF%81%CE%B1",
+    "es": "https://es.wikipedia.org/wiki/Patras",
+    "fa": "https://fa.wikipedia.org/wiki/%D9%BE%D8%A7%D8%AA%D8%B1%D8%A7%D8%B3",
+    "fr": "https://fr.wikipedia.org/wiki/Patras",
+    "it": "https://it.wikipedia.org/wiki/Patrasso",
+    "ja": "https://ja.wikipedia.org/wiki/%E3%83%91%E3%83%88%E3%83%A9",
+    "ru": "https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%82%D1%80%D1%8B",
+    "zh": "https://zh.wikipedia.org/wiki/%E5%B8%95%E7%89%B9%E9%9B%B7_(%E5%9F%8E%E5%B8%82)"
+  },
   "Persepolis": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%AA%D8%AE%D8%AA_%D8%AC%D9%85%D8%B4%D9%8A%D8%AF",
     "de": "https://de.wikipedia.org/wiki/Persepolis",
+    "el": "https://el.wikipedia.org/wiki/%CE%A0%CE%B5%CF%81%CF%83%CE%AD%CF%80%CE%BF%CE%BB%CE%B7",
     "es": "https://es.wikipedia.org/wiki/Pers%C3%A9polis",
     "fa": "https://fa.wikipedia.org/wiki/%D8%AA%D8%AE%D8%AA_%D8%AC%D9%85%D8%B4%DB%8C%D8%AF",
     "fr": "https://fr.wikipedia.org/wiki/Pers%C3%A9polis",
@@ -1132,6 +1357,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Petra": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A8%D8%AA%D8%B1%D8%A7%D8%A1",
     "de": "https://de.wikipedia.org/wiki/Petra_(Jordanien)",
+    "el": "https://el.wikipedia.org/wiki/%CE%A0%CE%AD%CF%84%CF%81%CE%B1_%CE%99%CE%BF%CF%81%CE%B4%CE%B1%CE%BD%CE%AF%CE%B1%CF%82",
     "es": "https://es.wikipedia.org/wiki/Petra",
     "fa": "https://fa.wikipedia.org/wiki/%D9%BE%D8%AA%D8%B1%D8%A7",
     "fr": "https://fr.wikipedia.org/wiki/P%C3%A9tra",
@@ -1154,6 +1380,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Plaza_Mayor,_Madrid": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A8%D9%84%D8%A7%D8%AB%D8%A7_%D9%85%D8%A7%D9%8A%D9%88%D8%B1_(%D9%85%D8%AF%D8%B1%D9%8A%D8%AF)",
     "de": "https://de.wikipedia.org/wiki/Plaza_Mayor_(Madrid)",
+    "el": "https://el.wikipedia.org/wiki/%CE%A0%CE%BB%CE%AC%CE%B8%CE%B1_%CE%9C%CE%B1%CE%B3%CE%B9%CF%8C%CF%81_(%CE%9C%CE%B1%CE%B4%CF%81%CE%AF%CF%84%CE%B7)",
     "es": "https://es.wikipedia.org/wiki/Plaza_Mayor_de_Madrid",
     "fa": "https://fa.wikipedia.org/wiki/%D9%BE%D9%84%D8%A7%D8%B2%D8%A7_%D9%85%D8%A7%DB%8C%D9%88%D8%B1_(%D9%85%D8%A7%D8%AF%D8%B1%DB%8C%D8%AF)",
     "fr": "https://fr.wikipedia.org/wiki/Plaza_Mayor_de_Madrid",
@@ -1175,6 +1402,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Rabat": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B1%D8%A8%D8%A7%D8%B7",
     "de": "https://de.wikipedia.org/wiki/Rabat",
+    "el": "https://el.wikipedia.org/wiki/%CE%A1%CE%B1%CE%BC%CF%80%CE%AC%CF%84",
     "es": "https://es.wikipedia.org/wiki/Rabat",
     "fa": "https://fa.wikipedia.org/wiki/%D8%B1%D8%A8%D8%A7%D8%B7_(%D9%85%D8%B1%D8%A7%DA%A9%D8%B4)",
     "fr": "https://fr.wikipedia.org/wiki/Rabat",
@@ -1186,6 +1414,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Rasht": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%B1%D8%B4%D8%AA",
     "de": "https://de.wikipedia.org/wiki/Rascht",
+    "el": "https://el.wikipedia.org/wiki/%CE%A1%CE%B1%CF%83%CF%84_(%CF%80%CF%8C%CE%BB%CE%B7_%CE%99%CF%81%CE%AC%CE%BD)",
     "es": "https://es.wikipedia.org/wiki/Rasht",
     "fa": "https://fa.wikipedia.org/wiki/%D8%B1%D8%B4%D8%AA",
     "fr": "https://fr.wikipedia.org/wiki/Racht",
@@ -1205,9 +1434,22 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
     "ru": "https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D0%B0%D0%BD_(%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%BA%D0%B0%D0%BD%D0%B4)",
     "zh": "https://zh.wikipedia.org/wiki/%E9%9B%B7%E5%90%89%E6%96%AF%E5%9D%A6%E5%BB%A3%E5%A0%B4"
   },
+  "Rhodes_(city)": {
+    "ar": "https://ar.wikipedia.org/wiki/%D8%B1%D9%88%D8%AF%D8%B3_(%D9%85%D8%AF%D9%8A%D9%86%D8%A9)",
+    "de": "https://de.wikipedia.org/wiki/Rhodos_(Stadt)",
+    "el": "https://el.wikipedia.org/wiki/%CE%A1%CF%8C%CE%B4%CE%BF%CF%82_(%CF%80%CF%8C%CE%BB%CE%B7)",
+    "es": "https://es.wikipedia.org/wiki/Rodas_(ciudad)",
+    "fa": "https://fa.wikipedia.org/wiki/%D8%B1%D8%AF%D8%B3_(%D8%B4%D9%87%D8%B1)",
+    "fr": "https://fr.wikipedia.org/wiki/Rhodes_(ville)",
+    "it": "https://it.wikipedia.org/wiki/Rodi_(citt%C3%A0)",
+    "ja": "https://ja.wikipedia.org/wiki/%E3%83%AD%E3%83%89%E3%82%B9",
+    "ru": "https://ru.wikipedia.org/wiki/%D0%A0%D0%BE%D0%B4%D0%BE%D1%81_(%D0%B3%D0%BE%D1%80%D0%BE%D0%B4)",
+    "zh": "https://zh.wikipedia.org/wiki/%E7%BE%85%E5%BE%97_(%E5%9F%8E%E5%B8%82)"
+  },
   "Riyadh": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6",
     "de": "https://de.wikipedia.org/wiki/Riad",
+    "el": "https://el.wikipedia.org/wiki/%CE%A1%CE%B9%CE%AC%CE%BD%CF%84",
     "es": "https://es.wikipedia.org/wiki/Riad",
     "fa": "https://fa.wikipedia.org/wiki/%D8%B1%DB%8C%D8%A7%D8%B6",
     "fr": "https://fr.wikipedia.org/wiki/Riyad",
@@ -1219,6 +1461,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Rouen": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%B1%D9%88%D8%A7%D9%86",
     "de": "https://de.wikipedia.org/wiki/Rouen",
+    "el": "https://el.wikipedia.org/wiki/%CE%A1%CE%BF%CF%85%CE%AD%CE%BD",
     "es": "https://es.wikipedia.org/wiki/Ruan",
     "fa": "https://fa.wikipedia.org/wiki/%D8%B1%D9%88%D8%A2%D9%86_(%D9%81%D8%B1%D8%A7%D9%86%D8%B3%D9%87)",
     "fr": "https://fr.wikipedia.org/wiki/Rouen",
@@ -1241,6 +1484,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Royal_Observatory,_Greenwich": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%85%D8%B1%D8%B5%D8%AF_%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A_(%D8%BA%D8%B1%D9%8A%D9%86%D8%AA%D8%B4)",
     "de": "https://de.wikipedia.org/wiki/Royal_Greenwich_Observatory",
+    "el": "https://el.wikipedia.org/wiki/%CE%91%CF%83%CF%84%CE%B5%CF%81%CE%BF%CF%83%CE%BA%CE%BF%CF%80%CE%B5%CE%AF%CE%BF_%CF%84%CE%BF%CF%85_%CE%93%CE%BA%CF%81%CE%AE%CE%BD%CE%BF%CF%85%CE%B9%CF%84%CF%82",
     "es": "https://es.wikipedia.org/wiki/Real_Observatorio_de_Greenwich",
     "fa": "https://fa.wikipedia.org/wiki/%D8%B1%D8%B5%D8%AF%D8%AE%D8%A7%D9%86%D9%87_%D8%B3%D9%84%D8%B7%D9%86%D8%AA%DB%8C_%DA%AF%D8%B1%DB%8C%D9%86%D9%88%DB%8C%DA%86",
     "fr": "https://fr.wikipedia.org/wiki/Observatoire_royal_de_Greenwich",
@@ -1261,6 +1505,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Salzburg": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%B2%D8%A7%D9%84%D8%AA%D8%B3%D8%A8%D9%88%D8%B1%D8%BA",
     "de": "https://de.wikipedia.org/wiki/Salzburg",
+    "el": "https://el.wikipedia.org/wiki/%CE%A3%CE%AC%CE%BB%CF%84%CF%83%CE%BC%CF%80%CE%BF%CF%85%CF%81%CE%B3%CE%BA",
     "es": "https://es.wikipedia.org/wiki/Salzburgo",
     "fa": "https://fa.wikipedia.org/wiki/%D8%B3%D8%A7%D9%84%D8%B2%D8%A8%D9%88%D8%B1%DA%AF",
     "fr": "https://fr.wikipedia.org/wiki/Salzbourg",
@@ -1272,6 +1517,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "San_Carlos_de_Bariloche": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B1%D9%8A%D9%84%D9%88%D8%AA%D8%B4%D9%8A",
     "de": "https://de.wikipedia.org/wiki/Bariloche",
+    "el": "https://el.wikipedia.org/wiki/%CE%9C%CF%80%CE%B1%CF%81%CE%B9%CE%BB%CF%8C%CF%84%CF%83%CE%B5",
     "es": "https://es.wikipedia.org/wiki/San_Carlos_de_Bariloche",
     "fa": "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B1%DB%8C%D9%84%D9%88%DA%86%D9%87",
     "fr": "https://fr.wikipedia.org/wiki/San_Carlos_de_Bariloche",
@@ -1297,6 +1543,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Santiago": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%B3%D8%A7%D9%86%D8%AA%D9%8A%D8%A7%D8%BA%D9%88",
     "de": "https://de.wikipedia.org/wiki/Santiago_de_Chile",
+    "el": "https://el.wikipedia.org/wiki/%CE%A3%CE%B1%CE%BD%CF%84%CE%B9%CE%AC%CE%B3%CE%BF",
     "es": "https://es.wikipedia.org/wiki/Santiago_de_Chile",
     "fa": "https://fa.wikipedia.org/wiki/%D8%B3%D8%A7%D9%86%D8%AA%DB%8C%D8%A7%DA%AF%D9%88",
     "fr": "https://fr.wikipedia.org/wiki/Santiago",
@@ -1305,9 +1552,22 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
     "ru": "https://ru.wikipedia.org/wiki/%D0%A1%D0%B0%D0%BD%D1%82%D1%8C%D1%8F%D0%B3%D0%BE",
     "zh": "https://zh.wikipedia.org/wiki/%E5%9C%A3%E5%9C%B0%E4%BA%9A%E5%93%A5_(%E6%99%BA%E5%88%A9)"
   },
+  "Santorini": {
+    "ar": "https://ar.wikipedia.org/wiki/%D8%B3%D9%86%D8%AA%D9%88%D8%B1%D9%8A%D9%86%D9%8A",
+    "de": "https://de.wikipedia.org/wiki/Santorin",
+    "el": "https://el.wikipedia.org/wiki/%CE%A3%CE%B1%CE%BD%CF%84%CE%BF%CF%81%CE%AF%CE%BD%CE%B7",
+    "es": "https://es.wikipedia.org/wiki/Santorini",
+    "fa": "https://fa.wikipedia.org/wiki/%D8%B3%D8%A7%D9%86%D8%AA%D9%88%D8%B1%DB%8C%D9%86%DB%8C",
+    "fr": "https://fr.wikipedia.org/wiki/Santorin",
+    "it": "https://it.wikipedia.org/wiki/Santorini",
+    "ja": "https://ja.wikipedia.org/wiki/%E3%82%B5%E3%83%B3%E3%83%88%E3%83%AA%E3%83%BC%E3%83%8B%E5%B3%B6",
+    "ru": "https://ru.wikipedia.org/wiki/%D0%A2%D0%B8%D1%80%D0%B0_(%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B2)",
+    "zh": "https://zh.wikipedia.org/wiki/%E5%9C%A3%E6%89%98%E9%87%8C%E5%B0%BC"
+  },
   "Sapporo": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%B3%D8%A7%D8%A8%D9%88%D8%B1%D9%88",
     "de": "https://de.wikipedia.org/wiki/Sapporo",
+    "el": "https://el.wikipedia.org/wiki/%CE%A3%CE%B1%CF%80%CF%80%CF%8C%CF%81%CE%BF",
     "es": "https://es.wikipedia.org/wiki/Sapporo",
     "fa": "https://fa.wikipedia.org/wiki/%D8%B3%D8%A7%D9%BE%D9%88%D8%B1%D9%88",
     "fr": "https://fr.wikipedia.org/wiki/Sapporo",
@@ -1326,6 +1586,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Sendai": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%B3%D9%86%D8%AF%D8%A7%D9%8A",
     "de": "https://de.wikipedia.org/wiki/Sendai",
+    "el": "https://el.wikipedia.org/wiki/%CE%A3%CE%B5%CE%BD%CF%84%CE%AC%CE%B9",
     "es": "https://es.wikipedia.org/wiki/Sendai",
     "fa": "https://fa.wikipedia.org/wiki/%D8%B3%D9%86%D8%AF%D8%A7%DB%8C",
     "fr": "https://fr.wikipedia.org/wiki/Sendai",
@@ -1337,6 +1598,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Seville": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A5%D8%B4%D8%A8%D9%8A%D9%84%D9%8A%D8%A9",
     "de": "https://de.wikipedia.org/wiki/Sevilla",
+    "el": "https://el.wikipedia.org/wiki/%CE%A3%CE%B5%CE%B2%CE%AF%CE%BB%CE%BB%CE%B7",
     "es": "https://es.wikipedia.org/wiki/Sevilla",
     "fa": "https://fa.wikipedia.org/wiki/%D8%B3%D9%88%DB%8C%D8%A7_(%D8%B4%D9%87%D8%B1)",
     "fr": "https://fr.wikipedia.org/wiki/S%C3%A9ville",
@@ -1348,6 +1610,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Shenzhen": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%B4%D9%86%D8%AC%D9%86_(%D8%A7%D9%84%D8%B5%D9%8A%D9%86)",
     "de": "https://de.wikipedia.org/wiki/Shenzhen",
+    "el": "https://el.wikipedia.org/wiki/%CE%A3%CE%B5%CE%BD%CF%84%CF%83%CE%AD%CE%BD",
     "es": "https://es.wikipedia.org/wiki/Shenzhen",
     "fa": "https://fa.wikipedia.org/wiki/%D8%B4%D9%86%DA%98%D9%86",
     "fr": "https://fr.wikipedia.org/wiki/Shenzhen",
@@ -1359,6 +1622,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Shibuya": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%B4%D9%8A%D8%A8%D9%88%D9%8A%D8%A7_(%D8%B7%D9%88%D9%83%D9%8A%D9%88)",
     "de": "https://de.wikipedia.org/wiki/Shibuya",
+    "el": "https://el.wikipedia.org/wiki/%CE%A3%CE%B9%CE%BC%CF%80%CE%BF%CF%8D%CE%B3%CE%B9%CE%B1",
     "es": "https://es.wikipedia.org/wiki/Shibuya_(Tokio)",
     "fa": "https://fa.wikipedia.org/wiki/%D8%B4%DB%8C%D8%A8%D9%88%DB%8C%D8%A7-%DA%A9%D9%88_(%D8%AA%D9%88%DA%A9%DB%8C%D9%88)",
     "fr": "https://fr.wikipedia.org/wiki/Shibuya",
@@ -1370,6 +1634,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Shiraz": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%B4%D9%8A%D8%B1%D8%A7%D8%B2",
     "de": "https://de.wikipedia.org/wiki/Schiras",
+    "el": "https://el.wikipedia.org/wiki/%CE%A3%CE%B9%CF%81%CE%AC%CE%B6",
     "es": "https://es.wikipedia.org/wiki/Shiraz",
     "fa": "https://fa.wikipedia.org/wiki/%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2",
     "fr": "https://fr.wikipedia.org/wiki/Chiraz",
@@ -1381,6 +1646,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Sochi": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%B3%D9%88%D8%AA%D8%B4%D9%8A",
     "de": "https://de.wikipedia.org/wiki/Sotschi",
+    "el": "https://el.wikipedia.org/wiki/%CE%A3%CF%8C%CF%84%CF%83%CE%B9",
     "es": "https://es.wikipedia.org/wiki/Sochi",
     "fa": "https://fa.wikipedia.org/wiki/%D8%B3%D9%88%DA%86%DB%8C",
     "fr": "https://fr.wikipedia.org/wiki/Sotchi",
@@ -1405,6 +1671,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Speicherstadt": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%85%D8%AF%D9%8A%D9%86%D8%A9_%D8%A7%D9%84%D8%AA%D8%AE%D8%B2%D9%8A%D9%86",
     "de": "https://de.wikipedia.org/wiki/Speicherstadt",
+    "el": "https://el.wikipedia.org/wiki/%CE%A3%CF%80%CE%AC%CE%B9%CF%87%CE%B5%CF%81%CF%83%CF%84%CE%B1%CE%BD%CF%84",
     "es": "https://es.wikipedia.org/wiki/Speicherstadt",
     "fa": "https://fa.wikipedia.org/wiki/%D8%B4%D9%87%D8%B1%DA%A9_%D8%A7%D9%86%D8%A8%D8%A7%D8%B1%DB%8C_%D9%87%D8%A7%D9%85%D8%A8%D9%88%D8%B1%DA%AF",
     "fr": "https://fr.wikipedia.org/wiki/Speicherstadt",
@@ -1415,6 +1682,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Strasbourg": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%B3%D8%AA%D8%B1%D8%A7%D8%B3%D8%A8%D9%88%D8%B1%D8%BA",
     "de": "https://de.wikipedia.org/wiki/Stra%C3%9Fburg",
+    "el": "https://el.wikipedia.org/wiki/%CE%A3%CF%84%CF%81%CE%B1%CF%83%CE%B2%CE%BF%CF%8D%CF%81%CE%B3%CE%BF",
     "es": "https://es.wikipedia.org/wiki/Estrasburgo",
     "fa": "https://fa.wikipedia.org/wiki/%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%B3%D8%A8%D9%88%D8%B1%DA%AF",
     "fr": "https://fr.wikipedia.org/wiki/Strasbourg",
@@ -1426,6 +1694,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Suzhou": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%B3%D9%88%D8%AC%D9%88_(%D9%85%D8%AF%D9%8A%D9%86%D8%A9)",
     "de": "https://de.wikipedia.org/wiki/Suzhou_(Jiangsu)",
+    "el": "https://el.wikipedia.org/wiki/%CE%A3%CE%BF%CF%85%CF%84%CF%83%CF%8C%CE%BF%CF%85",
     "es": "https://es.wikipedia.org/wiki/Suzhou",
     "fa": "https://fa.wikipedia.org/wiki/%D8%B3%D9%88%DA%98%D9%88%D9%88_(%D8%AC%DB%8C%D9%86%D8%A7%DA%AF%E2%80%8C%D8%B3%D9%88)",
     "fr": "https://fr.wikipedia.org/wiki/Suzhou",
@@ -1437,6 +1706,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Tabriz": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%AA%D8%A8%D8%B1%D9%8A%D8%B2",
     "de": "https://de.wikipedia.org/wiki/T%C3%A4bris",
+    "el": "https://el.wikipedia.org/wiki/%CE%A4%CE%B1%CE%BC%CF%80%CF%81%CE%AF%CE%B6",
     "es": "https://es.wikipedia.org/wiki/Tabriz",
     "fa": "https://fa.wikipedia.org/wiki/%D8%AA%D8%A8%D8%B1%DB%8C%D8%B2",
     "fr": "https://fr.wikipedia.org/wiki/Tabriz",
@@ -1458,6 +1728,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Toronto": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%AA%D9%88%D8%B1%D9%86%D8%AA%D9%88",
     "de": "https://de.wikipedia.org/wiki/Toronto",
+    "el": "https://el.wikipedia.org/wiki/%CE%A4%CE%BF%CF%81%CF%8C%CE%BD%CF%84%CE%BF",
     "es": "https://es.wikipedia.org/wiki/Toronto",
     "fa": "https://fa.wikipedia.org/wiki/%D8%AA%D9%88%D8%B1%D9%86%D8%AA%D9%88",
     "fr": "https://fr.wikipedia.org/wiki/Toronto",
@@ -1468,6 +1739,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   },
   "Trastevere": {
     "de": "https://de.wikipedia.org/wiki/Trastevere",
+    "el": "https://el.wikipedia.org/wiki/%CE%A4%CF%81%CE%B1%CF%83%CF%84%CE%AD%CE%B2%CE%B5%CF%81%CE%B5",
     "es": "https://es.wikipedia.org/wiki/Trast%C3%A9vere",
     "fa": "https://fa.wikipedia.org/wiki/%D8%AA%D8%B1%D8%A7%D8%B3%D8%AA%D9%87%E2%80%8C%D9%88%D8%B1%D9%87",
     "fr": "https://fr.wikipedia.org/wiki/Trastevere",
@@ -1479,6 +1751,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Trieste": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%AA%D8%B1%D9%8A%D9%8A%D8%B3%D8%AA%D9%8A",
     "de": "https://de.wikipedia.org/wiki/Triest",
+    "el": "https://el.wikipedia.org/wiki/%CE%A4%CE%B5%CF%81%CE%B3%CE%AD%CF%83%CF%84%CE%B7",
     "es": "https://es.wikipedia.org/wiki/Trieste",
     "fa": "https://fa.wikipedia.org/wiki/%D8%AA%D8%B1%DB%8C%D8%B3%D8%AA%D9%87",
     "fr": "https://fr.wikipedia.org/wiki/Trieste",
@@ -1501,6 +1774,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Tunis": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%AA%D9%88%D9%86%D8%B3_(%D9%85%D8%AF%D9%8A%D9%86%D8%A9)",
     "de": "https://de.wikipedia.org/wiki/Tunis",
+    "el": "https://el.wikipedia.org/wiki/%CE%A4%CF%8D%CE%BD%CE%B9%CE%B4%CE%B1",
     "es": "https://es.wikipedia.org/wiki/T%C3%BAnez_(ciudad)",
     "fa": "https://fa.wikipedia.org/wiki/%D8%B4%D9%87%D8%B1_%D8%AA%D9%88%D9%86%D8%B3",
     "fr": "https://fr.wikipedia.org/wiki/Tunis",
@@ -1512,6 +1786,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Turin": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%AA%D9%88%D8%B1%D9%8A%D9%86%D9%88",
     "de": "https://de.wikipedia.org/wiki/Turin",
+    "el": "https://el.wikipedia.org/wiki/%CE%A4%CE%BF%CF%81%CE%AF%CE%BD%CE%BF",
     "es": "https://es.wikipedia.org/wiki/Tur%C3%ADn",
     "fa": "https://fa.wikipedia.org/wiki/%D8%AA%D9%88%D8%B1%DB%8C%D9%86",
     "fr": "https://fr.wikipedia.org/wiki/Turin",
@@ -1534,6 +1809,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Vaduz": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%81%D8%A7%D8%AF%D9%88%D8%AA%D8%B3",
     "de": "https://de.wikipedia.org/wiki/Vaduz",
+    "el": "https://el.wikipedia.org/wiki/%CE%92%CE%B1%CE%BD%CF%84%CE%BF%CF%8D%CE%B6",
     "es": "https://es.wikipedia.org/wiki/Vaduz",
     "fa": "https://fa.wikipedia.org/wiki/%D9%81%D8%A7%D8%AF%D9%88%D8%AA%D8%B3",
     "fr": "https://fr.wikipedia.org/wiki/Vaduz",
@@ -1545,6 +1821,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Valencia": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%A8%D9%84%D9%86%D8%B3%D9%8A%D8%A9",
     "de": "https://de.wikipedia.org/wiki/Valencia",
+    "el": "https://el.wikipedia.org/wiki/%CE%92%CE%B1%CE%BB%CE%AD%CE%BD%CE%B8%CE%B9%CE%B1",
     "es": "https://es.wikipedia.org/wiki/Valencia",
     "fa": "https://fa.wikipedia.org/wiki/%D9%88%D8%A7%D9%84%D9%86%D8%B3%DB%8C%D8%A7",
     "fr": "https://fr.wikipedia.org/wiki/Valence_(Espagne)",
@@ -1565,6 +1842,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Verona": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%81%D9%8A%D8%B1%D9%88%D9%86%D8%A7",
     "de": "https://de.wikipedia.org/wiki/Verona",
+    "el": "https://el.wikipedia.org/wiki/%CE%92%CE%B5%CF%81%CF%8C%CE%BD%CE%B1",
     "es": "https://es.wikipedia.org/wiki/Verona",
     "fa": "https://fa.wikipedia.org/wiki/%D9%88%D8%B1%D9%88%D9%86%D8%A7",
     "fr": "https://fr.wikipedia.org/wiki/V%C3%A9rone",
@@ -1576,6 +1854,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Vienna": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%81%D9%8A%D9%8A%D9%86%D8%A7",
     "de": "https://de.wikipedia.org/wiki/Wien",
+    "el": "https://el.wikipedia.org/wiki/%CE%92%CE%B9%CE%AD%CE%BD%CE%BD%CE%B7",
     "es": "https://es.wikipedia.org/wiki/Viena",
     "fa": "https://fa.wikipedia.org/wiki/%D9%88%DB%8C%D9%86",
     "fr": "https://fr.wikipedia.org/wiki/Vienne_(Autriche)",
@@ -1587,6 +1866,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Vladivostok": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%81%D9%84%D8%A7%D8%AF%D9%8A%D9%81%D9%88%D8%B3%D8%AA%D9%88%D9%83",
     "de": "https://de.wikipedia.org/wiki/Wladiwostok",
+    "el": "https://el.wikipedia.org/wiki/%CE%92%CE%BB%CE%B1%CE%B4%CE%B9%CE%B2%CE%BF%CF%83%CF%84%CF%8C%CE%BA",
     "es": "https://es.wikipedia.org/wiki/Vladivostok",
     "fa": "https://fa.wikipedia.org/wiki/%D9%88%D9%84%D8%A7%D8%AF%DB%8C%E2%80%8C%D9%88%D8%B3%D8%AA%D9%88%DA%A9",
     "fr": "https://fr.wikipedia.org/wiki/Vladivostok",
@@ -1606,9 +1886,20 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
     "ru": "https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D1%85%D1%83",
     "zh": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E6%B9%96"
   },
+  "White_Tower_of_Thessaloniki": {
+    "de": "https://de.wikipedia.org/wiki/Wei%C3%9Fer_Turm_(Thessaloniki)",
+    "el": "https://el.wikipedia.org/wiki/%CE%9B%CE%B5%CF%85%CE%BA%CF%8C%CF%82_%CE%A0%CF%8D%CF%81%CE%B3%CE%BF%CF%82",
+    "es": "https://es.wikipedia.org/wiki/Torre_Blanca_de_Tesal%C3%B3nica",
+    "fr": "https://fr.wikipedia.org/wiki/Tour_blanche_(Thessalonique)",
+    "it": "https://it.wikipedia.org/wiki/Torre_Bianca_di_Salonicco",
+    "ja": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%AF%E3%82%A4%E3%83%88%E3%82%BF%E3%83%AF%E3%83%BC_(%E3%83%86%E3%83%83%E3%82%B5%E3%83%AD%E3%83%8B%E3%82%AD)",
+    "ru": "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%BB%D0%B0%D1%8F_%D0%B1%D0%B0%D1%88%D0%BD%D1%8F_(%D0%A1%D0%B0%D0%BB%D0%BE%D0%BD%D0%B8%D0%BA%D0%B8)",
+    "zh": "https://zh.wikipedia.org/wiki/%E5%A1%9E%E8%90%A8%E6%B4%9B%E5%B0%BC%E5%9F%BA%E7%99%BD%E5%A1%94"
+  },
   "Xi%27an": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%B4%D9%8A%D8%A7%D9%86",
     "de": "https://de.wikipedia.org/wiki/Xi%E2%80%99an",
+    "el": "https://el.wikipedia.org/wiki/%CE%A3%CE%B9%CE%AC%CE%BD",
     "es": "https://es.wikipedia.org/wiki/Xi'an",
     "fa": "https://fa.wikipedia.org/wiki/%D8%B4%DB%8C%E2%80%8C%D8%A2%D9%86",
     "fr": "https://fr.wikipedia.org/wiki/Xi'an",
@@ -1620,6 +1911,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Yazd": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%8A%D8%B2%D8%AF",
     "de": "https://de.wikipedia.org/wiki/Yazd",
+    "el": "https://el.wikipedia.org/wiki/%CE%93%CE%B9%CE%B1%CE%B6%CE%BD%CF%84",
     "es": "https://es.wikipedia.org/wiki/Yazd",
     "fa": "https://fa.wikipedia.org/wiki/%DB%8C%D8%B2%D8%AF",
     "fr": "https://fr.wikipedia.org/wiki/Yazd",
@@ -1631,6 +1923,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Yekaterinburg": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%8A%D9%83%D8%A7%D8%AA%D8%B1%D9%8A%D9%86%D8%A8%D9%88%D8%B1%D8%BA",
     "de": "https://de.wikipedia.org/wiki/Jekaterinburg",
+    "el": "https://el.wikipedia.org/wiki/%CE%93%CE%B5%CE%BA%CE%B1%CF%84%CE%B5%CF%81%CE%B9%CE%BD%CE%BC%CF%80%CE%BF%CF%8D%CF%81%CE%B3%CE%BA",
     "es": "https://es.wikipedia.org/wiki/Ekaterimburgo",
     "fa": "https://fa.wikipedia.org/wiki/%DB%8C%DA%A9%D8%A7%D8%AA%D8%B1%DB%8C%D9%86%D8%A8%D9%88%D8%B1%DA%AF",
     "fr": "https://fr.wikipedia.org/wiki/Iekaterinbourg",
@@ -1642,6 +1935,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "York": {
     "ar": "https://ar.wikipedia.org/wiki/%D9%8A%D9%88%D8%B1%D9%83",
     "de": "https://de.wikipedia.org/wiki/York",
+    "el": "https://el.wikipedia.org/wiki/%CE%93%CE%B9%CE%BF%CF%81%CE%BA",
     "es": "https://es.wikipedia.org/wiki/York",
     "fa": "https://fa.wikipedia.org/wiki/%DB%8C%D9%88%D8%B1%DA%A9",
     "fr": "https://fr.wikipedia.org/wiki/York",
@@ -1653,6 +1947,7 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
   "Zurich": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%B2%D9%8A%D9%88%D8%B1%D8%AE",
     "de": "https://de.wikipedia.org/wiki/Z%C3%BCrich",
+    "el": "https://el.wikipedia.org/wiki/%CE%96%CF%85%CF%81%CE%AF%CF%87%CE%B7",
     "es": "https://es.wikipedia.org/wiki/Z%C3%BArich",
     "fa": "https://fa.wikipedia.org/wiki/%D8%B2%D9%88%D8%B1%DB%8C%D8%AE",
     "fr": "https://fr.wikipedia.org/wiki/Zurich",

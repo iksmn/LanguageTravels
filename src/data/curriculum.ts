@@ -61,6 +61,7 @@ export const LANGUAGES = [
   { code: "ru", name: "Russo", native: "Русский", greeting: "Привет!", flag: "ru", available: true },
   { code: "fa", name: "Farsi", native: "فارسی", greeting: "سلام!", flag: "ir", available: true },
   { code: "ar", name: "Árabe", native: "العربية", greeting: "مرحبًا!", flag: "sa", available: true },
+  { code: "el", name: "Grego", native: "Ελληνικά", greeting: "Γεια σας!", flag: "gr", available: true },
 ] as const;
 
 export type LangCode = (typeof LANGUAGES)[number]["code"];

@@ -14,7 +14,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LANGS = ["fr", "de", "es", "it", "zh", "ru", "ja", "ar", "fa"]
+LANGS = ["fr", "de", "es", "it", "zh", "ru", "ja", "ar", "fa", "el"]
 SOURCES = ["src/data/geo.ts", "src/data/driveLessons.ts", "src/data/driveLessonsExtra.ts"]
 OUT = ROOT / "src/data/wikiLocalized.ts"
 UA = "LanguageOdyssey/1.0 (https://github.com/iksmn/LanguageTravels)"

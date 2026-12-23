@@ -11,7 +11,7 @@ import {
 } from "../lib/listening";
 import { Icon } from "./Icons";
 
-const NON_LATIN = new Set<LangCode>(["zh", "ja", "ru", "fa", "ar"]);
+const NON_LATIN = new Set<LangCode>(["zh", "ja", "ru", "fa", "ar", "el"]);
 
 /**
  * Painel de Prática de Listening & Ditado ao Vivo (estilo Clozemaster) para todos os 10 idiomas:

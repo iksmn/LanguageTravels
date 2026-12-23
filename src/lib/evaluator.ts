@@ -24,7 +24,7 @@ export function normalizeAnswer(raw: string, lang: LangCode): string {
     .replace(/\s+([?!.,;:])/g, "$1");
 
   // Remove pontuação final simples (latina, CJK e árabe) para comparação justa
-  s = s.replace(/[.!?。！？؟]+$/g, "").replace(/^[¿¡]+/g, "").trim();
+  s = s.replace(/[.!?;。！？؟]+$/g, "").replace(/^[¿¡]+/g, "").trim();
 
   if (lang === "zh" || lang === "ja") {
     return s.replace(/\s+/g, "").toLowerCase();
@@ -104,7 +104,7 @@ function buildAcceptableVariants(expected: string, lang: LangCode, reading?: str
   if (reading) {
     // Em mandarim/japonês/russo, aceitar também Pinyin/transliteração exata como variante válida
     const cleanReading = normalizeAnswer(reading.replace(/^\/|\/$/g, ""), lang);
-    if (cleanReading && ["zh", "ja", "ru", "fa", "ar"].includes(lang)) {
+    if (cleanReading && ["zh", "ja", "ru", "fa", "ar", "el"].includes(lang)) {
       variants.push(cleanReading);
     }
   }
@@ -151,6 +151,9 @@ function buildAcceptableVariants(expected: string, lang: LangCode, reading?: str
   }
   if (lang === "ru") {
     variants.push(base.replace(/ё/g, "е"));
+  }
+  if (lang === "el") {
+    variants.push(base.replace(/ς/g, "σ"));
   }
 
   return [...new Set(variants)];

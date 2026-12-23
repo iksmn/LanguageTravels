@@ -120,6 +120,20 @@ export function Flag({ code, size = 22 }: { code: string; size?: number }) {
         </>
       );
       break;
+    case "gr":
+      inner = (
+        <>
+          <rect width="24" height="16" fill="#0d5eaf" />
+          <rect y="1.78" width="24" height="1.78" fill="#fffdf4" />
+          <rect y="5.33" width="24" height="1.78" fill="#fffdf4" />
+          <rect y="8.89" width="24" height="1.78" fill="#fffdf4" />
+          <rect y="12.44" width="24" height="1.78" fill="#fffdf4" />
+          <rect width="9" height="8.89" fill="#0d5eaf" />
+          <rect x="3.6" width="1.8" height="8.89" fill="#fffdf4" />
+          <rect y="3.55" width="9" height="1.8" fill="#fffdf4" />
+        </>
+      );
+      break;
     default:
       inner = <rect width="24" height="16" fill="#e4dcc6" />;
   }

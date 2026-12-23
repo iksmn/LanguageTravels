@@ -442,6 +442,38 @@ export const ODYSSEY_PROJECTS: Record<LangCode, OdysseyProjectMeta> = {
     ageUnit: "سنة",
     dailyRoutineMin: 65,
   },
+  el: {
+    code: "el",
+    iso: "el-GR",
+    idPrefix: "EL",
+    name: "Grego",
+    native: "Ελληνικά",
+    flag: "gr",
+    projectTitle: "Ελληνική Οδύσσεια — A Odisseia Grega",
+    methodTitle: "Γλωσσικά Νησιά · Ilhas Linguísticas",
+    motto: "Η γλώσσα είναι ένα ταξίδι στο Αιγαίο.",
+    mottoPt: "O idioma é uma viagem pelo Egeu.",
+    cefrStart: "A1",
+    cefrGoal: "A1–A2",
+    frequencyDict: "A Frequency Dictionary of Modern Greek (Routledge)",
+    linguisticSpace: "Grécia & Chipre (GR · CY)",
+    ankiDeck: "Ελληνικά::Γλωσσικά Νησιά",
+    ankiColumn: "Ελληνικά",
+    ankiLevelKey: "level",
+    ankiIslandKey: "island",
+    ankiDayKey: "day",
+    hideReadingOnFrontByDefault: true,
+    readingLabel: "Transliteração",
+    specialChars: ["ά", "έ", "ή", "ί", "ό", "ύ", "ώ", "ϊ", "ϋ", "ς", "θ", "ξ", "ψ", "ω", "δ", "γ", "λ", "π", "σ", "φ", "χ", ";"],
+    praiseExact: "Μπράβο! (Brávo!) Resposta exata.",
+    praiseVariant: "Aceitável / Variante válida (+1).",
+    diplomaTitle: "Δίπλωμα — Ελληνική Οδύσσεια",
+    passportSubtitle: "Διαβατήριο Μάθησης · 15 Νησιά",
+    islandWord: "Νησί",
+    dayWord: "Ημέρα",
+    ageUnit: "ετών",
+    dailyRoutineMin: 60,
+  },
 };
 
 export interface IslandBlueprint {
@@ -486,6 +518,7 @@ export const ISLAND_BLUEPRINTS: IslandBlueprint[] = [
       ja: "自己紹介とアイデンティティ",
       fa: "معرفی و هویت",
       ar: "الهوية والتعارف",
+      el: "Ταυτότητα και γνωριμία",
     },
   },
   {
@@ -512,6 +545,7 @@ export const ISLAND_BLUEPRINTS: IslandBlueprint[] = [
       ja: "家族と人間関係",
       fa: "خانواده و روابط",
       ar: "العائلة والعلاقات",
+      el: "Οικογένεια και σχέσεις",
     },
   },
   {
@@ -538,6 +572,7 @@ export const ISLAND_BLUEPRINTS: IslandBlueprint[] = [
       ja: "日常と習慣",
       fa: "روزمره و عادت‌ها",
       ar: "الروتين والعادات",
+      el: "Καθημερινότητα και συνήθειες",
     },
   },
   {
@@ -564,6 +599,7 @@ export const ISLAND_BLUEPRINTS: IslandBlueprint[] = [
       ja: "時間・スケジュール・暦",
       fa: "زمان، برنامه و تقویم",
       ar: "الوقت والمواعيد والتقويم",
+      el: "Ώρα, ραντεβού και ημερολόγιο",
     },
   },
   {
@@ -590,6 +626,7 @@ export const ISLAND_BLUEPRINTS: IslandBlueprint[] = [
       ja: "住まいと街",
       fa: "خانه و شهر",
       ar: "البيت والمدينة",
+      el: "Σπίτι και πόλη",
     },
   },
   {
@@ -616,6 +653,7 @@ export const ISLAND_BLUEPRINTS: IslandBlueprint[] = [
       ja: "食文化とレストラン",
       fa: "آشپزی و رستوران",
       ar: "المطبخ والمطاعم",
+      el: "Κουζίνα και εστιατόρια",
     },
   },
   {
@@ -642,6 +680,7 @@ export const ISLAND_BLUEPRINTS: IslandBlueprint[] = [
       ja: "買い物とお金",
       fa: "خرید و پول",
       ar: "التسوق والمال",
+      el: "Αγορές και χρήματα",
     },
   },
   {
@@ -668,6 +707,7 @@ export const ISLAND_BLUEPRINTS: IslandBlueprint[] = [
       ja: "旅行と交通",
       fa: "سفر و حمل‌ونقل",
       ar: "السفر والمواصلات",
+      el: "Ταξίδια και μεταφορές",
     },
   },
   {
@@ -694,6 +734,7 @@ export const ISLAND_BLUEPRINTS: IslandBlueprint[] = [
       ja: "仕事と学び",
       fa: "کار و تحصیل",
       ar: "العمل والدراسة",
+      el: "Εργασία και σπουδές",
     },
   },
   {
@@ -720,6 +761,7 @@ export const ISLAND_BLUEPRINTS: IslandBlueprint[] = [
       ja: "健康とウェルビーイング",
       fa: "سلامت و تندرستی",
       ar: "الصحة والعافية",
+      el: "Υγεία και ευεξία",
     },
   },
   {
@@ -746,6 +788,7 @@ export const ISLAND_BLUEPRINTS: IslandBlueprint[] = [
       ja: "余暇・スポーツ・サッカー",
       fa: "تفریح، ورزش و فوتبال",
       ar: "الترفيه والرياضة وكرة القدم",
+      el: "Ελεύθερος χρόνος, αθλητισμός και ποδόσφαιρο",
     },
   },
   {
@@ -772,6 +815,7 @@ export const ISLAND_BLUEPRINTS: IslandBlueprint[] = [
       ja: "情報工学とエンジニアリング",
       fa: "رایانه و مهندسی",
       ar: "المعلوماتية والهندسة",
+      el: "Πληροφορική και μηχανική",
     },
   },
   {
@@ -798,6 +842,7 @@ export const ISLAND_BLUEPRINTS: IslandBlueprint[] = [
       ja: "天文学と科学",
       fa: "نجوم و علم",
       ar: "علم الفلك والعلوم",
+      el: "Αστρονομία και επιστήμη",
     },
   },
   {
@@ -824,6 +869,7 @@ export const ISLAND_BLUEPRINTS: IslandBlueprint[] = [
       ja: "地理・歴史・文学",
       fa: "جغرافیا، تاریخ و ادبیات",
       ar: "الجغرافيا والتاريخ والأدب",
+      el: "Γεωγραφία, ιστορία και λογοτεχνία",
     },
   },
   {
@@ -850,6 +896,7 @@ export const ISLAND_BLUEPRINTS: IslandBlueprint[] = [
       ja: "社会・政治・意見",
       fa: "جامعه، سیاست و دیدگاه‌ها",
       ar: "المجتمع والسياسة والآراء",
+      el: "Κοινωνία, πολιτική και απόψεις",
     },
   },
 ];
