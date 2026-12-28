@@ -7,6 +7,7 @@
  */
 import type { LangCode } from "../data/curriculum";
 import { getDriveLesson, type DriveOfficialLesson } from "../data/driveLessons";
+import { getContrastiveForLesson } from "../data/contrastiveGrammar";
 import { resolveSpeaker } from "../data/content";
 import { getIslandGeo } from "../data/geo";
 import { wikiLabel } from "./wiki";
@@ -29,6 +30,7 @@ export function generateLesson(lang: LangCode, day: number): AnyLesson {
   const pairs = getDayPairs(day, lang);
   const idPrefix = project.idPrefix;
   const range = info.cardRange ? ` (${info.cardRange.label})` : "";
+  const contrastive = getContrastiveForLesson(lang, info.day, info.island);
 
   const lexSrc = pairs.length > 0
     ? pairs.map((p) => ({ lemma: p.target, pos: p.id, pt: p.pt, rank: "não verificado", note: p.note }))
@@ -70,16 +72,14 @@ export function generateLesson(lang: LangCode, day: number): AnyLesson {
     lexicalAudit: lexSrc,
     grammarRules: [
       {
-        title: `Foco: ${info.blueprint.grammarPt}`,
+        title: `Foco da Ilha ${String(info.island).padStart(2, "0")}: ${info.blueprint.grammarPt}`,
         summary: wk.tip,
         examples: lexSrc.slice(0, 3).map((r) => `${r.lemma} — ${r.pt}`),
       },
-      {
-        title: `Contraste ${idPrefix} ↔ PT-BR`,
-        summary: `Compare a estrutura de cada exemplo com o equivalente em português; atenção a ordem das palavras, concordância e falsos amigos.`,
-        examples: lexSrc.slice(3, 5).map((r) => `${r.lemma} — ${r.pt}`),
-      },
+      ...(contrastive.extraRules ?? []),
     ],
+    contrastiveTable: contrastive.rows,
+    interferenceTip: contrastive.interferenceTip,
     dialogueTitle: wk.title,
     dialogueContext: wk.story,
     dialogue,
@@ -116,8 +116,16 @@ export function lessonToMarkdown(l: AnyLesson): string {
   if (l.expressionOfDay) L.push("## Expressão do dia", `> ${l.expressionOfDay.target} — ${l.expressionOfDay.pt}`, "");
   L.push("## Controle Lexical", l.lexicalSource, "", "| Lema | Classe | PT-BR | Rank |", "|---|---|---|---|");
   for (const r of l.lexicalAudit) L.push(`| ${r.lemma} | ${r.pos} | ${r.pt} | ${r.rank} |`);
-  L.push("", "## Gramática Contrastiva");
+  L.push("", `## Gramática Contrastiva (${l.lang.toUpperCase()} ↔ PT-BR)`);
   for (const g of l.grammarRules) L.push(`### ${g.title}`, g.summary, ...g.examples.map((e) => `- ${e}`), "");
+  if (l.contrastiveTable?.length) {
+    L.push("### Quadro Contrastivo (PT-BR ↔ Idioma-alvo)", "| Aspecto | Português (PT-BR) | Idioma-alvo | Armadilha / Regra |", "|---|---|---|---|");
+    for (const row of l.contrastiveTable) {
+      L.push(`| ${row.aspect} | ${row.ptBr} | ${row.target} | ${row.trap} |`);
+    }
+    L.push("");
+  }
+  if (l.interferenceTip) L.push(`> **Atenção (Interferência PT-BR):** ${l.interferenceTip}`, "");
   L.push(`## Diálogo — ${l.dialogueTitle}`, `_${l.dialogueContext}_`, "");
   for (const d of l.dialogue) L.push(`- **${d.speaker}:** ${d.target} — _${d.pt}_`);
   L.push("", "## Conversação Diária (5 turnos)");

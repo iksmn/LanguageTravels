@@ -29,6 +29,7 @@ import {
   type DriveDialogueLine,
   type DriveGrammarRule,
   type DriveLexicalRow,
+  type DriveOfficialLesson,
 } from "../data/driveLessons";
 import { getLesson } from "../lib/lessonGenerator";
 import { downloadLessonPdf } from "../lib/pdfExport";
@@ -641,12 +642,24 @@ function LexicalAuditTable({
   );
 }
 
-function ContrastiveGrammarCards({ rules }: { rules: DriveGrammarRule[] }) {
-  if (!rules.length) return null;
+function ContrastiveGrammarCards({
+  rules,
+  table,
+  interferenceTip,
+}: {
+  rules: DriveGrammarRule[];
+  table?: DriveOfficialLesson["contrastiveTable"];
+  interferenceTip?: string;
+}) {
+  if (!rules.length && !table?.length) return null;
+  const project = getOdysseyProject(activeLang());
   return (
-    <section className="flex flex-col gap-2.5 rounded-xl border-2 border-ink/15 bg-card p-4">
+    <section
+      data-testid="contrastive-grammar-section"
+      className="flex flex-col gap-2.5 rounded-xl border-2 border-ink/15 bg-card p-4"
+    >
       <p className="font-mono text-[10px] font-bold tracking-[0.2em] text-cobalt uppercase">
-        Gramática Contrastiva ({getOdysseyProject(activeLang()).idPrefix} ↔ PT-BR)
+        Gramática Contrastiva ({project.idPrefix} ↔ PT-BR)
       </p>
       <div className="grid gap-3">
         {rules.map((rule, idx) => (
@@ -673,6 +686,41 @@ function ContrastiveGrammarCards({ rules }: { rules: DriveGrammarRule[] }) {
           </div>
         ))}
       </div>
+      {table && table.length > 0 && (
+        <div className="mt-1 overflow-x-auto rounded-lg border border-ink/15 bg-paper p-2.5">
+          <p className="mb-1.5 font-mono text-[9.5px] font-bold tracking-[0.16em] text-ink-soft uppercase">
+            Quadro Comparativo · PT-BR × {project.idPrefix}
+          </p>
+          <table className="w-full border-collapse text-left text-[12px]">
+            <thead>
+              <tr className="border-b border-ink/15 font-mono text-[9.5px] tracking-[0.12em] text-ink-soft uppercase">
+                <th className="py-1.5 pr-2.5">Aspecto</th>
+                <th className="py-1.5 pr-2.5">Português (PT-BR)</th>
+                <th className="py-1.5 pr-2.5">{project.idPrefix}</th>
+                <th className="py-1.5">Armadilha / Regra</th>
+              </tr>
+            </thead>
+            <tbody>
+              {table.map((row, ri) => (
+                <tr key={ri} className="border-b border-ink/10 last:border-b-0">
+                  <td className="py-1.5 pr-2.5 font-semibold text-ink">{row.aspect}</td>
+                  <td className="py-1.5 pr-2.5 text-ink-soft">{row.ptBr}</td>
+                  <td className="py-1.5 pr-2.5 font-display font-bold text-ink">{row.target}</td>
+                  <td className="py-1.5 text-ink-soft">{row.trap}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {interferenceTip && (
+        <div className="rounded-lg border border-mustard/50 bg-mustard/10 px-3 py-2 text-[12.5px] leading-snug text-ink">
+          <span className="font-mono text-[9.5px] font-bold tracking-[0.14em] text-mustard uppercase">
+            Interferência PT-BR → {project.idPrefix}:{" "}
+          </span>
+          {interferenceTip}
+        </div>
+      )}
     </section>
   );
 }
@@ -1237,20 +1285,14 @@ export function SessionModal({
                 />
               )}
 
-              {/* Gramática Contrastiva (Drive Oficial ou Etapa Construction) */}
-              {driveLesson ? (
-                <ContrastiveGrammarCards rules={driveLesson.grammarRules} />
-              ) : info.type === "construction" ? (
-                <div className="rounded-xl border-2 border-ink/15 bg-card p-4">
-                  <p className="font-mono text-[10px] font-bold tracking-[0.2em] text-cobalt uppercase">
-                    Gramática & Construção Contrastiva ({project.idPrefix} ↔ PT-BR)
-                  </p>
-                  <p className="mt-1.5 text-[14px] leading-relaxed text-ink">
-                    <strong>Foco da {islandTag(info.island)}:</strong> {info.blueprint.grammarPt}.
-                  </p>
-                  <p className="mt-1.5 text-[13px] text-ink-soft">{week.tip}</p>
-                </div>
-              ) : null}
+              {/* Gramática Contrastiva (todos os 11 idiomas e todos os dias) */}
+              {driveLesson && (
+                <ContrastiveGrammarCards
+                  rules={driveLesson.grammarRules}
+                  table={driveLesson.contrastiveTable}
+                  interferenceTip={driveLesson.interferenceTip}
+                />
+              )}
 
               {/* Diálogo Original 31+ (sempre visível em aulas do Drive e no dia Interaction) */}
               {driveLesson ? (

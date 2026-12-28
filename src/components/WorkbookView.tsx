@@ -767,15 +767,14 @@ export function WorkbookView({
                   )}
                 </select>
               </label>
-              {activeDriveLesson && (
-                <button
-                  onClick={() => void downloadLessonPdf(activeDriveLesson)}
-                  className="btn-press flex items-center gap-1.5 rounded-lg border-2 border-bus/70 bg-bus px-3 py-1.5 font-mono text-[11px] font-bold tracking-wide text-paper uppercase shadow-print-sm"
-                >
-                  <Icon name="download" size={13} strokeWidth={2.4} />
-                  Baixar PDF Oficial
-                </button>
-              )}
+              <button
+                onClick={() => void downloadLessonPdf(activeDriveLesson ?? getLesson(lang, selectedDay))}
+                className="btn-press flex items-center gap-1.5 rounded-lg border-2 border-bus/70 bg-bus px-3 py-1.5 font-mono text-[11px] font-bold tracking-wide text-paper uppercase shadow-print-sm"
+                title={activeDriveLesson?.pdfPath ? "Baixar PDF oficial da pasta do Drive" : "Exportar aula em PDF (A4) com Gramática Contrastiva"}
+              >
+                <Icon name="download" size={13} strokeWidth={2.4} />
+                {activeDriveLesson?.pdfPath ? "Baixar PDF Oficial" : "Baixar PDF (A4)"}
+              </button>
               <button
                 onClick={handleCopyYaml}
                 className="btn-press flex items-center gap-1.5 rounded-lg border-2 border-mustard bg-mustard px-3 py-1.5 font-mono text-[11px] font-bold tracking-wide text-paper uppercase shadow-print-sm"

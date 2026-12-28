@@ -1,6 +1,7 @@
 import type { LangCode } from "./curriculum";
 import { DRIVE_LESSONS_EXTRA } from "./driveLessonsExtra";
 import { localizeWiki } from "../lib/wiki";
+import { getContrastiveForLesson, type ContrastiveRow } from "./contrastiveGrammar";
 
 export interface DriveLexicalRow {
   lemma: string;
@@ -72,6 +73,10 @@ export interface DriveOfficialLesson {
   lexicalSource: string;
   lexicalAudit: DriveLexicalRow[];
   grammarRules: DriveGrammarRule[];
+  /** Quadro estruturado de gramática contrastiva (<Idioma> ↔ PT-BR). */
+  contrastiveTable?: ContrastiveRow[];
+  /** Alerta principal de interferência do português brasileiro na aula. */
+  interferenceTip?: string;
   dialogueTitle: string;
   dialogueContext: string;
   dialogue: DriveDialogueLine[];
@@ -1030,7 +1035,23 @@ const ALL_DRIVE_LESSONS: Record<string, DriveOfficialLesson> = Object.fromEntrie
     const meta = OFFICIAL_PDF_BY_KEY[key];
     // Link no idioma estudado (fallback EN); o original fica em wikiUrlEn.
     const wiki = { wikiUrl: localizeWiki(lesson.wikiUrl, lesson.lang).url, wikiUrlEn: lesson.wikiUrl };
-    return [key, { ...lesson, ...wiki, ...(meta ?? {}) }];
+    const contrastive = getContrastiveForLesson(lesson.lang, lesson.day, lesson.island);
+    const existingTitles = new Set(lesson.grammarRules.map((r) => r.title));
+    const mergedRules = [
+      ...lesson.grammarRules,
+      ...(contrastive.extraRules ?? []).filter((r) => !existingTitles.has(r.title)),
+    ];
+    return [
+      key,
+      {
+        ...lesson,
+        ...wiki,
+        ...(meta ?? {}),
+        grammarRules: mergedRules,
+        contrastiveTable: lesson.contrastiveTable ?? contrastive.rows,
+        interferenceTip: lesson.interferenceTip ?? contrastive.interferenceTip,
+      },
+    ];
   }),
 );
 

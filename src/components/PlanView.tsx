@@ -1,6 +1,7 @@
 import { activeLang, castMap, islandTag } from "../data/content";
 import { getIslandGeo } from "../data/geo";
 import { getDriveLesson, listDriveLessonsForLang } from "../data/driveLessons";
+import { getLesson } from "../lib/lessonGenerator";
 import { downloadLessonPdf } from "../lib/pdfExport";
 import {
   DAYS_PER_ISLAND,
@@ -377,15 +378,14 @@ export function PlanView({
                   <Icon name="play" size={14} strokeWidth={2.2} />
                   Abrir aula {String(day).padStart(3, "0")}
                 </button>
-                {todayDriveLesson && (
-                  <button
-                    onClick={() => void downloadLessonPdf(todayDriveLesson)}
-                    className="btn-press flex items-center justify-center gap-1.5 rounded-lg border-2 border-bus/60 bg-paper px-3.5 py-2.5 font-mono text-[11px] font-bold tracking-wide text-bus uppercase shadow-print-sm hover:bg-bus hover:text-paper"
-                  >
-                    <Icon name="download" size={13} strokeWidth={2.3} />
-                    Baixar PDF
-                  </button>
-                )}
+                <button
+                  onClick={() => void downloadLessonPdf(todayDriveLesson ?? getLesson(lang, day))}
+                  className="btn-press flex items-center justify-center gap-1.5 rounded-lg border-2 border-bus/60 bg-paper px-3.5 py-2.5 font-mono text-[11px] font-bold tracking-wide text-bus uppercase shadow-print-sm hover:bg-bus hover:text-paper"
+                  title={todayDriveLesson?.pdfPath ? "Baixar PDF oficial da pasta do Drive" : "Exportar aula em PDF (A4) com Gramática Contrastiva"}
+                >
+                  <Icon name="download" size={13} strokeWidth={2.3} />
+                  {todayDriveLesson?.pdfPath ? "PDF Oficial" : "Baixar PDF (A4)"}
+                </button>
                 <button
                   onClick={() => onOpenWorkbook(day)}
                   className="btn-press flex items-center justify-center gap-1.5 rounded-lg border-2 border-ink/30 bg-paper px-3.5 py-2.5 font-mono text-[11px] font-bold tracking-wide text-ink uppercase shadow-print-sm"

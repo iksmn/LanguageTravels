@@ -217,13 +217,44 @@ export function GeneratorView({
             </table>
           </div>
 
-          <h3 className="mt-4 font-mono text-[11px] font-bold uppercase">Gramática Contrastiva</h3>
+          <h3 className="mt-4 font-mono text-[11px] font-bold uppercase">
+            Gramática Contrastiva ({lesson.lang.toUpperCase()} ↔ PT-BR)
+          </h3>
           {lesson.grammarRules.map((g) => (
-            <div key={g.title} className="mt-1 text-[13px]">
+            <div key={g.title} className="mt-1.5 text-[13px]">
               <p className="font-semibold">{g.title}</p>
               <p className="text-ink-soft">{g.summary}</p>
             </div>
           ))}
+          {lesson.contrastiveTable && lesson.contrastiveTable.length > 0 && (
+            <div className="mt-2 overflow-x-auto">
+              <table className="w-full border-collapse text-left text-[12px]">
+                <thead>
+                  <tr className="border-b border-ink/20 font-mono text-[10px] uppercase">
+                    <th className="py-1 pr-2">Aspecto</th>
+                    <th className="pr-2">PT-BR</th>
+                    <th className="pr-2">{lesson.lang.toUpperCase()}</th>
+                    <th>Armadilha / Regra</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {lesson.contrastiveTable.map((row, ri) => (
+                    <tr key={ri} className="border-b border-ink/10">
+                      <td className="py-1 pr-2 font-semibold">{row.aspect}</td>
+                      <td className="pr-2 text-ink-soft">{row.ptBr}</td>
+                      <td className="pr-2 font-semibold">{row.target}</td>
+                      <td className="text-ink-soft">{row.trap}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {lesson.interferenceTip && (
+            <p className="mt-2 rounded-md border border-mustard/40 bg-mustard/10 px-2.5 py-1.5 text-[12px] text-ink">
+              <strong>Interferência PT-BR:</strong> {lesson.interferenceTip}
+            </p>
+          )}
 
           <h3 className="mt-4 font-mono text-[11px] font-bold uppercase">Diálogo — {lesson.dialogueTitle}</h3>
           <ul className="space-y-0.5 text-[13px]">
