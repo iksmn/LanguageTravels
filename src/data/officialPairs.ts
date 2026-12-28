@@ -173,6 +173,15 @@ export const OFFICIAL_PAIRS: Partial<Record<LangCode, OfficialPair[]>> = {
     { idNum: 14, island: 1, day: 2, target: "La mia famiglia ha origini italiane.", pt: "Minha família tem origens italianas.", reading: "/la ˈmia faˈmiʎʎa a oˈridʒini italiˈane/", cefr: "A1" },
     { idNum: 15, island: 1, day: 2, target: "Sono in Italia per studiare la lingua.", pt: "Estou na Itália para estudar o idioma.", reading: "/ˈsono in iˈtalja per studiˈare la ˈliŋɡwa/", cefr: "A1" },
     { idNum: 16, island: 1, day: 2, target: "Questa città è molto bella.", pt: "Esta cidade é muito bonita.", reading: "/ˈkwesta tʃitˈta ɛ ˈmolto ˈbɛlla/", cefr: "A1" },
+    // Giorno 003 (IT-017..IT-024)
+    { idNum: 17, island: 1, day: 3, target: "Quali lingue parla?", pt: "Quais idiomas você fala? (formal)", reading: "/ˈkwali ˈliŋɡwe ˈparla/", cefr: "A1", note: "qu = /kw/ (sempre pronunciando o u); trattamento formal Lei." },
+    { idNum: 18, island: 1, day: 3, target: "Parlo portoghese e un po' di italiano.", pt: "Falo português e um pouco de italiano.", reading: "/ˈparlo portoˈɡeze e um pɔ di italiˈano/", cefr: "A1", note: "gh = /g/ duro antes de e/i; apóstrofo obrigatório em un po' (de poco)." },
+    { idNum: 19, island: 1, day: 3, target: "Capisco l'italiano, ma parlo lentamente.", pt: "Entendo italiano, mas falo devagar.", reading: "/kaˈpisko litaliˈano ma ˈparlo lentaˈmente/", cefr: "A1", note: "Verbo capire (-isc-): sc+o = /sk/ (capisco), sc+i/e = /ʃ/ (capisci, capisce)." },
+    { idNum: 20, island: 1, day: 3, target: "Può ripetere, per favore?", pt: "Pode repetir, por favor? (formal)", reading: "/pwɔ riˈpɛtere per faˈvore/", cefr: "A1", note: "Può (3ª p. formal Lei) + infinitivo; acento grave obrigatório." },
+    { idNum: 21, island: 1, day: 3, target: "Può parlare più lentamente?", pt: "Pode falar mais devagar? (formal)", reading: "/pwɔ parˈlare pju lentaˈmente/", cefr: "A1" },
+    { idNum: 22, island: 1, day: 3, target: "Come si dice questo in italiano?", pt: "Como se diz isto em italiano?", reading: "/ˈkome si ˈditʃe ˈkwesto in italiˈano/", cefr: "A1", note: "Estrutura impessoal para perguntar vocabulário novo em tempo real." },
+    { idNum: 23, island: 1, day: 3, target: "Studio l'italiano ogni giorno.", pt: "Estudo italiano todos os dias.", reading: "/ˈstudjo litaliˈano ˈoɲɲi ˈdʒorno/", cefr: "A1", note: "ogni + singular sempre (ogni giorno = todos os dias); gn = /ɲɲ/." },
+    { idNum: 24, island: 1, day: 3, target: "La lingua italiana è molto musicale.", pt: "A língua italiana é muito musical.", reading: "/la ˈliŋɡwa italiˈana ɛ ˈmolto muziˈkale/", cefr: "A1" },
   ],
   zh: [
     // Day 001 (ZH-001..ZH-008)

@@ -46,6 +46,7 @@ INSERT_AFTER_PAGE: dict[str, int] = {
     "fr:5": 3,
     "it:1": 2,
     "it:2": 2,  # Logo após 4. Vocabolario Novo e antes de 5. Atlante Geografico Reale
+    "it:3": 2,  # Logo após 3. Reforço & 4. Vocabolario Novo e antes de 5. Dialogo 003
     "ru:1": 7,
     "ru:2": 6,
     "zh:1": 7,

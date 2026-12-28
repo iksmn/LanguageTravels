@@ -555,6 +555,36 @@ const OFFICIAL_LESSON_CONTRASTIVE: Record<string, ContrastiveData> = {
     interferenceTip:
       "Cuidado com as três interferências do PT-BR em origens italianas: 'a Roma' (nunca *in Roma), 'Vengo dal Brasile' (com dal = da+il) e 'La mia famiglia' (com artigo obrigatório).",
   },
+  "it:3": {
+    rows: [
+      {
+        aspect: "Dígrafo gh vs. gu antes de e/i",
+        ptBr: "português (gu = /g/ duro antes de e/i)",
+        target: "portoghese /portoˈɡeze/ (gh = /g/; gu sempre pronuncia /gw/!)",
+        trap: "Escrever '*portoguese' é interferência direta do PT-BR: em italiano, gu sempre pronuncia o u (lingua /ˈliŋɡwa/); use gh para /g/ duro.",
+      },
+      {
+        aspect: "Verbos em -ire com -isc- (capire)",
+        ptBr: "entendo / entendes / entende (radical estável)",
+        target: "capisco · capisci · capisce · capiamo · capite · capiscono",
+        trap: "O infixo -isc- aparece no singular e em loro, mas desaparece em noi/voi; sc+o soa /sk/ e sc+i/e soa /ʃ/.",
+      },
+      {
+        aspect: "ogni + substantivo no singular",
+        ptBr: "todos os dias (plural)",
+        target: "ogni giorno (sempre singular!)",
+        trap: "ogni equivale a 'cada/todo' e nunca leva plural (*ogni giorni é agramatical; no plural usa-se tutti i giorni).",
+      },
+      {
+        aspect: "imparare × apprendere e grazie",
+        ptBr: "estou aprendendo · graças/obrigado",
+        target: "Sto imparando l'italiano. · Grazie mille! (um só z)",
+        trap: "Evite o falso amigo '*aprendendo' (use imparando) e não dobre o z de grazie apesar da pronúncia forte /ˈɡrattsje/.",
+      },
+    ],
+    interferenceTip:
+      "Atenção às 4 interferências críticas do PT-BR nesta aula: 'portoghese' (com gh, nunca gu), 'imparando' (não *aprendendo), 'ogni giorno' sempre no singular e 'Grazie' com apenas um z.",
+  },
 
   /* ------------------------------ MANDARIM ------------------------------ */
   "zh:1": {

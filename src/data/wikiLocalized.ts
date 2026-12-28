@@ -1366,6 +1366,17 @@ export const WIKI_LOCALIZED: Record<string, Partial<Record<LangCode, string>>> =
     "ru": "https://ru.wikipedia.org/wiki/%D0%9F%D0%B5%D1%82%D1%80%D0%B0",
     "zh": "https://zh.wikipedia.org/wiki/%E4%BD%A9%E7%89%B9%E6%8B%89"
   },
+  "Piazza_Navona": {
+    "de": "https://de.wikipedia.org/wiki/Piazza_Navona",
+    "el": "https://el.wikipedia.org/wiki/%CE%A0%CE%B9%CE%AC%CF%84%CF%83%CE%B1_%CE%9D%CE%B1%CE%B2%CF%8C%CE%BD%CE%B1",
+    "es": "https://es.wikipedia.org/wiki/Plaza_Navona",
+    "fa": "https://fa.wikipedia.org/wiki/%D9%BE%DB%8C%D8%A7%D8%AA%D8%B3%D8%A7_%D9%86%D8%A7%D9%88%D9%88%D9%86%D8%A7",
+    "fr": "https://fr.wikipedia.org/wiki/Piazza_Navona",
+    "it": "https://it.wikipedia.org/wiki/Piazza_Navona",
+    "ja": "https://ja.wikipedia.org/wiki/%E3%83%8A%E3%83%B4%E3%82%A9%E3%83%BC%E3%83%8A%E5%BA%83%E5%A0%B4",
+    "ru": "https://ru.wikipedia.org/wiki/%D0%9F%D1%8C%D1%8F%D1%86%D1%86%D0%B0-%D0%9D%D0%B0%D0%B2%D0%BE%D0%BD%D0%B0",
+    "zh": "https://zh.wikipedia.org/wiki/%E7%BA%B3%E6%B2%83%E7%BA%B3%E5%B9%BF%E5%9C%BA"
+  },
   "Piazza_San_Marco": {
     "ar": "https://ar.wikipedia.org/wiki/%D8%B3%D8%A7%D8%AD%D8%A9_%D8%B3%D8%A7%D9%86_%D9%85%D8%A7%D8%B1%D9%83%D9%88",
     "de": "https://de.wikipedia.org/wiki/Markusplatz",

@@ -1369,6 +1369,133 @@ export const DRIVE_LESSONS_EXTRA: Record<string, DriveOfficialLesson> = {
   },
 
   /* =========================================================================
+     ITALIANO — Giorno 003 (Odissea_italiana_Aula_003_Le_lingue_che_parlo.pdf)
+     ========================================================================= */
+  "it:3": {
+    lang: "it",
+    day: 3,
+    island: 1,
+    title: "Le lingue che parlo",
+    titlePt: "Os idiomas que eu falo",
+    stageLabel: "3. Interazione",
+    cefr: "A1",
+    locationLabel: "Piazza Navona, 47 — Rione VI Parione, Roma",
+    wikiUrl: "https://en.wikipedia.org/wiki/Piazza_Navona",
+    pdfPath: "/pdfs/it/Odissea_italiana_Aula_003_Le_lingue_che_parlo.pdf",
+    driveFolder: "Italiano",
+    expressionOfDay: {
+      target: "Può parlare più lentamente? Come si dice questo in italiano?",
+      pt: "Pode falar mais devagar? Como se diz isto em italiano?",
+    },
+    objectives: [
+      "Perguntar e informar idiomas falados e compreendidos (Quali lingue parla?, Capisco l'italiano) com os pares IT-017–024.",
+      "Usar pedidos educados (Può ripetere?, Può parlare più lentamente?) e perguntar vocabulário em tempo real (Come si dice...?).",
+      "Conjugar parlare (-are) e capire (-ire com sufixo -isc-) e consolidar reforços do Giorno 001 (in Brasile, portoghese, imparando, dal Brasile, Grazie).",
+    ],
+    lexicalSource: "Odissea_italiana_Aula_003_Le_lingue_che_parlo.pdf — ranking_nao_verificado",
+    lexicalAudit: [
+      { lemma: "quale / ogni", pos: "pron./adj.", pt: "qual / quais · cada / todo(a)", rank: "não verificado", note: "ogni + singular (ogni giorno)" },
+      { lemma: "capire / ripetere / potere / dire", pos: "verbo", pt: "entender / repetir / poder / dizer", rank: "não verificado", note: "capisco, capisci, capisce · Può · si dice" },
+      { lemma: "poco / più / lentamente", pos: "advérbio", pt: "um pouco / mais / devagar", rank: "não verificado", note: "un po' di italiano (apóstrofo)" },
+      { lemma: "favore / giorno / musicale", pos: "subst./adj.", pt: "por favor / dia / musical", rank: "não verificado", note: "per favore · ogni giorno" },
+    ],
+    grammarRules: [
+      {
+        title: "Parlare (-are), Capire (-isc-) e Pedidos Educados com Può",
+        summary: "capire recebe -isc- no singular e na 3ª p. plural (capisco, capisci, capisce, capiscono), mas NÃO em noi/voi (capiamo, capite). Para pedidos polidos no registro formal (Lei), use Può + infinitivo (Può ripetere?, Può parlare più lentamente?); no informal (tu), use Puoi.",
+        examples: [
+          "Capisco l'italiano, ma parlo lentamente.",
+          "Può ripetere, per favore? / Come si dice questo in italiano?",
+        ],
+      },
+      {
+        title: "Pronúncia e Estruturas: sc+i/e (/ʃ/), gn (/ɲ/), qu (/kw/) e ogni + singular",
+        summary: "sc + i/e soa /ʃ/ (capisci, capisce), mas sc + o soa /sk/ (capisco). Em ogni (/ˈoɲɲi/), o substantivo seguinte fica SEMPRE no singular (ogni giorno = todos os dias). Use apóstrofo em un po' di (abreviação de poco) e gh para /g/ duro antes de e/i (portoghese).",
+        examples: [
+          "Parlo portoghese e un po' di italiano.",
+          "Studio l'italiano ogni giorno. / La lingua italiana è molto musicale.",
+        ],
+      },
+    ],
+    dialogueTitle: "Quante lingue parliamo?",
+    dialogueContext: "Piazza Navona, 47 (Rione VI Parione, Roma). Lorenzo (36) e Beatrice (33) encontram Giulia Ricci (34, arquiteta e historiadora da arte de Florença), em Roma para uma conferência sobre a arquitetura barroca de Borromini.",
+    dialogue: [
+      { speaker: "Lorenzo (36)", target: "Giulia, ti presento Lucas! È un amico dal Brasile.", pt: "Giulia, te apresento o Lucas! É um amigo do Brasil." },
+      { speaker: "Giulia (34)", target: "Piacere, Lucas! Sono Giulia, vengo da Firenze. Quali lingue parla?", pt: "Prazer, Lucas! Sou Giulia, venho de Florença. Quais idiomas você fala?" },
+      { speaker: "Você", target: "Piacere, Giulia! Parlo portoghese e un po' di italiano.", pt: "Prazer, Giulia! Falo português e um pouco de italiano." },
+      { speaker: "Giulia (34)", target: "Ma parla già bene! Capisce quando parlo velocemente?", pt: "Mas você já fala bem! Entende quando eu falo rápido?" },
+      { speaker: "Você", target: "Capisco l'italiano, ma parlo lentamente. Può parlare più lentamente?", pt: "Entendo italiano, mas falo devagar. Pode falar mais devagar?" },
+      { speaker: "Giulia (34)", target: "Certo! E se non capisce una parola, chieda pure.", pt: "Claro! E se não entender uma palavra, pode perguntar à vontade." },
+      { speaker: "Você", target: "Grazie! Come si dice questo in italiano?", pt: "Obrigado! Como se diz isto em italiano?" },
+      { speaker: "Beatrice (33)", target: "Si dice «fontana»! Questa è la Fontana dei Quattro Fiumi.", pt: "Diz-se «fontana»! Esta é a Fonte dos Quatro Rios." },
+      { speaker: "Você", target: "Può ripetere, per favore? Studio l'italiano ogni giorno.", pt: "Pode repetir, por favor? Estudo italiano todos os dias." },
+      { speaker: "Giulia (34)", target: "Fon-ta-na! Brava scelta: la lingua italiana è molto musicale.", pt: "Fon-ta-na! Ótima escolha: a língua italiana é muito musical." },
+    ],
+    units: [
+      {
+        id: "it3_ex1_reforco",
+        kind: "text",
+        title: "Ex. 1 · Reforço Inédito (Erros do Giorno 001) (5)",
+        subtitle: "Corrija ou complete sem consulta fixando in Brasile, portoghese, imparando, dal Brasile e Grazie.",
+        items: [
+          { id: "IT3-E1-1", prompt: "Complete «Minha irmã mora no Brasil»: Mia sorella abita ___.", expectedText: "in Brasile", extraAccepted: ["Mia sorella abita in Brasile."], rule: "Países no singular usam in (nunca à) e Brasile termina em -e com um único l." },
+          { id: "IT3-E1-2", prompt: "Complete o idioma («português»): Beatrice parla ___ e italiano.", expectedText: "portoghese", extraAccepted: ["Beatrice parla portoghese e italiano."], rule: "Para som /g/ duro antes de e/i usa-se gh (portoghese), nunca gu." },
+          { id: "IT3-E1-3", prompt: "Complete o verbo «aprendendo»: Noi stiamo ___ l'italiano.", expectedText: "imparando", extraAccepted: ["Noi stiamo imparando l'italiano."], rule: "Verbo cotidiano para aprender é imparare (imparando), não apprendendo." },
+          { id: "IT3-E1-4", prompt: "Complete «vem do Brasil»: Lucas ___ Brasile.", expectedText: "viene dal", extraAccepted: ["Lucas viene dal Brasile."], rule: "Origem de país masculino com venire exige dal (da + il)." },
+          { id: "IT3-E1-5", prompt: "Corrija a grafia do agradecimento: «___ mille, Giulia!» (um único z)", expectedText: "Grazie", extraAccepted: ["Grazie mille, Giulia!"], rule: "Grazie escreve-se sempre com apenas um z." },
+        ],
+      },
+      {
+        id: "it3_ex2_verbs",
+        kind: "mcq",
+        title: "Ex. 2 · Verbos e Interação do Giorno 003 (5)",
+        subtitle: "Complete com capisco, capisce, parla, Può ou ogni.",
+        items: [
+          { id: "IT3-E2-1", prompt: "Quali lingue ___ Lei, Giulia? (parlare, formal)", options: ["parla", "parli", "parlo"], correctIndex: 0, rule: "Tratamento formal Lei usa 3ª pessoa singular (parla)." },
+          { id: "IT3-E2-2", prompt: "Io ___ l'italiano, ma parlo lentamente. (capire, 1ª p. sing.)", options: ["capisce", "capisco", "capiamo"], correctIndex: 1, rule: "io capisco (verbo em -isc-)." },
+          { id: "IT3-E2-3", prompt: "___ ripetere, per favore? (potere, formal)", options: ["Può", "Posso", "Puoi"], correctIndex: 0, rule: "Pedido formal Lei usa Può + infinitivo." },
+          { id: "IT3-E2-4", prompt: "Studio l'italiano ___ giorno. (todos os dias)", options: ["tutti", "ogni", "molto"], correctIndex: 1, rule: "ogni acompanha substantivo no singular (ogni giorno)." },
+          { id: "IT3-E2-5", prompt: "Lorenzo ___ anche il portoghese? (capire, 3ª p. sing.)", options: ["capisco", "capisci", "capisce"], correctIndex: 2, rule: "lui/lei capisce (sc+e = /ʃ/)." },
+        ],
+      },
+      {
+        id: "it3_ex3_trans",
+        kind: "text",
+        title: "Ex. 3 · Traduci in italiano (4)",
+        subtitle: "Traduza para o italiano sem consulta.",
+        items: [
+          { id: "IT3-E3-1", prompt: "Falo português e um pouco de italiano.", expectedText: "Parlo portoghese e un po' di italiano.", extraAccepted: ["Io parlo portoghese e un po' di italiano.", "Parlo portoghese e un po' d'italiano."], rule: "IT-018." },
+          { id: "IT3-E3-2", prompt: "Pode falar mais devagar? (formal)", expectedText: "Può parlare più lentamente?", extraAccepted: ["Puoi parlare più lentamente?"], rule: "IT-021." },
+          { id: "IT3-E3-3", prompt: "Como se diz isto em italiano?", expectedText: "Come si dice questo in italiano?", rule: "IT-022." },
+          { id: "IT3-E3-4", prompt: "Estudo italiano todos os dias.", expectedText: "Studio l'italiano ogni giorno.", extraAccepted: ["Io studio l'italiano ogni giorno.", "Studio l'italiano tutti i giorni."], rule: "IT-023." },
+        ],
+      },
+      {
+        id: "it3_ex4_essay",
+        kind: "essay",
+        title: "Ex. 4 · Produzione scritta: Le lingue che parlo (5–8 frases)",
+        subtitle: "Escreva para Giulia (34) e Lorenzo (36) sobre os idiomas que fala e sua rotina de estudo.",
+        items: [
+          { id: "IT3-E4-1", prompt: "Diga quais idiomas fala, quanto entende de italiano, peça educadamente para falarem devagar e conte com que frequência estuda.", minWords: 18, rule: "Variantes naturais corretas em nível A1." },
+        ],
+      },
+    ],
+    conversation: [
+      { speaker: "Giulia (34)", question: "Quali lingue parla?", ptHint: "Quais idiomas você fala?", focus: "Parlo portoghese e un po' di italiano." },
+      { speaker: "Lorenzo (36)", question: "Capisce bene l'italiano?", ptHint: "Você entende bem italiano?", focus: "Capisco l'italiano, ma parlo lentamente." },
+      { speaker: "Giulia (34)", question: "Studia l'italiano ogni giorno?", ptHint: "Você estuda italiano todos os dias?", focus: "Sì, studio l'italiano ogni giorno." },
+      { speaker: "Beatrice (33)", question: "Come si dice «café» in italiano?", ptHint: "Como se diz «café» em italiano?", focus: "Si dice «caffè»." },
+      { speaker: "Giulia (34)", question: "Che cosa le piace della lingua italiana?", ptHint: "O que você gosta na língua italiana?", focus: "La lingua italiana è molto musicale." },
+    ],
+    missionChecklist: [
+      "Importar it_isola01_giorno003.csv (IT-017–024) no Anki e revisar 001–016.",
+      "Copiar à mão e ler em voz alta o Dialogo 003 (Piazza Navona).",
+      "Resolver Ex. 1–4 no Caderno Interativo (trava 100%) e exportar o Boletim YAML.",
+      "Praticar a Conversazione quotidiana (até 10 min) com Giulia (34) e Lorenzo (36).",
+    ],
+  },
+
+  /* =========================================================================
      MANDARIM — Dia 001 (Odisseia_Mandarim_Aula_001_Apresentacao.pdf)
      ========================================================================= */
   "zh:1": {

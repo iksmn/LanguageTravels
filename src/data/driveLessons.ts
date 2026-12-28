@@ -1024,6 +1024,7 @@ const OFFICIAL_PDF_BY_KEY: Record<string, { pdfPath: string; driveFolder: string
   "fr:5": { pdfPath: "/pdfs/fr/Archipel_Francophone_Jour_005.pdf", driveFolder: "Français" },
   "it:1": { pdfPath: "/pdfs/it/Odissea_italiana_Aula_001_Presentarsi.pdf", driveFolder: "Italiano" },
   "it:2": { pdfPath: "/pdfs/it/Odissea_italiana_Aula_002_Le_mie_origini.pdf", driveFolder: "Italiano" },
+  "it:3": { pdfPath: "/pdfs/it/Odissea_italiana_Aula_003_Le_lingue_che_parlo.pdf", driveFolder: "Italiano" },
   "zh:1": { pdfPath: "/pdfs/zh/Odisseia_Mandarim_Aula_001_Apresentacao.pdf", driveFolder: "Mandarim" },
   "zh:2": { pdfPath: "/pdfs/zh/Odisseia_Mandarim_Aula_002_Origens.pdf", driveFolder: "Mandarim" },
   "ru:1": { pdfPath: "/pdfs/ru/Odisseia_Russa_Aula_001_Znakomstvo.pdf", driveFolder: "Russo" },

@@ -89,16 +89,22 @@ for (const lang of ALL_LISTENING_LANGS) {
     for (const c of lesson.conversation) out.push([lang, c.question]);
   }
 }
-console.log(JSON.stringify(out));
+import fs from "node:fs";
+fs.writeFileSync(process.env.OUT_JSON, JSON.stringify(out), "utf8");
 """
-    proc = subprocess.run(
-        ["/usr/local/bun/bin/bun", "-e", js],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        check=True,
-    )
-    raw = json.loads(proc.stdout)
+    with tempfile.NamedTemporaryFile(suffix=".json", delete=False) as tf:
+        out_path = Path(tf.name)
+    try:
+        env = dict(**__import__("os").environ, OUT_JSON=str(out_path))
+        subprocess.run(
+            ["/usr/local/bun/bin/bun", "-e", js],
+            cwd=ROOT,
+            env=env,
+            check=True,
+        )
+        raw = json.loads(out_path.read_text(encoding="utf-8"))
+    finally:
+        out_path.unlink(missing_ok=True)
     seen: set[str] = set()
     unique: list[tuple[str, str]] = []
     for lang, text in raw:
